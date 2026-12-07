@@ -1,383 +1,84 @@
 {% extends "base.html" %}
 {% block title %}AI-Enabled Integrated Decision Support Framework for APIIC{% endblock %}
 {% block content %}
-<div class="exec-page" style="background: linear-gradient(180deg, #ffffff 0%, #eaf5fc 100%);">
-  <!-- Header coherent with dashboard & FAQs -->
-  <header class="working-topbar">
-    <div class="working-topbar-inner">
-      <div class="header-left-group">
-        <a href="/" class="pill-action-btn" aria-label="Back to Chat">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="15 18 9 12 15 6"></polyline>
-          </svg>
-          <span>Back to Chat</span>
-        </a>
-        <a href="/working" class="pill-action-btn active-nav-pill" aria-label="Framework Overview">
-          <span>Working</span>
-        </a>
-        <a href="/faqs" class="pill-action-btn" aria-label="FAQs">
-          <span>FAQs</span>
-        </a>
-      </div>
-      <div class="working-brand-pill">APIIC Decision Support</div>
+{% macro table(rows) %}<dl class="fw-rows">{% for k, v in rows %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor %}</dl>{% endmacro %}
+<div class="fw">
+  <nav class="fw-nav">
+    <div class="fw-wrap">
+      <a href="/">Back to Chat</a><a href="/working" aria-current="page">How It Works</a><a href="/faqs">FAQs</a>
+    </div>
+  </nav>
+  <header class="fw-hero">
+    <div class="fw-wrap">
+      <h1>AI-Enabled Integrated Decision Support Framework for APIIC</h1>
+      <p>A common intelligence framework for standardising and improving decisions across services.</p>
     </div>
   </header>
-
-  <!-- Title & Sections 1–2 (White) -->
-  <section class="exec-section exec-bg-white exec-hero-section">
-    <div class="exec-container">
-      <h1 class="exec-h1">AI-Enabled Integrated Decision Support Framework for APIIC</h1>
-      <p class="exec-lead">A common intelligence framework for standardising and improving decisions across services.</p>
-
-      <div class="exec-grid-2">
-        <article class="exec-card exec-card-action">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-            <span>1. Background and Rationale</span>
-          </div>
-          <p class="exec-body">APIIC delivers over 450 services through its industrial areas and district offices. The opportunity is to turn operational data into actionable insights that help APIIC make faster and better decisions.</p>
-        </article>
-
-        <article class="exec-card exec-card-action">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-            <span>2. Objective of the Proposed AI Agent</span>
-          </div>
-          <p class="exec-body">Define a method once and reuse it across services by changing only the service-specific inputs. Final decisions and approvals always remain with authorized APIIC officials.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 3: The Proposed Framework (Light Blue) -->
-  <section class="exec-section exec-bg-blue">
-    <div class="exec-container">
-      <h2 class="exec-h2">3. The Proposed Framework: Priorities, Models and Agents</h2>
-      <div class="exec-grid-3">
-        <article class="exec-card">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
-            <span>Common Pillars</span>
-          </div>
-          <p class="exec-body">The broad management priorities APIIC wants to improve across every service.</p>
-        </article>
-
-        <article class="exec-card">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="8" x2="16" y1="10" y2="10"/><line x1="8" x2="12" y1="14" y2="14"/></svg>
-            <span>Standard Models and Methods</span>
-          </div>
-          <p class="exec-body">Approved calculations, rules and analytical steps agreed and validated by APIIC.</p>
-        </article>
-
-        <article class="exec-card">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
-            <span>AI Agent</span>
-          </div>
-          <p class="exec-body">Receives service information, applies the relevant models and presents decision options.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 4: Common Pillars for APIIC (White) -->
-  <section class="exec-section exec-bg-white">
-    <div class="exec-container">
-      <h2 class="exec-h2">4. Common Pillars for APIIC</h2>
-      <div class="exec-grid-3">
-        <article class="exec-card">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>Business Development</span>
-          </div>
-          <p class="exec-body">How can APIIC attract and facilitate more investment?</p>
-        </article>
-
-        <article class="exec-card">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3"/><path d="M9 13c6.667 0 6.667-10 0-10"/></svg>
-            <span>Revenue Augmentation</span>
-          </div>
-          <p class="exec-body">How can APIIC improve revenue from existing services and assets?</p>
-        </article>
-
-        <article class="exec-card">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="m17 7-5-5-5 5"/><path d="m17 17-5 5-5-5"/></svg>
-            <span>Cost Optimization</span>
-          </div>
-          <p class="exec-body">How can APIIC deliver the same or better service at lower cost?</p>
-        </article>
-
-        <article class="exec-card">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="8" x2="16" y1="10" y2="10"/><line x1="8" x2="12" y1="14" y2="14"/></svg>
-            <span>Financial Modelling and Planning</span>
-          </div>
-          <p class="exec-body">What will an option cost, earn and require for funding?</p>
-        </article>
-
-        <article class="exec-card">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            <span>Operational Efficiency</span>
-          </div>
-          <p class="exec-body">How can services be delivered faster and more reliably?</p>
-        </article>
-
-        <article class="exec-card">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-            <span>Performance Monitoring</span>
-          </div>
-          <p class="exec-body">Are services, projects and commitments on track?</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 5: Standard Models That Will Power the Agent (Light Blue) -->
-  <section class="exec-section exec-bg-blue">
-    <div class="exec-container">
-      <h2 class="exec-h2">5. Standard Models That Will Power the Agent</h2>
-      <div class="exec-grid-4">
-        <article class="exec-card">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            <span>Rules-Based Models</span>
-          </div>
-          <ul class="exec-icon-list">
-            <li><span class="exec-li-dot">•</span><span>Verify industrial land allotment eligibility criteria.</span></li>
-            <li><span class="exec-li-dot">•</span><span>Check building permissions and statutory NOCs.</span></li>
-            <li><span class="exec-li-dot">•</span><span>Track compliance with Citizen Charter timelines.</span></li>
-          </ul>
-        </article>
-
-        <article class="exec-card">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-            <span>Forecasting Models</span>
-          </div>
-          <ul class="exec-icon-list">
-            <li><span class="exec-li-dot">•</span><span>Project industrial land, water and power demand.</span></li>
-            <li><span class="exec-li-dot">•</span><span>Estimate future park infrastructure capacity needs.</span></li>
-          </ul>
-        </article>
-
-        <article class="exec-card">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/></svg>
-            <span>Optimization Models</span>
-          </div>
-          <ul class="exec-icon-list">
-            <li><span class="exec-li-dot">•</span><span>Optimize land allocation across investor sectors.</span></li>
-            <li><span class="exec-li-dot">•</span><span>Select least-cost water sourcing and utility plans.</span></li>
-          </ul>
-        </article>
-
-        <article class="exec-card">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
-            <span>GIS-Based Models</span>
-          </div>
-          <ul class="exec-icon-list">
-            <li><span class="exec-li-dot">•</span><span>Assess industrial plot suitability and boundaries.</span></li>
-            <li><span class="exec-li-dot">•</span><span>Measure source-to-estate pipeline distance and routing.</span></li>
-          </ul>
-        </article>
-
-        <article class="exec-card">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3"/><path d="M9 13c6.667 0 6.667-10 0-10"/></svg>
-            <span>Financial Models</span>
-          </div>
-          <ul class="exec-icon-list">
-            <li><span class="exec-li-dot">•</span><span>Calculate capital cost (CAPEX) and operating cost (OPEX).</span></li>
-            <li><span class="exec-li-dot">•</span><span>Evaluate tariffs, rentals, cost recovery and viability.</span></li>
-          </ul>
-        </article>
-
-        <article class="exec-card">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
-            <span>Predictive Models</span>
-          </div>
-          <ul class="exec-icon-list">
-            <li><span class="exec-li-dot">•</span><span>Flag likely project delays and cost overruns early.</span></li>
-            <li><span class="exec-li-dot">•</span><span>Predict infrastructure gaps and payment arrears risks.</span></li>
-          </ul>
-        </article>
-
-        <article class="exec-card">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            <span>AI and Language Models</span>
-          </div>
-          <ul class="exec-icon-list">
-            <li><span class="exec-li-dot">•</span><span>Process project reports, DPRs and policy documents.</span></li>
-            <li><span class="exec-li-dot">•</span><span>Interpret investor enquiries and grievance records.</span></li>
-            <li><span class="exec-li-dot">•</span><span>Prepare structured decision briefs for officials.</span></li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 6: How the Agent Will Work (White) -->
-  <section class="exec-section exec-bg-white">
-    <div class="exec-container">
-      <h2 class="exec-h2">6. How the Agent Will Work</h2>
-      <div class="exec-grid-3">
-        <article class="exec-card">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/></svg>
-            <span>1. Receive information</span>
-          </div>
-          <ul class="exec-icon-list">
-            <li><span class="exec-li-dot">•</span><span>Collects service data from the APIIC park, district or connected system.</span></li>
-            <li><span class="exec-li-dot">•</span><span>Captures demand, supply, route and financial parameters.</span></li>
-          </ul>
-        </article>
-
-        <article class="exec-card">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
-            <span>2. Check the data</span>
-          </div>
-          <ul class="exec-icon-list">
-            <li><span class="exec-li-dot">•</span><span>Verifies whether all required inputs are available.</span></li>
-            <li><span class="exec-li-dot">•</span><span>Flags missing, inconsistent or unusual values for review.</span></li>
-          </ul>
-        </article>
-
-        <article class="exec-card">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/></svg>
-            <span>3. Identify the decision and models</span>
-          </div>
-          <ul class="exec-icon-list">
-            <li><span class="exec-li-dot">•</span><span>Maps the query to the relevant APIIC business pillar.</span></li>
-            <li><span class="exec-li-dot">•</span><span>Selects the approved models and analytical methods.</span></li>
-          </ul>
-        </article>
-
-        <article class="exec-card">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M12 3v18"/></svg>
-            <span>4. Analyse options</span>
-          </div>
-          <ul class="exec-icon-list">
-            <li><span class="exec-li-dot">•</span><span>Processes inputs using agreed rules, benchmarks and scenarios.</span></li>
-            <li><span class="exec-li-dot">•</span><span>Links model outputs in sequence for a complete evaluation.</span></li>
-          </ul>
-        </article>
-
-        <article class="exec-card">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/></svg>
-            <span>5. Generate recommendations</span>
-          </div>
-          <ul class="exec-icon-list">
-            <li><span class="exec-li-dot">•</span><span>Presents ranked findings and compares alternative options.</span></li>
-            <li><span class="exec-li-dot">•</span><span>Explains the numbers and reasoning behind each action.</span></li>
-          </ul>
-        </article>
-
-        <article class="exec-card exec-card-action">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>
-            <span>6. Review and update</span>
-          </div>
-          <ul class="exec-icon-list">
-            <li><span class="exec-li-dot">•</span><span>APIIC officials review results, validate assumptions and decide.</span></li>
-            <li><span class="exec-li-dot">•</span><span>Updated inputs can be rerun immediately for new scenarios.</span></li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 7: Illustrative Use Case Example (Light Blue) -->
-  <section class="exec-section exec-bg-blue">
-    <div class="exec-container">
-      <h2 class="exec-h2">7. Illustrative Use Case: Sri City Water Supply Example (44 MLD)</h2>
-      <div class="exec-grid-3">
-        <article class="exec-card">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/></svg>
-            <span>Information Provided</span>
-          </div>
-          <ul class="exec-icon-list">
-            <li><span class="exec-li-dot">•</span><span>2027 demand: 44 MLD for Sri City (168 MLD across 5 priority parks).</span></li>
-            <li><span class="exec-li-dot">•</span><span>Nearby sources: Kandaleru Reservoir and Tirupati city STP.</span></li>
-            <li><span class="exec-li-dot">•</span><span>Route terrain, pipeline distances and tariffs (₹60 fresh, ₹96 reuse).</span></li>
-          </ul>
-        </article>
-
-        <article class="exec-card">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="8" x2="16" y1="10" y2="10"/></svg>
-            <span>Models Applied</span>
-          </div>
-          <ul class="exec-icon-list">
-            <li><span class="exec-li-dot">•</span><span>Demand Forecasting &amp; Source Availability Models check spare supply.</span></li>
-            <li><span class="exec-li-dot">•</span><span>GIS Distance &amp; Elevation Models evaluate gravity vs. pumping.</span></li>
-            <li><span class="exec-li-dot">•</span><span>CAPEX, OPEX, Revenue &amp; Scenario Models rank mixed-source options.</span></li>
-          </ul>
-        </article>
-
-        <article class="exec-card exec-card-action">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            <span>Outputs for Officials</span>
-          </div>
-          <ul class="exec-icon-list">
-            <li><span class="exec-li-dot">•</span><span>Recommended mix: 24 MLD Kandaleru + 20 MLD Tirupati STP reuse.</span></li>
-            <li><span class="exec-li-dot">•</span><span>Tirupati STP route (93.2 km): ₹261.0 Cr CAPEX, ₹12.6 Cr/yr OPEX.</span></li>
-            <li><span class="exec-li-dot">•</span><span>Ranks Municipal STP Reuse #1 across the 168 MLD portfolio.</span></li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Sections 8, 9, 10 (White) -->
-  <section class="exec-section exec-bg-white">
-    <div class="exec-container">
-      <div class="exec-grid-3">
-        <article class="exec-card">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
-            <span>8. Interoperability Across Services and Agents</span>
-          </div>
-          <p class="exec-body">Land Bank, Investor Facilitation, Water Source, Infrastructure Project Monitoring and Revenue Agents share information, subject to access permissions and data quality.</p>
-        </article>
-
-        <article class="exec-card">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
-            <span>9. Existing Digital Systems and the Central MIS</span>
-          </div>
-          <p class="exec-body">Builds on APIIC's existing digital ecosystem rather than replacing it: AGILE 2.0 GIS; Land Bank Portal and allotment systems; Citizen Charter and post-allotment services; OBPMS and IALA; online payment and finance records; grievance redressal and investor support; and project and departmental records.</p>
-        </article>
-
-        <article class="exec-card exec-card-action">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-            <span>10. Value Addition for APIIC</span>
-          </div>
-          <p class="exec-body">Evaluate infrastructure readiness, identify investment requirements, assess financial viability and prioritize projects.</p>
-          <p class="exec-body" style="margin-top: 12px;">Initial step: select a few representative services, confirm models and data requirements, and undertake a pilot.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <footer class="exec-footer">
-    <div class="exec-container">
-      <p>Final decisions and approvals remain with authorized APIIC officials.</p>
-    </div>
-  </footer>
+  <div class="fw-wrap">
+    <section><h2>1. Background and rationale</h2><div>
+      <p>APIIC delivers over <strong>450 services</strong> through its industrial areas and district offices. The opportunity is to turn operational data into insights that support <strong>faster and better decisions</strong>.</p>
+    </div></section>
+    <section><h2>2. Objective of the AI agent</h2><div>
+      <p>Define a method once and <strong>reuse it across services</strong> by changing only the service-specific inputs.</p>
+      <p class="fw-note">Final decisions and approvals always remain with <strong>authorised APIIC officials</strong>.</p>
+    </div></section>
+    <section><h2>3. Proposed framework</h2><div>{{ table([
+      ('Common pillars', 'The management priorities APIIC wants to improve across every service.'),
+      ('Standard models and methods', 'Calculations, rules and analytical steps agreed and validated by APIIC.'),
+      ('AI agent', 'Receives service information, applies the relevant models and presents decision options.')]) }}</div></section>
+    <section><h2>4. Common pillars</h2><div>{{ table([
+      ('Business development', 'How can APIIC attract and facilitate more investment?'),
+      ('Revenue augmentation', 'How can APIIC improve revenue from existing services and assets?'),
+      ('Cost optimisation', 'How can APIIC deliver the same or better service at lower cost?'),
+      ('Financial modelling and planning', 'What will an option cost, earn and require for funding?'),
+      ('Operational efficiency', 'How can services be delivered faster and more reliably?'),
+      ('Performance monitoring', 'Are services, projects and commitments on track?')]) }}</div></section>
+    <section><h2>5. Standard models</h2><div>{{ table([
+      ('Rules-based', 'Check allotment eligibility, building permissions, statutory NOCs and Citizen Charter timelines.'),
+      ('Forecasting', 'Project land, water and power demand and park capacity needs.'),
+      ('Optimisation', 'Allocate land across sectors and select least-cost water and utility plans.'),
+      ('GIS-based', 'Assess plot suitability and boundaries, and pipeline distance and routing.'),
+      ('Financial', 'Calculate CAPEX and OPEX; evaluate tariffs, rentals, cost recovery and viability.'),
+      ('Predictive', 'Flag likely delays, cost overruns, infrastructure gaps and payment arrears.'),
+      ('AI and language', 'Read reports, DPRs, policies, enquiries and grievances; prepare decision briefs.')]) }}</div></section>
+    <section><h2>6. How the agent works</h2><div>{{ table([
+      ('Step 1: Receive', 'Collect demand, supply, route and financial data from parks, districts and connected systems.'),
+      ('Step 2: Check', 'Confirm required inputs and flag missing, inconsistent or unusual values.'),
+      ('Step 3: Identify', 'Match the question to a pillar and select approved models.'),
+      ('Step 4: Analyse', 'Apply rules, benchmarks and scenarios, linking model outputs.'),
+      ('Step 5: Recommend', 'Rank options and explain the numbers and reasoning.'),
+      ('Step 6: Review', 'Officials validate assumptions and decide; updated inputs can be rerun.')]) }}</div></section>
+    <section class="fw-wide"><h2>7. Example: Where should Sri City get its water?</h2><div>
+      <p class="fw-question">The question: Sri City will need <strong>44 million litres of water a day</strong> in 2027. <strong>How much</strong> should come from <strong>Kandaleru Reservoir</strong>, and how much from <strong>treated wastewater</strong> supplied by the Tirupati sewage treatment plant (STP)?</p>
+      <ol class="fw-flow">
+        <li><strong>1. Receive information</strong><ul><li><i class="fw-icon csv" aria-hidden="true">CSV</i>Water_demand_2027.csv</li><li><i class="fw-icon xlsx" aria-hidden="true">XLSX</i>Source_capacity.xlsx</li><li><i class="fw-icon json" aria-hidden="true">JSON</i>Tariffs.json</li><li><i class="fw-icon geojson" aria-hidden="true">GEOJSON</i>Pipeline_routes.geojson</li><li><i class="fw-icon pdf" aria-hidden="true">PDF</i>Tirupati_stp_report.pdf</li></ul></li>
+        <li><strong>2. Check the data</strong><ul><li><i class="fw-icon warn" aria-hidden="true">?</i><strong>Missing:</strong> STP daily flow</li><li><i class="fw-icon warn" aria-hidden="true">!</i><strong>Outlier:</strong> sudden demand spike</li><li><i class="fw-icon warn" aria-hidden="true">≠</i><strong>Mismatch:</strong> two capacity values</li><li><i class="fw-icon ok" aria-hidden="true">✓</i>Route data complete</li></ul></li>
+        <li><strong>3. Identify decision and models</strong><ul><li><i class="fw-icon " aria-hidden="true">◆</i><strong>Decision:</strong> which water mix for 44 MLD?</li><li><i class="fw-icon " aria-hidden="true">•</i>Demand forecast</li><li><i class="fw-icon " aria-hidden="true">•</i>Source availability</li><li><i class="fw-icon " aria-hidden="true">•</i>GIS distance and elevation</li><li><i class="fw-icon " aria-hidden="true">•</i>Cost and revenue</li><li><i class="fw-icon " aria-hidden="true">•</i>Scenario ranking</li></ul></li>
+        <li><strong>4. Analyse options</strong><ul><li><i class="fw-icon " aria-hidden="true">•</i>Spare water at each source</li><li><i class="fw-icon " aria-hidden="true">•</i>Gravity or pumping</li><li><i class="fw-icon " aria-hidden="true">•</i>Reuse line: <strong>93.2 km</strong></li><li><i class="fw-icon " aria-hidden="true">•</i>Build: <strong>₹261 crore</strong></li><li><i class="fw-icon " aria-hidden="true">•</i>Run: <strong>₹12.6 crore</strong> a year</li></ul></li>
+        <li><strong>5. Generate recommendation</strong><ul><li><i class="fw-icon ok" aria-hidden="true">✓</i><strong>24 MLD</strong> Kandaleru</li><li><i class="fw-icon ok" aria-hidden="true">✓</i><strong>20 MLD</strong> Tirupati reuse</li><li><i class="fw-icon " aria-hidden="true">=</i><strong>Total: 44 MLD</strong></li></ul></li>
+        <li><strong>6. Review and update</strong><ul><li><i class="fw-icon " aria-hidden="true">•</i>Officials check assumptions</li><li><i class="fw-icon " aria-hidden="true">•</i><strong>Officials decide</strong></li><li><i class="fw-icon " aria-hidden="true">↻</i>Rerun if inputs change</li></ul></li>
+      </ol>
+    </div></section>
+    <section class="fw-wide"><h2>8. How models share information</h2><div>
+      <p>Each model’s <strong>output</strong> becomes an <strong>input</strong> to the next (Sri City example).</p>
+      <ol class="fw-chain">
+        <li><span><small>Input</small>Park and industry data</span><b>Demand forecast</b><span class="fw-out"><small>Output</small>Water needed: 44 MLD</span></li>
+        <li><span><small>Input</small>Water needed + source capacity</span><b>Source availability</b><span class="fw-out"><small>Output</small>Usable sources and quantities</span></li>
+        <li><span><small>Input</small>Usable sources + map data</span><b>GIS distance and elevation</b><span class="fw-out"><small>Output</small>Route length and pumping need</span></li>
+        <li><span><small>Input</small>Routes, quantities + tariffs</span><b>Cost and revenue</b><span class="fw-out"><small>Output</small>Build cost, running cost, revenue</span></li>
+        <li><span><small>Input</small>Quantities, costs + revenue</span><b>Scenario ranking</b><span class="fw-out"><small>Output</small>Suggested mix: 24 + 20 MLD</span></li>
+      </ol>
+      
+    </div></section>
+    <section><h2>9. Existing digital systems</h2><div>
+      <p>The agent builds on current systems and <strong>does not replace</strong> them.</p>{{ table([
+      ('Land and maps', 'AGILE 2.0 GIS; Land Bank Portal and allotment systems'),
+      ('Investor services', 'Citizen Charter and post-allotment services; OBPMS and IALA; grievance redressal and investor support'),
+      ('Records', 'Online payment and finance records; project and departmental records')]) }}</div></section>
+    <section><h2>10. Value for APIIC</h2><div>
+      <p>Evaluate infrastructure readiness, identify investment needs, assess financial viability and prioritise projects.</p>
+      <p class="fw-note">First step: select a few services, confirm the models and data needed, and <strong>run a pilot</strong>.</p>
+    </div></section>
+  </div>
 </div>
 {% endblock %}
