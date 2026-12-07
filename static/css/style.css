@@ -1882,3 +1882,9 @@ a.pill-action-btn {
 .fw-flow .fw-icon { position: absolute; left: 0; }
 .fw-flow li:first-child ul li { padding-left: 52px; }
 .fw-chain li:not(:last-child)::after { content: "↓ Output feeds the next model" / ""; }
+
+/* Section 1 goals */
+.fw-goals { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; list-style: none; margin: 0; padding: 0; }
+.fw-goals li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: #f3f7fb; border-left: 3px solid #1d6fa5; }
+.fw-goals span { font-size: 20px; }
+.fw-goals svg { width: 24px; height: 24px; flex-shrink: 0; fill: none; stroke: #1d6fa5; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
