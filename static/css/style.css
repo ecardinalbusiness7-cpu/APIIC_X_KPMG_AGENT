@@ -1798,20 +1798,3 @@ a.pill-action-btn {
   font-weight: 800;
   flex-shrink: 0;
 }
-
-/* Framework page fixes */
-.main-shell > .exec-page { height: 100%; min-height: 0; }
-.working-topbar-inner { padding: 8px max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left)); flex-wrap: wrap; gap: 8px; }
-.working-topbar { padding-top: env(safe-area-inset-top); }
-.header-left-group { flex-wrap: wrap; }
-.working-brand-pill { color: #145a8d; }
-h3.exec-card-icon { display: flex; margin: 0 0 12px; font-size: 19px; line-height: 1.35; }
-.exec-card-icon svg { flex-shrink: 0; }
-.exec-card .exec-body + .exec-body { margin-top: 12px; }
-.exec-icon-list.exec-bulleted { display: block; padding-left: 20px; list-style: disc; }
-.exec-bulleted li { display: list-item; margin-bottom: 8px; }
-.exec-bulleted li::marker { color: #2f9bd8; }
-.exec-footer { padding-bottom: max(28px, env(safe-area-inset-bottom)); }
-@media (min-width: 721px) and (max-width: 1024px) {
-  .exec-grid-3 { grid-template-columns: repeat(2, 1fr); }
-}
