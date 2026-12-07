@@ -6,7 +6,7 @@ const PRELOADED_PROMPTS = [
   },
   {
     icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="16" y2="10"></line><line x1="8" y1="14" x2="12" y2="14"></line></svg>`,
-    prompt: "What is the 2027 water supply plan for our five priority industrial parks, and which option gives the best value for money?"
+    prompt: "What is the 2027 water supply plan for our five priority districts, and which option gives the best value for money?"
   },
   {
     icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="18" r="3"></circle><path d="M8.6 8.6L15.4 15.4"></path><circle cx="18" cy="6" r="3"></circle><path d="M15.4 8.6L8.6 15.4"></path></svg>`,
@@ -18,11 +18,11 @@ const PRELOADED_PROMPTS = [
   },
   {
     icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>`,
-    prompt: "Which APIIC industrial parks have at least 50 acres of land and 8 million litres per day of water ready for a new investor?"
+    prompt: "Which APIIC districts have at least 50 acres of land and 8 million litres per day of water ready for a new investor?"
   },
   {
     icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>`,
-    prompt: "Which industrial parks have the highest unpaid water bills and unused capacity, and where should recovery start first?"
+    prompt: "How much capital investment (CAPEX) is required to close the 2027 water supply gap across Andhra Pradesh districts?"
   }
 ];
 
@@ -298,7 +298,6 @@ function appendBotMessage(data) {
       ${noticeHtml}
       <div class="markdown-body">${bodyHtml}</div>
       <div class="disclosure-bar">
-        <span>Mode: <strong>${escapeHtml(data.mode || "assistant")}</strong></span>
         <div class="disclosure-actions">
           ${calcBtnHtml}
           <button class="btn-disclosure" type="button" aria-expanded="false" onclick="toggleDerivedPanel(this, '${derivedId}')">

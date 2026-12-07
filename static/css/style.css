@@ -1776,3 +1776,25 @@ a.pill-action-btn {
   .exec-grid-2, .exec-grid-4, .exec-steps-5 { grid-template-columns: 1fr; }
   .exec-big-num { font-size: 40px; }
 }
+
+.exec-icon-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 18px;
+  color: #1e3554;
+  line-height: 1.5;
+}
+.exec-icon-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.exec-li-dot {
+  color: #2f9bd8;
+  font-weight: 800;
+  flex-shrink: 0;
+}
