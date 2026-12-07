@@ -2,7 +2,7 @@
 Flask Web Application & Central MIS Dashboard for APIIC Decision Support Framework.
 Starts at http://127.0.0.1:5000
 """
-#Added secret key
+
 from datetime import datetime
 from pathlib import Path
 import json
@@ -70,6 +70,7 @@ def dashboard():
 
 
 @app.route("/working")
+@app.route("/about")
 def working_view():
     return render_template("working.html")
 
