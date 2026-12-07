@@ -1,11 +1,11 @@
 {% extends "base.html" %}
-{% block title %}How It Works — APIIC Water & Infrastructure Advisor{% endblock %}
+{% block title %}AI-Enabled Integrated Decision Support Framework for APIIC{% endblock %}
 {% block content %}
 <div class="exec-page">
   <!-- Header -->
   <header class="exec-header">
     <div class="exec-container exec-header-inner">
-      <div class="exec-brand">APIIC Water &amp; Infrastructure Advisor</div>
+      <div class="exec-brand">AI-Enabled Integrated Decision Support Framework for APIIC</div>
       <nav class="exec-nav" aria-label="Primary navigation">
         <a href="/" class="exec-nav-link exec-nav-primary">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
@@ -15,419 +15,331 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
           <span>FAQs</span>
         </a>
-        <a href="/agents" class="exec-nav-link">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m14 9 3 3-3 3"/></svg>
-          <span>APIs</span>
-        </a>
       </nav>
     </div>
   </header>
 
-  <!-- Sticky Section Menu -->
-  <nav class="exec-subnav" aria-label="Page sections">
-    <div class="exec-container exec-subnav-inner">
-      <a href="#at-a-glance">At a glance</a>
-      <a href="#worked-example">Worked example</a>
-      <a href="#how-it-works">How it works</a>
-      <a href="#six-questions">Six questions</a>
-      <a href="#eight-calculations">Eight calculations</a>
-      <a href="#data-we-use">Data we use</a>
-    </div>
-  </nav>
-
-  <!-- 1. At a glance (White) -->
-  <section id="at-a-glance" class="exec-section exec-bg-white exec-hero-section">
+  <!-- Title & 1-2: Background and Objective (White) -->
+  <section class="exec-section exec-bg-white exec-hero-section">
     <div class="exec-container">
-      <h1 class="exec-h1">Helping APIIC plan water and infrastructure investment</h1>
-      <p class="exec-lead">The assistant checks the data, compares options and recommends. APIIC officials take the decisions.</p>
+      <h1 class="exec-h1">AI-Enabled Integrated Decision Support Framework for APIIC</h1>
+      <p class="exec-lead">A common intelligence framework for standardising and improving decisions across services</p>
 
-      <div class="exec-grid-3">
-        <article class="exec-card exec-card-action">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.2a1.8 1.8 0 0 0 1.55-.89 1.8 1.8 0 0 0 0-1.79l-1.4-2.42"/><path d="m14 16-3 3 3 3"/><path d="M8.293 13.596 7.196 9.5 3.1 10.598"/><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/><path d="m13.378 9.633 4.096 1.098 1.097-4.096"/></svg>
-            <span>Start now</span>
-          </div>
-          <h2 class="exec-h3">Reuse treated city wastewater</h2>
-          <p class="exec-card-text">Lowest construction cost and fastest payback for 2027 industrial demand.</p>
-        </article>
-
-        <article class="exec-card exec-card-action">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
-            <span>Prepare for later</span>
-          </div>
-          <h2 class="exec-h3">Seawater desalination, if industrial growth is rapid</h2>
-          <p class="exec-card-text">Stage large coastal plants only after industrial park occupancy crosses 70%.</p>
-        </article>
-
-        <article class="exec-card exec-card-risk">
-          <div class="exec-card-icon exec-icon-amber">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
-            <span>Watch</span>
-          </div>
-          <h2 class="exec-h3">Projected 2040 shortfalls at Kopparthy and Naidupeta</h2>
-          <p class="exec-card-text">High-growth demand could leave large gaps if drought rules limit river water.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. Worked example (Very Light Blue) -->
-  <section id="worked-example" class="exec-section exec-bg-blue">
-    <div class="exec-container">
-      <h2 class="exec-h2">When should APIIC spend on new water infrastructure?</h2>
-
-      <!-- a) Demand figures + simple bar chart -->
-      <div class="exec-demand-panel">
-        <div class="exec-demand-bars" role="img" aria-label="Projected water demand across five priority parks from 2027 to 2040">
-          <div class="exec-stat-bar-row">
-            <div class="exec-stat-meta">
-              <span class="exec-big-num">168 <small>MLD</small></span>
-              <span class="exec-stat-label">2027 expected growth (million litres a day)</span>
-            </div>
-            <div class="exec-bar-track"><div class="exec-bar-fill" style="width: 35.6%;"></div></div>
-          </div>
-          <div class="exec-stat-bar-row">
-            <div class="exec-stat-meta">
-              <span class="exec-big-num">356.1 <small>MLD</small></span>
-              <span class="exec-stat-label">2040 expected growth</span>
-            </div>
-            <div class="exec-bar-track"><div class="exec-bar-fill" style="width: 75.5%;"></div></div>
-          </div>
-          <div class="exec-stat-bar-row">
-            <div class="exec-stat-meta">
-              <span class="exec-big-num">471.7 <small>MLD</small></span>
-              <span class="exec-stat-label">2040 rapid growth</span>
-            </div>
-            <div class="exec-bar-track"><div class="exec-bar-fill exec-bar-fill-peak" style="width: 100%;"></div></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- b) Two wide side-by-side panels -->
       <div class="exec-grid-2">
-        <article class="exec-panel">
-          <h3 class="exec-h3">Now (2027): reuse treated wastewater</h3>
-          <p class="exec-panel-highlight">Construction cost ₹412 crore</p>
-          <p class="exec-body">Ranked first among the options. Reuses treated city sewage for industry with the fastest cost recovery.</p>
-        </article>
-
-        <article class="exec-panel">
-          <h3 class="exec-h3">Later (2030–2040): desalination</h3>
-          <ul class="exec-clean-list">
-            <li><strong>50 MLD plant:</strong> ₹799.01 crore, recovers cost in 9–10 years</li>
-            <li><strong>100 MLD plant:</strong> ₹1,389 crore, recovers cost in 7–8 years</li>
-            <li><strong>15 MLD plant:</strong> not viable, fixed seawater intake costs are too high</li>
-          </ul>
-          <p class="exec-body">Start only when industrial occupancy crosses 70%. Also plan regional common effluent treatment plants.</p>
-        </article>
-      </div>
-
-      <!-- c) Risks to note + d) Decisions for officials -->
-      <div class="exec-grid-2 exec-mt-24">
-        <article class="exec-risk-box">
-          <div class="exec-box-head exec-icon-amber">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
-            <h3 class="exec-h3">Risks to note</h3>
-          </div>
-          <p class="exec-body">Government order G.O.Ms.No.57 gives irrigation priority, limiting surface water in drought years. 2040 rapid-growth shortfalls: Kopparthy 113.8 MLD, Naidupeta 89.9 MLD.</p>
-        </article>
-
-        <article class="exec-decision-box">
-          <div class="exec-box-head exec-icon-blue">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            <h3 class="exec-h3">Decisions for officials</h3>
-          </div>
-          <p class="exec-body">Confirm the funding model (40% grant, 60% paid as annuity), clear pipeline land corridors, and test the effect of tariff changes (reuse at ₹96 vs ₹60 per kilolitre).</p>
-        </article>
-      </div>
-
-      <!-- e) Collapsed calculations and data checks -->
-      <details class="exec-details exec-mt-24">
-        <summary class="exec-details-summary">See calculations and data checks</summary>
-        <div class="exec-details-body">
-          <ul class="exec-clean-list">
-            <li><strong>Five-park portfolio cost (168 MLD):</strong> ₹552.7 crore construction cost, ₹148.9 crore yearly running cost, ₹226 crore yearly net revenue, and 8–10 year portfolio payback (5–6 years for city wastewater reuse alone).</li>
-            <li><strong>Example route (Sri City, 44 MLD):</strong> 24 MLD from Kandaleru Reservoir and 20 MLD from Tirupati sewage treatment plant (93.2 km). Pipe construction cost: ₹261.0 crore; yearly running cost: ₹12.6 crore; yearly revenue from Kandaleru supply: ₹42.0 crore.</li>
-            <li><strong>Baseline reconciliation:</strong> The 0.6 MLD difference between 168.0 MLD (park allocation baseline) and 168.6 MLD (strategy summary) comes from a 0.6 MLD rounding buffer at Sri City.</li>
-            <li><strong>Data sources:</strong> Industrial demand forecasts, water source allocations, pipeline distance and elevation surveys, tariff schedules, and standard engineering cost benchmarks.</li>
-          </ul>
-        </div>
-      </details>
-    </div>
-  </section>
-
-  <!-- 3. How it works (White) -->
-  <section id="how-it-works" class="exec-section exec-bg-white">
-    <div class="exec-container">
-      <h2 class="exec-h2">How it works</h2>
-      <div class="exec-steps-5">
-        <article class="exec-step-card">
+        <article class="exec-card exec-card-action">
           <div class="exec-card-icon exec-icon-blue">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
-            <span>Step 1</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            <span>1. Background and Rationale</span>
           </div>
-          <h3 class="exec-h3">Collect data</h3>
-          <p class="exec-body">Pulls verified demand, water source, route, tariff and project records.</p>
+          <p class="exec-body">APIIC delivers over 450 services through its industrial areas and district offices. The opportunity is to turn data into actionable insights that help APIIC make faster and better decisions.</p>
         </article>
 
-        <article class="exec-step-card">
+        <article class="exec-card exec-card-action">
           <div class="exec-card-icon exec-icon-blue">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
-            <span>Step 2</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            <span>2. Objective of the Proposed AI Agent</span>
           </div>
-          <h3 class="exec-h3">Check it</h3>
-          <p class="exec-body">Flags missing figures, policy limits and water quality risks before analysis.</p>
-        </article>
-
-        <article class="exec-step-card">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
-            <span>Step 3</span>
-          </div>
-          <h3 class="exec-h3">Compare options</h3>
-          <p class="exec-body">Scores reuse, surface water and desalination using standard cost rules.</p>
-        </article>
-
-        <article class="exec-step-card">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
-            <span>Step 4</span>
-          </div>
-          <h3 class="exec-h3">Recommend</h3>
-          <p class="exec-body">Ranks the best option, fallback choices and actions ready for sign-off.</p>
-        </article>
-
-        <article class="exec-step-card exec-step-final">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>
-            <span>Step 5</span>
-          </div>
-          <h3 class="exec-h3">Officials decide</h3>
-          <p class="exec-body">Senior officials review assumptions, test tariffs and take final decisions.</p>
+          <p class="exec-body">Define a method once and use it across services, changing only the service-specific inputs. Final decisions and approvals will remain with authorized APIIC officials.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 4. Six questions it helps answer (Very Light Blue) -->
-  <section id="six-questions" class="exec-section exec-bg-blue">
+  <!-- 3. The Proposed Framework (Light Blue) -->
+  <section class="exec-section exec-bg-blue">
     <div class="exec-container">
-      <h2 class="exec-h2">Six questions it helps answer</h2>
+      <h2 class="exec-h2">3. The Proposed Framework</h2>
       <div class="exec-grid-3">
         <article class="exec-card">
           <div class="exec-card-icon exec-icon-blue">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>Attract investment</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+            <span>Common pillars</span>
           </div>
-          <h3 class="exec-h3">Where can new investors get land and water?</h3>
-          <p class="exec-card-text">Matches investor acre and daily water needs to ready industrial parks.</p>
-        </article>
-
-        <article class="exec-card">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3"/><path d="M9 13c6.667 0 6.667-10 0-10"/></svg>
-            <span>Raise revenue</span>
-          </div>
-          <h3 class="exec-h3">Where is APIIC losing water revenue?</h3>
-          <p class="exec-card-text">Pinpoints unpaid water bills, leak losses and under-used plants.</p>
-        </article>
-
-        <article class="exec-card">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="m17 7-5-5-5 5"/><path d="m17 17-5 5-5-5"/></svg>
-            <span>Cut costs</span>
-          </div>
-          <h3 class="exec-h3">Which supply route is cheapest to run?</h3>
-          <p class="exec-card-text">Compares downhill gravity pipes against costly uphill pumping.</p>
+          <p class="exec-body">the broad management priorities APIIC wants to improve</p>
         </article>
 
         <article class="exec-card">
           <div class="exec-card-icon exec-icon-blue">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="8" x2="16" y1="10" y2="10"/><line x1="8" x2="12" y1="14" y2="14"/></svg>
-            <span>Plan funding</span>
+            <span>Standard models and methods</span>
           </div>
-          <h3 class="exec-h3">How long will a project take to pay back?</h3>
-          <p class="exec-card-text">Tests build cost, yearly running cost and tariff recovery together.</p>
+          <p class="exec-body">approved calculations, rules and analytical steps</p>
+        </article>
+
+        <article class="exec-card">
+          <div class="exec-card-icon exec-icon-blue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+            <span>AI Agent</span>
+          </div>
+          <p class="exec-body">receives service information, applies models, presents outputs</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Common Pillars for APIIC (White) -->
+  <section class="exec-section exec-bg-white">
+    <div class="exec-container">
+      <h2 class="exec-h2">4. Common Pillars for APIIC</h2>
+      <div class="exec-grid-3">
+        <article class="exec-card">
+          <div class="exec-card-icon exec-icon-blue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Business Development</span>
+          </div>
+          <p class="exec-body">How can APIIC attract and facilitate more investment?</p>
+        </article>
+
+        <article class="exec-card">
+          <div class="exec-card-icon exec-icon-blue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3"/><path d="M9 13c6.667 0 6.667-10 0-10"/></svg>
+            <span>Revenue Augmentation</span>
+          </div>
+          <p class="exec-body">How can APIIC improve revenue from existing services and assets?</p>
+        </article>
+
+        <article class="exec-card">
+          <div class="exec-card-icon exec-icon-blue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="m17 7-5-5-5 5"/><path d="m17 17-5 5-5-5"/></svg>
+            <span>Cost Optimization</span>
+          </div>
+          <p class="exec-body">How can APIIC deliver the same or better service at lower cost?</p>
+        </article>
+
+        <article class="exec-card">
+          <div class="exec-card-icon exec-icon-blue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="8" x2="16" y1="10" y2="10"/><line x1="8" x2="12" y1="14" y2="14"/></svg>
+            <span>Financial Modelling and Planning</span>
+          </div>
+          <p class="exec-body">What will an option cost, earn and require for funding?</p>
         </article>
 
         <article class="exec-card">
           <div class="exec-card-icon exec-icon-blue">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            <span>Deliver faster</span>
+            <span>Operational Efficiency</span>
           </div>
-          <h3 class="exec-h3">What could slow down water delivery?</h3>
-          <p class="exec-card-text">Spots missing land clearances and water quality limits early.</p>
+          <p class="exec-body">How can services be delivered faster and more reliably?</p>
         </article>
 
         <article class="exec-card">
           <div class="exec-card-icon exec-icon-blue">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-            <span>Track progress</span>
+            <span>Performance Monitoring</span>
           </div>
-          <h3 class="exec-h3">Which infrastructure works are behind schedule?</h3>
-          <p class="exec-card-text">Monitors delays and cost overruns across all active park projects.</p>
+          <p class="exec-body">Are services, projects and commitments on track?</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 5. The eight calculations (White) -->
-  <section id="eight-calculations" class="exec-section exec-bg-white">
+  <!-- 5. Standard Models That Will Power the Agent (Light Blue) -->
+  <section class="exec-section exec-bg-blue">
     <div class="exec-container">
-      <h2 class="exec-h2">The eight calculations</h2>
-      <p class="exec-lead">The same calculations are reused across water, land, investor, revenue and project monitoring services.</p>
-
+      <h2 class="exec-h2">5. Standard Models That Will Power the Agent</h2>
       <div class="exec-grid-4">
-        <article class="exec-calc-card">
+        <article class="exec-card">
           <div class="exec-card-icon exec-icon-blue">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-            <span>Water needed</span>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>Rules-based</span>
           </div>
-          <p class="exec-card-text">Forecasts demand across parks and years.</p>
-          <details class="exec-formula-details">
-            <summary>See formula</summary>
-            <p>Total demand = process + cooling + domestic water, adjusted by peak factor.</p>
-          </details>
+          <p class="exec-body">land allotment, permissions, NOCs, service charter checks</p>
         </article>
 
-        <article class="exec-calc-card">
+        <article class="exec-card">
           <div class="exec-card-icon exec-icon-blue">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
-            <span>Water available</span>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            <span>Forecasting</span>
           </div>
-          <p class="exec-card-text">Finds spare supply and gaps at each source.</p>
-          <details class="exec-formula-details">
-            <summary>See formula</summary>
-            <p>Spare supply = total source capacity minus existing allocations.</p>
-          </details>
+          <p class="exec-body">industrial land, water and power demand</p>
         </article>
 
-        <article class="exec-calc-card">
+        <article class="exec-card">
+          <div class="exec-card-icon exec-icon-blue">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/></svg>
+            <span>Optimization</span>
+          </div>
+          <p class="exec-body">land allocation, water sourcing, infrastructure planning</p>
+        </article>
+
+        <article class="exec-card">
           <div class="exec-card-icon exec-icon-blue">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
-            <span>Route</span>
+            <span>GIS-based</span>
           </div>
-          <p class="exec-card-text">Measures pipeline distance from source to park.</p>
-          <details class="exec-formula-details">
-            <summary>See formula</summary>
-            <p>Distance factor ranges from 1.00 (short) to 1.35 (long-distance routes).</p>
-          </details>
+          <p class="exec-body">land suitability, distance, connectivity, routing</p>
         </article>
 
-        <article class="exec-calc-card">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
-            <span>Terrain</span>
-          </div>
-          <p class="exec-card-text">Checks if water flows by gravity or needs pumping.</p>
-          <details class="exec-formula-details">
-            <summary>See formula</summary>
-            <p>Elevation factor spans 0.75 (downhill gravity) to 1.30 (high uphill lift).</p>
-          </details>
-        </article>
-
-        <article class="exec-calc-card">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20"/><path d="M5 20V8l7-4 7 4v12"/><path d="M9 20v-5h6v5"/></svg>
-            <span>Construction cost</span>
-          </div>
-          <p class="exec-card-text">Estimates the one-time capital spend.</p>
-          <details class="exec-formula-details">
-            <summary>See formula</summary>
-            <p>Pipeline cost = length (km) × ₹2 crore/km × 1.40 contingency uplift.</p>
-          </details>
-        </article>
-
-        <article class="exec-calc-card">
-          <div class="exec-card-icon exec-icon-blue">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-            <span>Running cost</span>
-          </div>
-          <p class="exec-card-text">Estimates yearly pumping and treatment spend.</p>
-          <details class="exec-formula-details">
-            <summary>See formula</summary>
-            <p>Yearly cost = flow (MLD) × base rate × distance factor × elevation factor.</p>
-          </details>
-        </article>
-
-        <article class="exec-calc-card">
+        <article class="exec-card">
           <div class="exec-card-icon exec-icon-blue">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3"/><path d="M9 13c6.667 0 6.667-10 0-10"/></svg>
-            <span>Revenue</span>
+            <span>Financial</span>
           </div>
-          <p class="exec-card-text">Estimates annual billing and collections.</p>
-          <details class="exec-formula-details">
-            <summary>See formula</summary>
-            <p>Yearly revenue = flow (MLD) × 1,000 × 365 × tariff × 80% collection rate.</p>
-          </details>
+          <p class="exec-body">CAPEX, OPEX, tariffs, rentals, project viability</p>
         </article>
 
-        <article class="exec-calc-card">
+        <article class="exec-card">
           <div class="exec-card-icon exec-icon-blue">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-            <span>Ranking</span>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            <span>Predictive</span>
           </div>
-          <p class="exec-card-text">Compares options on cost and supply security.</p>
-          <details class="exec-formula-details">
-            <summary>See formula</summary>
-            <p>Payback (years) = construction cost ÷ (yearly revenue − yearly running cost).</p>
-          </details>
+          <p class="exec-body">project delays, infrastructure gaps, revenue risks</p>
+        </article>
+
+        <article class="exec-card">
+          <div class="exec-card-icon exec-icon-blue">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>AI and language</span>
+          </div>
+          <p class="exec-body">documents, investor enquiries, grievances, reports</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 6. Data we use (Very Light Blue, collapsed by default) -->
-  <section id="data-we-use" class="exec-section exec-bg-blue">
+  <!-- 6. How the Agent Will Work (White) -->
+  <section class="exec-section exec-bg-white">
     <div class="exec-container">
-      <h2 class="exec-h2">Data we use</h2>
-      <details class="exec-details">
-        <summary class="exec-details-summary">See the 10 verified inputs grouped by category</summary>
-        <div class="exec-details-body">
-          <div class="exec-grid-2">
-            <div class="exec-data-group">
-              <h3 class="exec-h3">Demand</h3>
-              <ul class="exec-clean-list">
-                <li><strong>Water demand:</strong> Daily industrial water needed for 2026, 2027 and 2040.</li>
-                <li><strong>Investor requests:</strong> Land and water requirements for incoming industries.</li>
-              </ul>
-            </div>
-            <div class="exec-data-group">
-              <h3 class="exec-h3">Supply</h3>
-              <ul class="exec-clean-list">
-                <li><strong>Reservoirs and canals:</strong> Spare water available at major state sources.</li>
-                <li><strong>Water allocations:</strong> Existing commitments and irrigation priorities.</li>
-                <li><strong>Recycled city wastewater:</strong> Treated sewage available from municipal plants.</li>
-                <li><strong>Groundwater quality:</strong> Saltiness and safe extraction status at each park.</li>
-              </ul>
-            </div>
-            <div class="exec-data-group">
-              <h3 class="exec-h3">Location and pipes</h3>
-              <ul class="exec-clean-list">
-                <li><strong>Park locations:</strong> Verified map coordinates for all industrial parks.</li>
-                <li><strong>Distance and slope:</strong> Pipeline length and uphill lift from source to park.</li>
-                <li><strong>Existing pipes:</strong> Pipelines and pumping capacity already in place.</li>
-              </ul>
-            </div>
-            <div class="exec-data-group">
-              <h3 class="exec-h3">Costs and tariffs</h3>
-              <ul class="exec-clean-list">
-                <li><strong>Construction and running costs:</strong> Standard pipe, plant and energy rates.</li>
-                <li><strong>Water tariffs:</strong> Billing rates (₹60 fresh, ₹96 reuse, ₹120 desalinated) and collection efficiency.</li>
-              </ul>
-            </div>
+      <h2 class="exec-h2">6. How the Agent Will Work</h2>
+      <div class="exec-grid-3">
+        <article class="exec-card">
+          <div class="exec-card-icon exec-icon-blue">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/></svg>
+            <span>1</span>
           </div>
-        </div>
-      </details>
+          <h3 class="exec-h3">Receive information</h3>
+        </article>
+
+        <article class="exec-card">
+          <div class="exec-card-icon exec-icon-blue">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>2</span>
+          </div>
+          <h3 class="exec-h3">Check the data</h3>
+        </article>
+
+        <article class="exec-card">
+          <div class="exec-card-icon exec-icon-blue">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/></svg>
+            <span>3</span>
+          </div>
+          <h3 class="exec-h3">Identify the decision and models</h3>
+        </article>
+
+        <article class="exec-card">
+          <div class="exec-card-icon exec-icon-blue">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M12 3v18"/></svg>
+            <span>4</span>
+          </div>
+          <h3 class="exec-h3">Analyse options</h3>
+        </article>
+
+        <article class="exec-card">
+          <div class="exec-card-icon exec-icon-blue">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/></svg>
+            <span>5</span>
+          </div>
+          <h3 class="exec-h3">Generate recommendations</h3>
+        </article>
+
+        <article class="exec-card exec-card-action">
+          <div class="exec-card-icon exec-icon-blue">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>
+            <span>6</span>
+          </div>
+          <h3 class="exec-h3">Review and update</h3>
+        </article>
+      </div>
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="exec-footer">
+  <!-- 7. Illustrative Use Case (Light Blue) -->
+  <section class="exec-section exec-bg-blue">
     <div class="exec-container">
-      <p>APIIC officials review all assumptions, verify departmental clearances and take all final investment decisions.</p>
+      <h2 class="exec-h2">7. Illustrative Use Case: Integrated Water Source and Infrastructure Planning Agent</h2>
+      <div class="exec-grid-3">
+        <article class="exec-card">
+          <div class="exec-card-icon exec-icon-blue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/></svg>
+            <span>Information provided</span>
+          </div>
+          <ul class="exec-clean-list">
+            <li>industrial water demand</li>
+            <li>estate and source locations</li>
+            <li>source availability and allocation</li>
+            <li>water quality</li>
+            <li>existing infrastructure</li>
+            <li>terrain and elevation</li>
+            <li>costs and tariffs</li>
+          </ul>
+        </article>
+
+        <article class="exec-card">
+          <div class="exec-card-icon exec-icon-blue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="8" x2="16" y1="10" y2="10"/></svg>
+            <span>Models applied</span>
+          </div>
+          <ul class="exec-clean-list">
+            <li>Demand Forecasting</li>
+            <li>Source Availability</li>
+            <li>GIS and Distance Optimization</li>
+            <li>Elevation and Energy</li>
+            <li>Infrastructure Investment</li>
+            <li>Operating Cost</li>
+            <li>Revenue and Cost Recovery</li>
+            <li>Source Prioritisation and Scenario</li>
+          </ul>
+        </article>
+
+        <article class="exec-card exec-card-action">
+          <div class="exec-card-icon exec-icon-blue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>Outputs</span>
+          </div>
+          <ul class="exec-clean-list">
+            <li>recommended source mix</li>
+            <li>share and quantity from each source</li>
+            <li>distance and infrastructure requirements</li>
+            <li>capital investment and annual operating expenditure</li>
+            <li>revenue and cost recovery</li>
+            <li>demand-supply gaps</li>
+            <li>comparison of scenarios and reasons</li>
+          </ul>
+        </article>
+      </div>
     </div>
-  </footer>
+  </section>
+
+  <!-- 8, 9, 10 (White) -->
+  <section class="exec-section exec-bg-white">
+    <div class="exec-container">
+      <div class="exec-grid-3">
+        <article class="exec-card">
+          <div class="exec-card-icon exec-icon-blue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+            <span>8. Interoperability Across Services and Agents</span>
+          </div>
+          <p class="exec-body">Land Bank, Investor Facilitation, Water Source, Infrastructure Project Monitoring and Revenue Agents share information, subject to access permissions and data quality.</p>
+        </article>
+
+        <article class="exec-card">
+          <div class="exec-card-icon exec-icon-blue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+            <span>9. Existing Digital Systems and the Central MIS</span>
+          </div>
+          <p class="exec-body">Builds on APIIC's existing digital ecosystem, not replace it: AGILE 2.0 GIS; Land Bank Portal and allotment systems; Citizen Charter and post-allotment services; OBPMS and IALA; online payment and finance records; grievance redressal and investor support; project and departmental records</p>
+        </article>
+
+        <article class="exec-card exec-card-action">
+          <div class="exec-card-icon exec-icon-blue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            <span>10. Value Addition for APIIC</span>
+          </div>
+          <p class="exec-body">Evaluate infrastructure readiness, identify investment requirements, assess financial viability and prioritize projects.</p>
+          <p class="exec-body" style="margin-top: 12px;">Initial step: select a few representative services, confirm models and data requirements, and undertake a pilot.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 </div>
 {% endblock %}
