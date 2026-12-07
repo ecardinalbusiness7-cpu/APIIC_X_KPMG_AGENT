@@ -1,0 +1,5 @@
+row_id,slide_number,table_name,parameter,value,detail
+DECK_HAM_STRUCTURE_01,39,Hybrid Annuity Model (HAM) Structure,APIIC Upfront CAPEX Grant,40%,Milestone-linked grant during construction (partly supported by member industries)
+DECK_HAM_STRUCTURE_02,39,Hybrid Annuity Model (HAM) Structure,SPV / Private Player Share,60%,"SPV designs, builds, finances & operates WTP/SWDP/CETP/ETP"
+DECK_HAM_STRUCTURE_03,39,Hybrid Annuity Model (HAM) Structure,Concession Period,15-20 years,Balance 60% CAPEX + interest + fixed O&M recovered via bi-annual annuities
+DECK_HAM_STRUCTURE_04,39,Hybrid Annuity Model (HAM) Structure,Payment Mechanism,Output-linked,Annuity payments tied to treated water/effluent quality and plant availability

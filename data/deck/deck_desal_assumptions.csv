@@ -1,0 +1,5 @@
+row_id,slide_number,table_name,cost_component,estimate,reference,indicative_note
+DECK_DESAL_ASSUMPTIONS_01,15,Desalination Planning Assumptions,Capex for Seawater Desalination Plant,11.80 Cr/MLD,"Minjur, Nemmeli I&II, Perur, Manori, Dahej, Jamnagar, Thoothukudi SIPCOT, BARC-OSCOM, RIL; escalated at 3.65% p.a. to 2026",Indicative / subject to assumed conditions
+DECK_DESAL_ASSUMPTIONS_02,15,Desalination Planning Assumptions,Capex for Conveyance,10.44 Cr/km,"VOC Port, Mullakadu, Nemmeli; CPI inflation 5.69% p.a. to 2026",Indicative / subject to assumed conditions
+DECK_DESAL_ASSUMPTIONS_03,15,Desalination Planning Assumptions,Opex for Seawater Desalination Plant,0.48 Cr/MLD/yr,Perur and BARC Kalpakkam desalination packages; escalated 3.65% p.a. to 2026,Indicative / subject to assumed conditions
+DECK_DESAL_ASSUMPTIONS_04,15,Desalination Planning Assumptions,Opex for Conveyance,0.05 Cr/km/yr,Perur 400 MLD transmission mains O&M; CPI 5.69% p.a. to 2026,Indicative / subject to assumed conditions

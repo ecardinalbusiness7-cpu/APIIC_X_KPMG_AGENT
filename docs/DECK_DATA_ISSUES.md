@@ -1,0 +1,19 @@
+# KPMG Deck Data Issues & Reconciliation Log (`APIIC - Draft_CETP_Information.pdf`)
+
+All inconsistencies, cross-slide discrepancies, and deck-vs-CSV conflicts are preserved explicitly rather than silently resolved.
+
+| # | Category | Slide(s) / CSV | Discrepancy / Issue | Impact & Handling |
+|---|---|---|---|---|
+| 1 | Naming convention | Slide 2, 19, 23, 27, 31 vs Slide 18 | Overview & section dividers use **Type 1–4**; Slide 18 summary table uses **Type A–D** (Type 1=A, Type 2=B, Type 3=C, Type 4=D). | Mapped both aliases in `deck_reuse_types.csv` and tool search. |
+| 2 | Priority order conflict | Slide 8 vs Slide 18 | Slide 8 sets portfolio priority: **1. Surface Water, 2. Seawater Desalination, 3. Treated Wastewater Reuse, 4. Municipal Supply**. Slide 18 ranks reuse sub-types: **Type A=1, Type C=2, Type D=3, Type B=4**. | Keep portfolio priority separate from reuse sub-type ranking. |
+| 3 | 2027 total demand mismatch | Slide 6 & 30 & 32 vs Slide 12 & 21 & `demand.csv` | Slide 6/30/32 sum Sri City `44.60` + others = **168.6 MLD**. Slide 12/21 and `demand.csv` use Sri City `44.0` -> **168.0 MLD** total. | `reconcile_deck_vs_csv` flags both `168.6 MLD` (deck) and `168.0 MLD` (CSV). |
+| 4 | Column label error | Slide 18 | Type D (*Decentralized CETP + STP Reuse*) says `"Central CETP + reuse network (CETP & STP)"` in Infrastructure Requirement. | Recorded verbatim; flagged as likely copy-paste from Type C/B. |
+| 5 | Broken slide cross-reference | Slide 4 vs Slide 6 | Slide 4 states `"(refer Slide no 8 for detail calculation)"` for 4x water demand, but the demand calculation table is on **Slide 6** (Slide 8 is Portfolio Overview). | Noted in `deck_narrative.json`. |
+| 6 | GVA vs Water multiplier | Slide 4 & 6 | Slide 4 states Manufacturing GVA grows **11x** (`₹3.4L Cr` FY24 to `₹39L Cr` FY40 at 16.5% CAGR) while water demand grows **4x** (`116.9` to `453.8 MLD` = 3.88x). | Explained as sectoral shift + efficiency assumptions. |
+| 7 | Available water mismatch | Slide 12 vs Slide 21 & `sources.csv` | Slide 12 lists Orvakal **60–80 MLD** and Kopparthy **40–50 MLD**; Slide 21 & `sources.csv` allocate **32 MLD** (Srisailam) and **26 MLD** (SPVB). Sri City, Naidupeta, Hindupur say `"Information Not Available"` on Slide 12. | Tools return `"Information Not Available"` for Slide 12 and cite `sources.csv` for live model allocations. |
+| 8 | Type C OPEX discrepancy | Slide 18 vs Slide 29 | Slide 18 lists Type C Annual OPEX as **~₹206 Cr/year**; Slide 29 estate table sums to **₹160.84 Cr/year** (`101.16 MLD × ₹1.59 Cr/MLD`). | Both figures preserved in `deck_reuse_types.csv` and `deck_cetp_economics.csv`. |
+| 9 | Type C break-even discrepancy | Slide 18 vs Slide 29 | Slide 18 lists Type C break-even as **7–9 years**; Slide 29 shows **~20 years** at `₹72/kL` and **~7 years** at `₹96/kL`. | Preserved tariff-dependent split in `deck_cetp_economics.csv`. |
+| 10 | Fresh-water tariff variance | Slide 10 vs Slide 16 vs Slide 20 vs Slide 28 | Fresh/sale tariff varies across slides: **₹20/kL** (VIWSCO Slide 10), **₹60/kL** (APIIC revenue Slide 20 & `tariffs.csv`), **₹120/kL** (Desal Slide 16 & doorstep Slide 28). | Explicitly name which slide/tariff applies to each calculation. |
+| 11 | Duplicated bullets | Slide 14 | `"Strengthens Water Circularity"` repeats the exact two bullets from `"Reliable & Drought-proof Supply"`. | Recorded as deck editorial duplication. |
+| 12 | Desalination scenario scope | Slide 16 vs `alternative_scenarios.csv` | Slide 16 models **4** capacities (**15, 25, 50, 100 MLD**); `alternative_scenarios.csv` includes only **50 MLD** (`₹799 Cr`, 9–10 yrs) and **15 MLD** (unviable). | `get_desalination_scenarios` exposes all 4 deck scenarios; `reconcile_deck_vs_csv` notes 25 & 100 MLD are deck-only. |
+| 13 | Minor typos in deck | Slide 2, 40, 41, 43 | `"Enaggement"` (Slides 2, 40), `"Plann"` (Slide 43), `"Water-stressed estates validated..."` | Cosmetic only; no numeric impact. |

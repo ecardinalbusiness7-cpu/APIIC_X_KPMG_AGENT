@@ -1,0 +1,298 @@
+{% extends "base.html" %}
+{% block title %}How It Works — Common Intelligence Framework{% endblock %}
+{% block content %}
+<div class="working-page">
+  <header class="working-topbar">
+    <a href="/" class="pill-action-btn" aria-label="Back to Chat">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      <span>Back to Chat</span>
+    </a>
+    <a href="/faqs" class="pill-action-btn" aria-label="Curated FAQs"><span>FAQs</span></a>
+    <div class="working-badge">APIIC Architecture &amp; Illustrative Example</div>
+  </header>
+
+  <section class="working-hero">
+    <h1>Common Intelligence Framework for APIIC</h1>
+    <p>Standardized models defined once under 6 common pillars and reused across APIIC services.</p>
+  </section>
+
+  <!-- 1. HOW THE AGENT WILL WORK (6 STEPS) -->
+  <section class="working-card">
+    <h2>How the Agent Will Work</h2>
+    <div class="flow-diagram">
+      <div class="flow-node">
+        <span class="node-step">Step 1</span>
+        <strong>Receive information</strong>
+        <p>The Agent receives data from the relevant APIIC service, district, industrial park or connected system.</p>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">→</div>
+      <div class="flow-node">
+        <span class="node-step">Step 2</span>
+        <strong>Check the data</strong>
+        <p>It checks whether required information is available and flags missing, inconsistent or unusual values for review.</p>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">→</div>
+      <div class="flow-node">
+        <span class="node-step">Step 3</span>
+        <strong>Identify the decision and models</strong>
+        <p>It identifies the relevant pillar and applies the approved models and methods.</p>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">→</div>
+      <div class="flow-node">
+        <span class="node-step">Step 4</span>
+        <strong>Analyse options</strong>
+        <p>It processes the data using agreed rules, calculations, assumptions, benchmarks and scenarios.</p>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">→</div>
+      <div class="flow-node">
+        <span class="node-step">Step 5</span>
+        <strong>Generate recommendations</strong>
+        <p>It presents findings, compares alternatives and explains the basis for suggested actions.</p>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">→</div>
+      <div class="flow-node flow-node-accent">
+        <span class="node-step">Step 6</span>
+        <strong>Review and update</strong>
+        <p>APIIC officials review the results, validate assumptions and take decisions. Updated information can be used for subsequent analysis.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. DATA USED -->
+  <section class="working-card">
+    <h2>Data Used</h2>
+    <p class="section-sub">Plain-language service inputs from APIIC departments and state agencies.</p>
+    <div class="data-grid">
+      <div class="data-pill"><strong>1. Water Demand</strong><span>Daily water needed now (2026–2027) and in 2040.</span></div>
+      <div class="data-pill"><strong>2. Park Locations</strong><span>Where each industrial park sits on the map.</span></div>
+      <div class="data-pill"><strong>3. Reservoirs &amp; Canals</strong><span>How much spare water is available at each source.</span></div>
+      <div class="data-pill"><strong>4. Water Allocations</strong><span>Existing commitments and irrigation priorities.</span></div>
+      <div class="data-pill"><strong>5. Recycled Water (STPs)</strong><span>Treated municipal wastewater available for reuse.</span></div>
+      <div class="data-pill"><strong>6. Groundwater Quality</strong><span>Whether underground water is safe or too salty.</span></div>
+      <div class="data-pill"><strong>7. Distance &amp; Slope</strong><span>Pipe length and whether water flows downhill or needs pumping.</span></div>
+      <div class="data-pill"><strong>8. Existing Pipes</strong><span>Pipelines and pumps already built on the route.</span></div>
+      <div class="data-pill"><strong>9. Construction &amp; Running Costs</strong><span>Standard pipe cost (₹2 Cr/km) and annual operating cost.</span></div>
+      <div class="data-pill"><strong>10. Water Tariffs</strong><span>Billing rates (₹60/kL fresh, ₹96/kL reuse) and 80% collection.</span></div>
+    </div>
+  </section>
+
+  <!-- 3. COMMON PILLARS FOR APIIC -->
+  <section class="working-card">
+    <h2>Common Pillars for APIIC</h2>
+    <div class="pillars-grid">
+      <div class="pillar-box">
+        <h3>1. Business Development</h3>
+        <p><strong>Question:</strong> How can APIIC attract and facilitate more investment?</p>
+        <span>Matches investor land (acres) and water (MLD) needs against available parks.</span>
+      </div>
+      <div class="pillar-box">
+        <h3>2. Revenue Augmentation</h3>
+        <p><strong>Question:</strong> How can APIIC improve revenue from existing services and assets?</p>
+        <span>Detects billing arrears, collection gaps, and under-used infrastructure.</span>
+      </div>
+      <div class="pillar-box">
+        <h3>3. Cost Optimization</h3>
+        <p><strong>Question:</strong> How can APIIC deliver the same or better service at lower cost?</p>
+        <span>Compares unit costs, gravity vs. pumping routes, and reuse vs. desalination.</span>
+      </div>
+      <div class="pillar-box">
+        <h3>4. Financial Modelling &amp; Planning</h3>
+        <p><strong>Question:</strong> What will an option cost, earn, and require for funding?</p>
+        <span>Estimates one-time CAPEX, annual OPEX, revenue, cost recovery, and payback.</span>
+      </div>
+      <div class="pillar-box">
+        <h3>5. Operational Efficiency</h3>
+        <p><strong>Question:</strong> How can services be delivered faster and more reliably?</p>
+        <span>Checks data completeness and flags supply or approval bottlenecks early.</span>
+      </div>
+      <div class="pillar-box">
+        <h3>6. Performance Monitoring</h3>
+        <p><strong>Question:</strong> Are services, projects, and commitments on track?</p>
+        <span>Tracks project delays, cost overruns, and target-versus-actual milestones.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. STANDARDIZED MODEL CHAIN & REUSABILITY -->
+  <section class="working-card">
+    <h2>Standardized Models &amp; Cross-Service Reusability</h2>
+    <p class="section-sub">The output of one model becomes the input to the next—allowing one connected decision instead of disconnected reports.</p>
+
+    <div class="model-chain">
+      <div class="chain-item"><span>M1</span><strong>Demand Forecast</strong><small>Estimates water needed</small></div>
+      <div class="chain-arrow">→</div>
+      <div class="chain-item"><span>M2</span><strong>Source Availability</strong><small>Checks spare water &amp; gaps</small></div>
+      <div class="chain-arrow">→</div>
+      <div class="chain-item"><span>M3</span><strong>GIS &amp; Distance</strong><small>Factor: 1.00 to 1.35</small></div>
+      <div class="chain-arrow">→</div>
+      <div class="chain-item"><span>M4</span><strong>Elevation &amp; Energy</strong><small>Gravity 0.75 to Lift 1.30</small></div>
+      <div class="chain-arrow">→</div>
+      <div class="chain-item"><span>M5</span><strong>CAPEX Model</strong><small>Length × ₹2 Cr/km × 1.40</small></div>
+      <div class="chain-arrow">→</div>
+      <div class="chain-item"><span>M6</span><strong>OPEX Model</strong><small>Flow × Base × Dist × Elev</small></div>
+      <div class="chain-arrow">→</div>
+      <div class="chain-item"><span>M7</span><strong>Revenue &amp; Recovery</strong><small>Flow × 365 × Tariff × 80%</small></div>
+      <div class="chain-arrow">→</div>
+      <div class="chain-item chain-item-end"><span>M8</span><strong>Scenario Ranking</strong><small>Ranks options on cost &amp; security</small></div>
+    </div>
+
+    <div class="reuse-banner">
+      <strong>Reused Across Services:</strong> The exact same standardized models power the
+      <em>Water Source Agent</em>, <em>Land Bank Agent</em>, <em>Investor Facilitation Agent</em>,
+      <em>Revenue Management Agent</em>, and <em>Project Monitoring Agent</em>—only the service-specific inputs change.
+    </div>
+  </section>
+
+  <!-- 5. VISUAL FLOWCHART: 6-STEP CAPEX PHASING EXAMPLE -->
+  <section class="working-card">
+    <h2>Illustrative Visual Flow: Phasing Infrastructure CAPEX (2027 BAU → 2040 Rapid Growth)</h2>
+    <div class="ex-question-banner">
+      <span class="ex-q-label">EXECUTIVE QUESTION</span>
+      <strong>How should APIIC phase infrastructure CAPEX between 2027 BAU and 2040 Rapid Growth?</strong>
+    </div>
+
+    <div class="vflow-stack">
+      <!-- STEP 1 -->
+      <div class="vflow-step">
+        <div class="vflow-step-head">
+          <span class="vflow-badge">STEP 1</span>
+          <strong>Receive Information</strong>
+          <span class="vflow-highlight hl-data">DATA USED</span>
+        </div>
+        <div class="vflow-pills">
+          <span class="vpill vpill-data">Industrial Demand Forecasts (168.0 MLD in 2027 BAU → 356.1 MLD in 2040 BAU → 471.7 MLD in 2040 Rapid)</span>
+          <span class="vpill vpill-data">Water Sources &amp; Reservoirs (Kandaleru, Srisailam, STPs, Coastal Nodes)</span>
+          <span class="vpill vpill-data">Pipeline Routes &amp; Elevation</span>
+          <span class="vpill vpill-data">Reuse (Types A–D) &amp; Desalination Scenarios (15–100 MLD)</span>
+          <span class="vpill vpill-data">Tariffs &amp; Cost Benchmarks (₹60–₹120/kL)</span>
+        </div>
+      </div>
+
+      <div class="vflow-connector" aria-hidden="true">↓</div>
+
+      <!-- STEP 2 -->
+      <div class="vflow-step">
+        <div class="vflow-step-head">
+          <span class="vflow-badge">STEP 2</span>
+          <strong>Check the Data</strong>
+          <span class="vflow-highlight hl-check">VALIDATION &amp; FLAGS</span>
+        </div>
+        <div class="vflow-flags-grid">
+          <div class="vflag vflag-ok">
+            <strong>✓ Verified Baseline</strong>
+            <span>All park GPS coordinates, pipeline distances, and elevation lifts validated.</span>
+          </div>
+          <div class="vflag vflag-warn">
+            <strong>⚠ Flagged Variance (Reconciled)</strong>
+            <span>0.6 MLD rounding gap between 168.0 MLD allocation baseline and 168.6 MLD strategy summary reconciled.</span>
+          </div>
+          <div class="vflag vflag-alert">
+            <strong>⚠ Flagged Supply &amp; Policy Risk</strong>
+            <span>G.O.Ms.No.57 irrigation priority limits drought-year surface draw; 2040 Rapid deficits spike at Kopparthy (113.8 MLD) &amp; Naidupeta (89.9 MLD).</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="vflow-connector" aria-hidden="true">↓</div>
+
+      <!-- STEP 3 -->
+      <div class="vflow-step">
+        <div class="vflow-step-head">
+          <span class="vflow-badge">STEP 3</span>
+          <strong>Identify Decision, Business Pillars &amp; Models</strong>
+          <span class="vflow-highlight hl-pillar">BUSINESS PILLARS</span>
+          <span class="vflow-highlight hl-model">MODELS</span>
+        </div>
+        <div class="vflow-two-col">
+          <div class="vsub-box vsub-pillar">
+            <div class="vsub-title">Selected Business Pillars</div>
+            <div class="vflow-pills">
+              <span class="vpill vpill-pillar">Cost Optimization</span>
+              <span class="vpill vpill-pillar">Financial Modelling &amp; Planning</span>
+              <span class="vpill vpill-pillar">Operational Efficiency</span>
+            </div>
+          </div>
+          <div class="vsub-box vsub-model">
+            <div class="vsub-title">Applied Standardized Models</div>
+            <div class="vflow-pills">
+              <span class="vpill vpill-model">Demand Forecast (M1)</span>
+              <span class="vpill vpill-model">Source Availability (M2)</span>
+              <span class="vpill vpill-model">GIS Distance (M3)</span>
+              <span class="vpill vpill-model">Elevation &amp; Energy (M4)</span>
+              <span class="vpill vpill-model">CAPEX Model (M5)</span>
+              <span class="vpill vpill-model">OPEX Model (M6)</span>
+              <span class="vpill vpill-model">Revenue &amp; Recovery (M7)</span>
+              <span class="vpill vpill-model">Scenario Ranking (M8)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vflow-connector" aria-hidden="true">↓</div>
+
+      <!-- STEP 4 -->
+      <div class="vflow-step">
+        <div class="vflow-step-head">
+          <span class="vflow-badge">STEP 4</span>
+          <strong>Analyse Options &amp; Run Calculations</strong>
+          <span class="vflow-highlight hl-calc">WORKED MATH</span>
+        </div>
+        <div class="vflow-calc-grid">
+          <div class="vcalc-card">
+            <span class="vcalc-phase">Phase 1 · 2027 BAU (168 MLD)</span>
+            <strong>Municipal STP Reuse (Type A)</strong>
+            <p>CAPEX: <strong>₹412 Cr</strong> (5-park portfolio: <strong>₹552.7 Cr</strong>)<br>
+               OPEX: <strong>₹148.9 Cr/yr</strong> · Net Revenue: <strong>₹226 Cr/yr</strong><br>
+               Payback: 552.7 ÷ 77.1 ≈ <strong>5–6 yrs (Type A) / 8–10 yrs (Portfolio)</strong></p>
+          </div>
+          <div class="vcalc-card">
+            <span class="vcalc-phase">Phase 2 · 2040 Rapid (471.7 MLD)</span>
+            <strong>Coastal Desalination (50–100 MLD)</strong>
+            <p>50 MLD CAPEX: <strong>₹799.01 Cr</strong> → <strong>9–10 yr payback</strong> (@ ₹120/kL)<br>
+               100 MLD CAPEX: <strong>₹1,389 Cr</strong> → <strong>7–8 yr payback</strong><br>
+               15 MLD CAPEX: <strong>Unviable</strong> (fixed intake overhead too high)</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="vflow-connector" aria-hidden="true">↓</div>
+
+      <!-- STEP 5 -->
+      <div class="vflow-step">
+        <div class="vflow-step-head">
+          <span class="vflow-badge">STEP 5</span>
+          <strong>Generate Recommendations</strong>
+        </div>
+        <div class="vflow-rec-grid">
+          <div class="vrec-card vrec-primary">
+            <span class="vrec-tag">PHASE 1 · IMMEDIATE (2027 BAU)</span>
+            <strong>Deploy Type A Municipal STP Reuse (#1 Ranked)</strong>
+            <p>Commits <strong>₹412 Cr CAPEX</strong> first for fastest <strong>5–6 yr payback</strong> under HAM 40/60 (40% grant, 60% annuity), avoiding premature mega-CAPEX.</p>
+          </div>
+          <div class="vrec-card vrec-secondary">
+            <span class="vrec-tag">PHASE 2 · TRIGGERED (2030–2040 RAPID)</span>
+            <strong>Stage 50–100 MLD Coastal Desalination &amp; Regional CETPs</strong>
+            <p>Pre-clear pipeline RoW corridors now; trigger <strong>₹799–₹1,389 Cr</strong> desalination CAPEX only as industrial occupancy crosses 70%.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="vflow-connector" aria-hidden="true">↓</div>
+
+      <!-- STEP 6 -->
+      <div class="vflow-step vflow-step-last">
+        <div class="vflow-step-head">
+          <span class="vflow-badge">STEP 6</span>
+          <strong>Review &amp; Update</strong>
+        </div>
+        <div class="vflow-review-bar">
+          Officials validate HAM 40/60 grant terms, RoW clearances, and tariff sensitivity (e.g., What-If reuse tariff drops from ₹96/kL to ₹60/kL). Any updated input automatically reruns Steps 1–5 with refreshed CAPEX phasing and payback.
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

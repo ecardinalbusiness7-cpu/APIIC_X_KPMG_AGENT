@@ -1,0 +1,170 @@
+# APIIC Integrated Decision Support Framework - Standard Model Parameters
+# All parameters are configurable here (not hard-coded in Python modules).
+# Data status: MOCK / ILLUSTRATIVE for prototype demonstration.
+
+data_status: "MOCK/ILLUSTRATIVE"
+currency: "INR Cr"
+distance_unit: "km"
+flow_unit: "MLD"
+
+capex:
+  pipeline_cost_cr_per_km: 2.0
+  infrastructure_uplift_factor: 1.40  # 40% covers pumping, storage, electrical, SCADA, contingencies
+
+opex:
+  default_base_opex_cr_per_mld_yr: 0.75
+  pipe_size_base_opex:
+    large: 0.80    # > 25 MLD or major trunk mains
+    medium: 0.75   # 15 - 25 MLD
+    small: 0.70    # < 15 MLD or secondary STP reuse mains
+  distance_factors:
+    - max_km: 25.0
+      factor: 1.00
+    - max_km: 50.0
+      factor: 1.10
+    - max_km: 100.0
+      factor: 1.20
+    - max_km: 999999.0
+      factor: 1.35
+  elevation_factors:
+    gravity_drop_factor: 0.75       # elevation_diff_m < 0
+    rise_brackets:
+      - max_m: 100.0
+        factor: 1.00
+      - max_m: 300.0
+        factor: 1.15
+      - max_m: 999999.0
+        factor: 1.30
+
+revenue:
+  fresh_tariff_rs_per_kl: 60.0
+  reuse_tariff_rs_per_kl: 96.0
+  collection_efficiency: 0.80
+  days_per_year: 365
+  kl_per_mld: 1000
+  rs_per_crore: 10000000
+
+demand_forecasting:
+  default_annual_growth_rate: 0.045
+  scenario_multipliers:
+    BAU: 1.0
+    rapid_growth: 1.30
+
+source_priority_order:
+  - reservoir
+  - canal
+  - seawater
+  - STP
+  - municipal
+
+validation_rules:
+  min_demand_mld: 0.0
+  max_demand_mld: 500.0
+  min_tariff_rs_per_kl: 5.0
+  max_tariff_rs_per_kl: 250.0
+  min_collection_efficiency: 0.1
+  max_collection_efficiency: 1.0
+  lat_bounds: [12.5, 19.5]   # Andhra Pradesh latitude bounds
+  lon_bounds: [76.5, 85.0]   # Andhra Pradesh longitude bounds
+  share_sum_tolerance_pct: 2.0
+
+model_readiness_registry:
+  demand_forecasting:
+    model_id: "M1_DEMAND_FORECAST"
+    name: "Demand Forecasting Model"
+    type: "forecasting"
+    version: "1.0.0"
+    pillars: ["Business Development", "Financial Modelling and Planning"]
+    inputs_required: ["estate_id", "year", "scenario", "growth_rate"]
+    data_availability: "Mock / Historical & Projected"
+    accuracy_validation_status: "Calibrated to 2027 BAU reference (168 MLD)"
+    reuse_potential: "High (reusable for power, land, gas demand)"
+    readiness: "ready for pilot"
+  source_availability:
+    model_id: "M2_SOURCE_AVAILABILITY"
+    name: "Source Availability Model"
+    type: "rules-based"
+    version: "1.0.0"
+    pillars: ["Operational Efficiency", "Performance Monitoring"]
+    inputs_required: ["available_MLD", "existing_allocation_MLD", "estate_demand_MLD"]
+    data_availability: "Mock / Water Resources Dept"
+    accuracy_validation_status: "Validated against reference shares"
+    reuse_potential: "High (reusable for power grid & plot availability)"
+    readiness: "ready for pilot"
+  gis_distance:
+    model_id: "M3_GIS_DISTANCE"
+    name: "GIS and Distance Optimization Model"
+    type: "GIS-based"
+    version: "1.0.0"
+    pillars: ["Cost Optimization", "Operational Efficiency"]
+    inputs_required: ["source_lat", "source_lon", "estate_lat", "estate_lon", "distance_km"]
+    data_availability: "Mock / AGILE 2.0 GIS coordinates"
+    accuracy_validation_status: "Verified with haversine fallback"
+    reuse_potential: "High (reusable across all spatial infrastructure)"
+    readiness: "ready for pilot"
+  elevation_energy:
+    model_id: "M4_ELEVATION_ENERGY"
+    name: "Elevation and Energy Model"
+    type: "GIS-based"
+    version: "1.0.0"
+    pillars: ["Cost Optimization", "Financial Modelling and Planning"]
+    inputs_required: ["elevation_diff_m"]
+    data_availability: "Mock / Terrain DEM"
+    accuracy_validation_status: "Validated (0.75 gravity, 1.30 >300m rise)"
+    reuse_potential: "Medium (pumping, drainage, road gradients)"
+    readiness: "needs better data"
+  infrastructure_capex:
+    model_id: "M5_INFRA_CAPEX"
+    name: "Infrastructure Investment (CAPEX) Model"
+    type: "financial"
+    version: "1.0.0"
+    pillars: ["Financial Modelling and Planning", "Cost Optimization"]
+    inputs_required: ["distance_km", "existing_infra", "pipeline_cost_cr_per_km", "uplift_factor"]
+    data_availability: "Mock / Schedule of Rates 2025-26"
+    accuracy_validation_status: "Verified within 0.5% of ₹552.7 Cr"
+    reuse_potential: "High (reusable for roads, power lines, CETPs)"
+    readiness: "ready for pilot"
+  operating_cost:
+    model_id: "M6_OPERATING_COST"
+    name: "Operating Cost (OPEX) Model"
+    type: "financial"
+    version: "1.0.0"
+    pillars: ["Cost Optimization", "Financial Modelling and Planning"]
+    inputs_required: ["flow_MLD", "base_opex_per_MLD", "distance_factor", "elevation_factor"]
+    data_availability: "Mock / O&M benchmarks"
+    accuracy_validation_status: "Verified within 0.5% of ₹148.9 Cr/yr"
+    reuse_potential: "High (reusable across all utility O&M)"
+    readiness: "ready for pilot"
+  revenue_recovery:
+    model_id: "M7_REVENUE_RECOVERY"
+    name: "Revenue and Cost Recovery Model"
+    type: "financial"
+    version: "1.0.0"
+    pillars: ["Revenue Augmentation", "Financial Modelling and Planning"]
+    inputs_required: ["flow_MLD", "tariff_per_kL", "collection_efficiency", "opex_cr_yr"]
+    data_availability: "Mock / APIIC tariff schedule"
+    accuracy_validation_status: "Verified (Kandaleru-Sri City ₹42 Cr/yr)"
+    reuse_potential: "High (reusable for billing, rentals, IALA)"
+    readiness: "ready for pilot"
+  source_prioritization:
+    model_id: "M8_SOURCE_PRIORITIZATION"
+    name: "Source Prioritization and Selection Model"
+    type: "optimization"
+    version: "1.0.0"
+    pillars: ["Operational Efficiency", "Business Development"]
+    inputs_required: ["priority_rules", "sources", "routes", "estate_demand_MLD"]
+    data_availability: "Mock / Policy priority rules"
+    accuracy_validation_status: "Validated on 5-estate reference case"
+    reuse_potential: "High (allocation & allotment optimization)"
+    readiness: "ready for pilot"
+  scenario_assessment:
+    model_id: "M9_SCENARIO_ASSESSMENT"
+    name: "Scenario Assessment and Ranking Model"
+    type: "predictive"
+    version: "1.0.0"
+    pillars: ["Financial Modelling and Planning", "Performance Monitoring", "Cost Optimization"]
+    inputs_required: ["scenarios", "weights"]
+    data_availability: "Mock / Illustrative scenario benchmarks"
+    accuracy_validation_status: "Needs stakeholder weight calibration"
+    reuse_potential: "High (multi-criteria decision analysis across services)"
+    readiness: "needs further validation"

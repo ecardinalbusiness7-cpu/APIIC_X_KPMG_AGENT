@@ -1,0 +1,7 @@
+row_id,slide_number,table_name,estate,fw_demand_2027_MLD,sD_rev_fw_MLD,sD_om_Cr,sD_rev_Cr,sD_net_Cr
+DECK_TYPE4_BLEND_01,32,Type 4 Blend (50% FW + 45% CETP + 5% STP),Sri City,44.6,22.3,52.98,115.58,62.6
+DECK_TYPE4_BLEND_02,32,Type 4 Blend (50% FW + 45% CETP + 5% STP),Orvakal,42.0,21.0,52.01,108.84,56.84
+DECK_TYPE4_BLEND_03,32,Type 4 Blend (50% FW + 45% CETP + 5% STP),Kopparthy,46.0,23.0,59.85,119.21,59.36
+DECK_TYPE4_BLEND_04,32,Type 4 Blend (50% FW + 45% CETP + 5% STP),Naidupeta,21.0,10.5,25.33,54.42,29.1
+DECK_TYPE4_BLEND_05,32,Type 4 Blend (50% FW + 45% CETP + 5% STP),Hindupur,15.0,7.5,17.63,38.87,21.24
+DECK_TYPE4_BLEND_06,32,Type 4 Blend (50% FW + 45% CETP + 5% STP),Total,168.6,84.3,207.79,436.93,229.13

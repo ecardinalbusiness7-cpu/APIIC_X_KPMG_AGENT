@@ -1,0 +1,7 @@
+row_id,slide_number,table_name,estate,demand_2027_MLD,s1_rev_Cr,s1_net_Cr,s2_sources,s2_rev_96_Cr,s2_net_Cr,indicative_note
+DECK_STP_REVENUE_01,22,Type 1 Scenario 1 vs Scenario 2 Revenue,Sricity,44,78.0,60.0,Kandaleru 24 (55%) + Tirupati STP 20 (45%),86.4,62.0,Indicative / subject to assumed conditions
+DECK_STP_REVENUE_02,22,Type 1 Scenario 1 vs Scenario 2 Revenue,Orvakal,42,74.0,53.0,Srisailam 32 (76%) + Kurnool STP 9.9 (24%),78.1,54.0,Indicative / subject to assumed conditions
+DECK_STP_REVENUE_03,22,Type 1 Scenario 1 vs Scenario 2 Revenue,Kopparthy,46,81.0,52.0,SPVB 26 (57%) + Kadapa STP 20 (43%),90.0,59.0,Indicative / subject to assumed conditions
+DECK_STP_REVENUE_04,22,Type 1 Scenario 1 vs Scenario 2 Revenue,Naidupeta,21,37.0,28.0,Kandaleru 12.6 (60%) + Nellore STP 8.4 (40%),40.7,29.0,Indicative / subject to assumed conditions
+DECK_STP_REVENUE_05,22,Type 1 Scenario 1 vs Scenario 2 Revenue,Hindupur,15,26.0,20.0,Gollapalli 15 (100%),26.3,20.0,Indicative / subject to assumed conditions
+DECK_STP_REVENUE_06,22,Type 1 Scenario 1 vs Scenario 2 Revenue,Total,168,295.0,213.0,5 Estates Combined (+₹13 Cr gain),321.0,226.0,Indicative / subject to assumed conditions

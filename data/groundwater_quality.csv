@@ -1,0 +1,81 @@
+zone_id,estate_id,potable,TDS_mg_L,source,data_status,aquifer_type,depth_to_water_m,cgwb_category,fluoride_mg_L,extraction_restriction
+GW_SRICITY_1,EST_SRICITY,Y,480,APSAC (Mock),MOCK,Alluvial Coastal,6.5,Safe,0.4,Permitted with Piezometer
+GW_ORVAKAL_1,EST_ORVAKAL,N,1420,APSAC (Mock),MOCK,Crystalline Hard Rock,8.8,Semi-Critical,0.57,Permitted with Piezometer
+GW_KOPPARTHY_1,EST_KOPPARTHY,N,1680,APSAC (Mock),MOCK,Crystalline Hard Rock,11.1,Saline,0.74,Industrial Borewells Restricted
+GW_NAIDUPETA_1,EST_NAIDUPETA,Y,520,APSAC (Mock),MOCK,Alluvial Coastal,13.4,Safe,0.91,Permitted with Piezometer
+GW_HINDUPUR_1,EST_HINDUPUR,N,1310,APSAC (Mock),MOCK,Crystalline Hard Rock,15.7,Semi-Critical,1.08,Permitted with Piezometer
+GW_ATCHUTAPURAM_1,EST_ATCHUTAPURAM,N,1850,APSAC (Mock),MOCK,Alluvial Coastal,18.0,Saline,1.25,Industrial Borewells Restricted
+GW_MENAKUR_1,EST_MENAKUR,Y,540,APSAC (Mock),MOCK,Alluvial Coastal,20.3,Safe,1.42,Permitted with Piezometer
+GW_PYDIBHIMAVARAM_1,EST_PYDIBHIMAVARAM,N,1240,APSAC (Mock),MOCK,Alluvial Coastal,22.6,Semi-Critical,1.59,Permitted with Piezometer
+GW_DONAKONDA_1,EST_DONAKONDA,N,1580,APSAC (Mock),MOCK,Alluvial Coastal,24.9,Saline,1.76,Industrial Borewells Restricted
+GW_MALLAVALLI_1,EST_MALLAVALLI,Y,560,APSAC (Mock),MOCK,Alluvial Coastal,27.2,Safe,0.53,Permitted with Piezometer
+GW_KAKINADA_1,EST_KAKINADA,N,1760,APSAC (Mock),MOCK,Alluvial Coastal,29.5,Saline,0.7,Industrial Borewells Restricted
+GW_MULAPETA_1,EST_MULAPETA,N,1450,APSAC (Mock),MOCK,Alluvial Coastal,7.8,Semi-Critical,0.87,Permitted with Piezometer
+GW_ETCHERLA_1,EST_ETCHERLA,Y,580,APSAC (Mock),MOCK,Alluvial Coastal,10.1,Safe,1.04,Permitted with Piezometer
+GW_PARVATHIPURAM_1,EST_PARVATHIPURAM,Y,410,APSAC (Mock),MOCK,Alluvial Coastal,12.4,Safe,1.21,Permitted with Piezometer
+GW_BOBBILI_1,EST_BOBBILI,Y,540,APSAC (Mock),MOCK,Alluvial Coastal,14.7,Safe,1.38,Permitted with Piezometer
+GW_GAJAPATHINAGARAM_1,EST_GAJAPATHINAGARAM,Y,590,APSAC (Mock),MOCK,Alluvial Coastal,17.0,Safe,1.55,Permitted with Piezometer
+GW_GAMBHIRAM_1,EST_GAMBHIRAM,N,880,APSAC (Mock),MOCK,Alluvial Coastal,19.3,Safe,1.72,Permitted with Piezometer
+GW_GAMBHEERAMPHASE2_1,EST_GAMBHEERAMPHASE2,N,1120,APSAC (Mock),MOCK,Alluvial Coastal,21.6,Semi-Critical,0.49,Permitted with Piezometer
+GW_PARAWADA_1,EST_PARAWADA,N,1640,APSAC (Mock),MOCK,Alluvial Coastal,23.9,Saline,0.66,Industrial Borewells Restricted
+GW_RAMBILLI_1,EST_RAMBILLI,N,1510,APSAC (Mock),MOCK,Alluvial Coastal,26.2,Saline,0.83,Industrial Borewells Restricted
+GW_NAKKAPALLI_1,EST_NAKKAPALLI,N,1490,APSAC (Mock),MOCK,Alluvial Coastal,28.5,Semi-Critical,1.0,Permitted with Piezometer
+GW_PADERU_1,EST_PADERU,Y,360,APSAC (Mock),MOCK,Alluvial Coastal,6.8,Safe,1.17,Permitted with Piezometer
+GW_PEDDAPURAM_1,EST_PEDDAPURAM,Y,520,APSAC (Mock),MOCK,Alluvial Coastal,9.1,Safe,1.34,Permitted with Piezometer
+GW_PITHAPURAM_1,EST_PITHAPURAM,Y,550,APSAC (Mock),MOCK,Alluvial Coastal,11.4,Safe,1.51,Permitted with Piezometer
+GW_VEMAGIRI_1,EST_VEMAGIRI,Y,470,APSAC (Mock),MOCK,Alluvial Coastal,13.7,Safe,1.68,Permitted with Piezometer
+GW_RAJANAGARAM_1,EST_RAJANAGARAM,Y,490,APSAC (Mock),MOCK,Alluvial Coastal,16.0,Safe,0.45,Permitted with Piezometer
+GW_AMALAPURAM_1,EST_AMALAPURAM,N,980,APSAC (Mock),MOCK,Alluvial Coastal,18.3,Semi-Critical,0.62,Permitted with Piezometer
+GW_YANAMBORDER_1,EST_YANAMBORDER,N,1180,APSAC (Mock),MOCK,Alluvial Coastal,20.6,Semi-Critical,0.79,Permitted with Piezometer
+GW_ELURU_1,EST_ELURU,Y,510,APSAC (Mock),MOCK,Alluvial Coastal,22.9,Safe,0.96,Permitted with Piezometer
+GW_JANGAREDDYGUDEM_1,EST_JANGAREDDYGUDEM,Y,440,APSAC (Mock),MOCK,Alluvial Coastal,25.2,Safe,1.13,Permitted with Piezometer
+GW_BHIMAVARAM_1,EST_BHIMAVARAM,N,890,APSAC (Mock),MOCK,Alluvial Coastal,27.5,Safe,1.3,Permitted with Piezometer
+GW_TADEPALLIGUDEM_1,EST_TADEPALLIGUDEM,Y,495,APSAC (Mock),MOCK,Alluvial Coastal,29.8,Safe,1.47,Permitted with Piezometer
+GW_MACHILIPATNAM_1,EST_MACHILIPATNAM,N,1340,APSAC (Mock),MOCK,Alluvial Coastal,8.1,Semi-Critical,1.64,Permitted with Piezometer
+GW_AUTONAGARVJA_1,EST_AUTONAGARVJA,Y,570,APSAC (Mock),MOCK,Alluvial Coastal,10.4,Safe,0.41,Permitted with Piezometer
+GW_KONDAPALLI_1,EST_KONDAPALLI,N,740,APSAC (Mock),MOCK,Alluvial Coastal,12.7,Safe,0.58,Permitted with Piezometer
+GW_JAGGAYYAPETA_1,EST_JAGGAYYAPETA,N,1080,APSAC (Mock),MOCK,Alluvial Coastal,15.0,Semi-Critical,0.75,Permitted with Piezometer
+GW_MANGALAGIRI_1,EST_MANGALAGIRI,Y,540,APSAC (Mock),MOCK,Alluvial Coastal,17.3,Safe,0.92,Permitted with Piezometer
+GW_PERECHERLA_1,EST_PERECHERLA,N,680,APSAC (Mock),MOCK,Alluvial Coastal,19.6,Safe,1.09,Permitted with Piezometer
+GW_NADIKUDI_1,EST_NADIKUDI,N,1220,APSAC (Mock),MOCK,Alluvial Coastal,21.9,Semi-Critical,1.26,Permitted with Piezometer
+GW_CHILAKALURIPET_1,EST_CHILAKALURIPET,N,820,APSAC (Mock),MOCK,Alluvial Coastal,24.2,Safe,1.43,Permitted with Piezometer
+GW_NIZAMPATNAM_1,EST_NIZAMPATNAM,N,1420,APSAC (Mock),MOCK,Alluvial Coastal,26.5,Semi-Critical,1.6,Permitted with Piezometer
+GW_CHIRALA_1,EST_CHIRALA,N,1190,APSAC (Mock),MOCK,Alluvial Coastal,28.8,Semi-Critical,1.77,Permitted with Piezometer
+GW_ONGOLE_1,EST_ONGOLE,N,1360,APSAC (Mock),MOCK,Alluvial Coastal,7.1,Semi-Critical,0.54,Permitted with Piezometer
+GW_ADONI_1,EST_ADONI,N,1480,APSAC (Mock),MOCK,Crystalline Hard Rock,9.4,Semi-Critical,0.71,Permitted with Piezometer
+GW_YEMMIGANUR_1,EST_YEMMIGANUR,N,1390,APSAC (Mock),MOCK,Crystalline Hard Rock,11.7,Semi-Critical,0.88,Permitted with Piezometer
+GW_NANDYAL_1,EST_NANDYAL,N,1290,APSAC (Mock),MOCK,Crystalline Hard Rock,14.0,Semi-Critical,1.05,Permitted with Piezometer
+GW_BETHAMCHERLA_1,EST_BETHAMCHERLA,N,1540,APSAC (Mock),MOCK,Crystalline Hard Rock,16.3,Saline,1.22,Industrial Borewells Restricted
+GW_ANANTAPUR_1,EST_ANANTAPUR,N,1460,APSAC (Mock),MOCK,Crystalline Hard Rock,18.6,Semi-Critical,1.39,Permitted with Piezometer
+GW_KALYANDURG_1,EST_KALYANDURG,N,1590,APSAC (Mock),MOCK,Crystalline Hard Rock,20.9,Saline,1.56,Industrial Borewells Restricted
+GW_PENUKONDA_1,EST_PENUKONDA,N,1380,APSAC (Mock),MOCK,Crystalline Hard Rock,23.2,Semi-Critical,1.73,Permitted with Piezometer
+GW_TIRUPATIEMC_1,EST_TIRUPATIEMC,Y,530,APSAC (Mock),MOCK,Alluvial Coastal,25.5,Safe,0.5,Permitted with Piezometer
+GW_KUPPAM_1,EST_KUPPAM,N,1180,APSAC (Mock),MOCK,Crystalline Hard Rock,27.8,Semi-Critical,0.67,Permitted with Piezometer
+GW_CHITTOOR_1,EST_CHITTOOR,N,1040,APSAC (Mock),MOCK,Crystalline Hard Rock,30.1,Semi-Critical,0.84,Permitted with Piezometer
+GW_CHEYYERU_1,EST_CHEYYERU,N,1410,APSAC (Mock),MOCK,Crystalline Hard Rock,8.4,Semi-Critical,1.01,Permitted with Piezometer
+GW_MADANAPALLE_1,EST_MADANAPALLE,N,980,APSAC (Mock),MOCK,Crystalline Hard Rock,10.7,Semi-Critical,1.18,Permitted with Piezometer
+GW_KRISHNAPATNAM_1,EST_KRISHNAPATNAM,N,1720,APSAC (Mock),MOCK,Alluvial Coastal,13.0,Saline,1.35,Industrial Borewells Restricted
+GW_NELLORE_1,EST_NELLORE,Y,580,APSAC (Mock),MOCK,Alluvial Coastal,15.3,Safe,1.52,Permitted with Piezometer
+GW_JAMMALAMADUGU_1,EST_JAMMALAMADUGU,N,1620,APSAC (Mock),MOCK,Crystalline Hard Rock,17.6,Saline,1.69,Industrial Borewells Restricted
+GW_ATCHUTAPURAM_P2,EST_ATCHUTAPURAM_P2,Y,614,CGWB / AP Ground Water Dept,Simulated,Alluvial Coastal,19.9,Safe,0.46,Permitted with Piezometer
+GW_PHARMA_CITY_VIZAG,EST_PHARMA_CITY_VIZAG,Y,787,CGWB / AP Ground Water Dept,Simulated,Alluvial Coastal,22.2,Safe,0.63,Permitted with Piezometer
+GW_KAKINADA_SEZ,EST_KAKINADA_SEZ,Y,960,CGWB / AP Ground Water Dept,Simulated,Alluvial Coastal,24.5,Semi-Critical,0.8,Permitted with Piezometer
+GW_NELLORE_IFFCO,EST_NELLORE_IFFCO,N,1133,CGWB / AP Ground Water Dept,Simulated,Alluvial Coastal,26.8,Semi-Critical,0.97,Permitted with Piezometer
+GW_TIRUPATI_EMC2,EST_TIRUPATI_EMC2,N,1306,CGWB / AP Ground Water Dept,Simulated,Alluvial Coastal,29.1,Semi-Critical,1.14,Permitted with Piezometer
+GW_ORVAKAL_P2,EST_ORVAKAL_P2,N,1479,CGWB / AP Ground Water Dept,Simulated,Crystalline Hard Rock,7.4,Semi-Critical,1.31,Permitted with Piezometer
+GW_MALLAVALLI_FOOD,EST_MALLAVALLI_FOOD,N,1652,CGWB / AP Ground Water Dept,Simulated,Alluvial Coastal,9.7,Saline,1.48,Industrial Borewells Restricted
+GW_HINDUPUR_AUTO,EST_HINDUPUR_AUTO,N,1825,CGWB / AP Ground Water Dept,Simulated,Crystalline Hard Rock,12.0,Saline,1.65,Industrial Borewells Restricted
+GW_MACHILIPATNAM_PORT,EST_MACHILIPATNAM_PORT,N,1998,CGWB / AP Ground Water Dept,Simulated,Alluvial Coastal,14.3,Saline,0.42,Industrial Borewells Restricted
+GW_RAMAYAPATNAM_PORT,EST_RAMAYAPATNAM_PORT,Y,521,CGWB / AP Ground Water Dept,Simulated,Alluvial Coastal,16.6,Safe,0.59,Permitted with Piezometer
+GW_KOPPARTHY_EMC,EST_KOPPARTHY_EMC,Y,694,CGWB / AP Ground Water Dept,Simulated,Crystalline Hard Rock,18.9,Safe,0.76,Permitted with Piezometer
+GW_SRIKALAHASTI_IND,EST_SRIKALAHASTI_IND,Y,867,CGWB / AP Ground Water Dept,Simulated,Alluvial Coastal,21.2,Safe,0.93,Permitted with Piezometer
+GW_BOBBILI_TEXTILE,EST_BOBBILI_TEXTILE,N,1040,CGWB / AP Ground Water Dept,Simulated,Alluvial Coastal,23.5,Semi-Critical,1.1,Permitted with Piezometer
+GW_PYDIPARRU_CHEM,EST_PYDIPARRU_CHEM,N,1213,CGWB / AP Ground Water Dept,Simulated,Alluvial Coastal,25.8,Semi-Critical,1.27,Permitted with Piezometer
+GW_JAGGAYYAPETA_CEM,EST_JAGGAYYAPETA_CEM,N,1386,CGWB / AP Ground Water Dept,Simulated,Alluvial Coastal,28.1,Semi-Critical,1.44,Permitted with Piezometer
+GW_GUNTUR_SPICE,EST_GUNTUR_SPICE,N,1559,CGWB / AP Ground Water Dept,Simulated,Alluvial Coastal,30.4,Saline,1.61,Industrial Borewells Restricted
+GW_PIDUGURALLA_LIME,EST_PIDUGURALLA_LIME,N,1732,CGWB / AP Ground Water Dept,Simulated,Alluvial Coastal,8.7,Saline,1.78,Industrial Borewells Restricted
+GW_ONGOLE_GRANITE,EST_ONGOLE_GRANITE,N,1905,CGWB / AP Ground Water Dept,Simulated,Alluvial Coastal,11.0,Saline,0.55,Industrial Borewells Restricted
+GW_TADIPATRI_SOLAR,EST_TADIPATRI_SOLAR,N,2078,CGWB / AP Ground Water Dept,Simulated,Crystalline Hard Rock,13.3,Saline,0.72,Industrial Borewells Restricted
+GW_NANDYAL_AGRO,EST_NANDYAL_AGRO,Y,601,CGWB / AP Ground Water Dept,Simulated,Crystalline Hard Rock,15.6,Safe,0.89,Permitted with Piezometer
+GW_RAJAMAHENDRAVARAM_IT,EST_RAJAMAHENDRAVARAM_IT,Y,774,CGWB / AP Ground Water Dept,Simulated,Alluvial Coastal,17.9,Safe,1.06,Permitted with Piezometer
+GW_SRIKAKULAM_SEAFOOD,EST_SRIKAKULAM_SEAFOOD,Y,947,CGWB / AP Ground Water Dept,Simulated,Alluvial Coastal,20.2,Safe,1.23,Permitted with Piezometer

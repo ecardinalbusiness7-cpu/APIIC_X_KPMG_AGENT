@@ -1,0 +1,12 @@
+row_id,slide_number,table_name,category,rule,value
+DECK_OPEX_ADJUSTMENT_RULES_01,20,TWW Conveyance Assumptions & OPEX Rules,CAPEX,Pipeline CAPEX,"₹2 Cr/km + 40% additional infrastructure cost (intake, pumping, balancing, electrical, SCADA, TTRO, contingencies)"
+DECK_OPEX_ADJUSTMENT_RULES_02,20,TWW Conveyance Assumptions & OPEX Rules,Base OPEX,Base OPEX range,₹0.70-0.80 Cr/MLD-year (Demand >25 MLD: ₹0.70; Demand <25 MLD: ₹0.80)
+DECK_OPEX_ADJUSTMENT_RULES_03,20,TWW Conveyance Assumptions & OPEX Rules,Distance,Pipeline <= 25 km,0% OPEX adjustment (factor 1.00)
+DECK_OPEX_ADJUSTMENT_RULES_04,20,TWW Conveyance Assumptions & OPEX Rules,Distance,Pipeline 25-50 km,+10% OPEX adjustment (factor 1.10)
+DECK_OPEX_ADJUSTMENT_RULES_05,20,TWW Conveyance Assumptions & OPEX Rules,Distance,Pipeline 50-100 km,+20% OPEX adjustment (factor 1.20)
+DECK_OPEX_ADJUSTMENT_RULES_06,20,TWW Conveyance Assumptions & OPEX Rules,Distance,Pipeline > 100 km,+35% OPEX adjustment (factor 1.35)
+DECK_OPEX_ADJUSTMENT_RULES_07,20,TWW Conveyance Assumptions & OPEX Rules,Elevation,Elevation <= 100 m,0% OPEX adjustment (factor 1.00)
+DECK_OPEX_ADJUSTMENT_RULES_08,20,TWW Conveyance Assumptions & OPEX Rules,Elevation,Elevation rise 100-300 m,+15% OPEX adjustment (factor 1.15)
+DECK_OPEX_ADJUSTMENT_RULES_09,20,TWW Conveyance Assumptions & OPEX Rules,Elevation,Elevation rise > 300 m,+30% OPEX adjustment (factor 1.30)
+DECK_OPEX_ADJUSTMENT_RULES_10,20,TWW Conveyance Assumptions & OPEX Rules,Elevation,Elevation drop (gravity flow),-25% OPEX adjustment (factor 0.75)
+DECK_OPEX_ADJUSTMENT_RULES_11,20,TWW Conveyance Assumptions & OPEX Rules,Tariff,APIIC Fresh Water / Collection / STP+TTRO,Fresh ₹60/kL; Collection efficiency 80%; STP treated water (with TTRO) ₹20/kL

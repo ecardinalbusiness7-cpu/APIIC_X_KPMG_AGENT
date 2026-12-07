@@ -1,0 +1,7 @@
+row_id,slide_number,table_name,estate,demand_2027_MLD,sA_om_Cr,sA_rev_Cr,sA_net_Cr,sB_tww_offset_MLD,sB_rev_fw_MLD,sB_om_fw_Cr,sB_net_fw_Cr,sB_net_tww_Cr,sB_total_net_Cr
+DECK_CETP_FINANCE_IMPACT_01,30,Type 3 Financial Impact (100% TWW Offtake),Sri City,44.6,18.06,78.14,60.08,20.07,24.53,9.93,33.04,27.78,60.82
+DECK_CETP_FINANCE_IMPACT_02,30,Type 3 Financial Impact (100% TWW Offtake),Orvakal,42.0,20.16,73.58,53.42,18.9,23.1,11.09,29.38,26.16,55.54
+DECK_CETP_FINANCE_IMPACT_03,30,Type 3 Financial Impact (100% TWW Offtake),Kopparthy,46.0,28.7,80.59,51.89,20.7,25.3,15.79,28.54,28.65,57.19
+DECK_CETP_FINANCE_IMPACT_04,30,Type 3 Financial Impact (100% TWW Offtake),Naidupeta,21.0,8.82,36.79,27.97,9.45,11.55,4.85,15.38,13.08,28.46
+DECK_CETP_FINANCE_IMPACT_05,30,Type 3 Financial Impact (100% TWW Offtake),Hindupur,15.0,6.64,26.28,19.64,6.75,8.25,3.65,10.8,9.34,20.14
+DECK_CETP_FINANCE_IMPACT_06,30,Type 3 Financial Impact (100% TWW Offtake),Total,168.6,82.39,295.39,213.0,75.87,92.73,45.31,117.15,105.0,222.15

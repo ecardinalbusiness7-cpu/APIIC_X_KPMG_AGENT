@@ -1,0 +1,15 @@
+scenario_id,scenario,capex_Cr,opex_Cr_yr,net_revenue_Cr_yr,breakeven_yrs,freshwater_use_MLD,reliability_score,feasibility_score,sustainability_score,notes,source,data_status,delivery_model,implementation_months,land_required_acres
+SCN_CURRENT,Current arrangement (100% reservoir water),0.0,497.9,1293.2,n.a.,1020.0,0.65,0.9,0.5,Baseline: existing reservoir infrastructure only; high freshwater dependence,APIIC Illustrative Note (Mock),MOCK,EPC + O&M,18,12
+SCN_STP_REUSE,Municipal STP reuse,3357.5,904.6,1372.1,8-10 yrs,667.9,0.85,0.85,0.85,Gain +₹78.9 Cr/yr over baseline; combines primary reservoirs with municipal STPs,APIIC Illustrative Note (Mock),MOCK,HAM 40/60,24,18
+SCN_DECENT_CETP,Decentralised CETP at each estate,4602.1,1250.7,1347.9,7-9 yrs,728.6,0.8,0.7,0.8,Gain +₹54.7 Cr/yr over baseline; higher OPEX across state-wide estate plants,APIIC Illustrative Note (Mock),MOCK,EPC + O&M,30,15
+SCN_DECENT_CETP_STP,Decentralised CETP with STP reuse,7959.6,1262.9,1390.4,7-9 yrs,511.8,0.92,0.65,0.95,Gain +₹97.2 Cr/yr over baseline; freshwater use falls to 511.8 MLD,APIIC Illustrative Note (Mock),MOCK,HAM 40/60,36,25
+SCN_CENT_CETP_STP,Centralised CETP with STP reuse (coastal clusters),4948.2,418.9,595.0,8-9 yrs,315.7,0.82,0.75,0.82,Net revenue ₹595.0 Cr/yr for coastal industrial clusters,APIIC Illustrative Note (Mock),MOCK,HAM 40/60,12,8
+SCN_DESAL_50,Desalination 50 MLD (coastal cluster),4851.1,1001.8,1092.9,9-10 yrs,0.0,0.95,0.72,0.88,"Viable for larger coastal clusters across North, Central, and South AP",APIIC Illustrative Note (Mock),MOCK,DBFOT,20,10
+SCN_DESAL_15,Desalination 15 MLD (standalone),285.0,72.0,35.0,unviable,0.0,0.7,0.6,0.7,Financially unviable under assumed tariff and scale conditions,APIIC Illustrative Note (Mock),MOCK,DBFOT,24,14
+SCN_ZLD_CLUSTER,Zero Liquid Discharge (ZLD) Pharma Grid,640.0,78.0,112.0,8-9 yrs,2.0,9.2,8.0,9.6,Maximal recovery for Red-category pharma parks,APIIC ZLD Model,Simulated,EPC + O&M,28,16
+SCN_SOLAR_DESAL_50,Solar-Offset 50 MLD Coastal Desalination,910.0,92.0,168.0,7-8 yrs,0.0,9.5,8.4,9.1,Captive solar reduces desal energy OPEX by 28%,APIIC Green Desal,Simulated,DBFOT,32,28
+SCN_INTERBASIN_GRAV,Godavari-Krishna Gravity Canal Augmentation,520.0,28.0,98.0,6-7 yrs,45.0,8.2,8.6,8.0,Low-OPEX gravity conveyance via Polavaram RMC,AP WRD Concept,Simulated,EPC + O&M,36,45
+SCN_REGIONAL_CETP,Regional Multi-Park CETP Trunk Grid,740.0,96.0,148.0,7-8 yrs,5.0,8.9,8.3,9.2,Aggregates effluent across 4 coastal clusters,KPMG / APIIC,Simulated,EPC + O&M,26,20
+SCN_AQUIFER_RECHARGE,Managed Aquifer Recharge + STP Blend,290.0,34.0,62.0,6-8 yrs,8.0,7.8,8.9,9.3,Stabilizes Rayalaseema hard-rock water tables,CGWB / APIIC,Simulated,EPC + O&M,18,35
+SCN_HAM_STP_35,PPP-HAM 35 MLD Municipal STP Reuse,340.0,31.0,76.0,6-7 yrs,0.0,8.8,9.1,9.4,40% APIIC grant + 60% SPV annuity structure,KPMG Deck Slide 39,Verified_Deck_Model,HAM 40/60,22,10
+SCN_MODULAR_STP,Modular Containerized STP (Rapid Deploy),145.0,22.0,38.0,4-5 yrs,0.0,8.1,9.4,8.8,Fast-track 6-month deployment for new parks,APIIC MSME Plan,Simulated,HAM 40/60,9,4

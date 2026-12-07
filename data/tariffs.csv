@@ -1,0 +1,13 @@
+water_type,tariff_Rs_per_kL,collection_efficiency,source,data_status,slab_name,effective_fy,escalation_pct_yr,subsidy_eligible
+fresh,60.0,0.8,APIIC Tariff Schedule (Mock),MOCK,Fresh,FY 2026-27,5.0,N
+reuse,96.0,0.8,APIIC Tariff Schedule (Mock),MOCK,Reuse,FY 2026-27,5.0,Y
+emergency,150.0,0.8,APIIC Tariff Schedule (Mock),MOCK,Emergency,FY 2026-27,5.0,N
+fresh_msme,48.0,0.85,APIIC MSME Concession,Simulated,Fresh Msme,FY 2026-27,5.0,Y
+fresh_large_sez,68.0,0.9,APIIC Bulk SEZ Tariff,Simulated,Fresh Large Sez,FY 2026-27,5.0,N
+reuse_ttro_pharma,105.0,0.85,KPMG Deck / Industrial TTRO,Simulated,Reuse Ttro Pharma,FY 2026-27,5.0,Y
+reuse_cooling_stp,72.0,0.82,KPMG Deck Slide 29 (₹72/kL),Verified_Deck_Model,Reuse Cooling Stp,FY 2026-27,5.0,Y
+desalinated_coastal,120.0,0.88,KPMG Deck Slide 16 (₹120/kL),Verified_Deck_Model,Desalinated Coastal,FY 2026-27,5.0,N
+zld_recovered_water,135.0,0.9,APIIC ZLD Benchmark,Simulated,Zld Recovered Water,FY 2026-27,5.0,N
+agricultural_raw_canal,12.0,0.7,AP WRD Canal Benchmark,Simulated,Agricultural Raw Canal,FY 2026-27,5.0,N
+bulk_port_terminal,90.0,0.92,Maritime Cluster Tariff,Simulated,Bulk Port Terminal,FY 2026-27,5.0,N
+data_centre_chilled,110.0,0.95,High-Reliability SLA Tariff,Simulated,Data Centre Chilled,FY 2026-27,5.0,N

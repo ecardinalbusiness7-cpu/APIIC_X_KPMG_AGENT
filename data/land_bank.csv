@@ -1,0 +1,81 @@
+estate_id,available_acres,largest_contiguous_plot_acres,sector_suitability,road_power_ready,source,data_status,industrial_water_committed_MLD,power_substation_kv,nearest_nh_km,lease_rate_lakh_per_acre
+EST_SRICITY,120.0,85.0,Electronics / Auto / FMCG,Y,Land Bank Portal (Mock),MOCK,1.5,132,1.2,24.0
+EST_ORVAKAL,450.0,180.0,Heavy Engg / Food / Pharma,Y,Land Bank Portal (Mock),MOCK,2.3,33,2.9,30.5
+EST_KOPPARTHY,310.0,140.0,Electronics / Textiles / General,Y,Land Bank Portal (Mock),MOCK,3.1,33,4.6,37.0
+EST_NAIDUPETA,210.0,95.0,Pharma / Chemicals / Logistics,Y,Land Bank Portal (Mock),MOCK,3.9,132,6.3,43.5
+EST_HINDUPUR,95.0,40.0,Auto Components / Aerospace,Y,Land Bank Portal (Mock),MOCK,4.7,33,8.0,50.0
+EST_ATCHUTAPURAM,260.0,110.0,Pharma / Petrochemicals,Y,Land Bank Portal (Mock),MOCK,5.5,220,9.7,56.5
+EST_MENAKUR,145.0,70.0,Electronics / Packaging / Auto,Y,Land Bank Portal (Mock),MOCK,6.3,132,11.4,63.0
+EST_PYDIBHIMAVARAM,165.0,80.0,Pharma / Chemicals / Bulk Drugs,Y,Land Bank Portal (Mock),MOCK,7.1,33,13.1,69.5
+EST_DONAKONDA,520.0,240.0,Aerospace / Defence / Heavy Engg,Y,Land Bank Portal (Mock),MOCK,7.9,33,14.8,76.0
+EST_MALLAVALLI,290.0,130.0,Food Processing / EV / Logistics,Y,Land Bank Portal (Mock),MOCK,8.7,132,16.5,82.5
+EST_KAKINADA,410.0,175.0,Petrochemicals / Marine / Green Hydrogen,Y,Land Bank Portal (Mock),MOCK,9.5,220,18.2,89.0
+EST_MULAPETA,340.0,150.0,Marine / Aqua / Port Logistics,Y,Land Bank Portal (Mock),MOCK,10.3,33,1.9,95.5
+EST_ETCHERLA,85.0,45.0,Food Processing / Agro / Packaging,Y,Land Bank Portal (Mock),MOCK,11.1,132,3.6,102.0
+EST_PARVATHIPURAM,110.0,55.0,Food Processing / Agro / Timber,N,Land Bank Portal (Mock),MOCK,11.9,33,5.3,108.5
+EST_BOBBILI,190.0,90.0,Textiles / Apparel / Food Processing,Y,Land Bank Portal (Mock),MOCK,12.7,33,7.0,30.0
+EST_GAJAPATHINAGARAM,95.0,50.0,Agro / Light Engineering,Y,Land Bank Portal (Mock),MOCK,13.5,132,8.7,36.5
+EST_GAMBHIRAM,80.0,42.0,IT / Data Centres / Electronics,Y,Land Bank Portal (Mock),MOCK,14.3,33,10.4,43.0
+EST_GAMBHEERAMPHASE2,130.0,65.0,MedTech / Electronics / Precision Engg,Y,Land Bank Portal (Mock),MOCK,15.1,33,12.1,49.5
+EST_PARAWADA,220.0,95.0,Pharma / Bulk Drugs / Chemicals,Y,Land Bank Portal (Mock),MOCK,1.9,132,13.8,56.0
+EST_RAMBILLI,380.0,170.0,Defence / Heavy Engg / Marine,Y,Land Bank Portal (Mock),MOCK,2.7,33,15.5,62.5
+EST_NAKKAPALLI,420.0,190.0,Pharma / Chemicals / Renewable,Y,Land Bank Portal (Mock),MOCK,3.5,220,17.2,69.0
+EST_PADERU,75.0,38.0,Food Processing / Agro / Coffee,N,Land Bank Portal (Mock),MOCK,4.3,132,18.9,75.5
+EST_PEDDAPURAM,160.0,75.0,Food Processing / Agro / Biofuels,Y,Land Bank Portal (Mock),MOCK,5.1,33,2.6,82.0
+EST_PITHAPURAM,135.0,60.0,Food Processing / Packaging,Y,Land Bank Portal (Mock),MOCK,5.9,33,4.3,88.5
+EST_VEMAGIRI,175.0,82.0,Paper / Agro / Power Ancillary,Y,Land Bank Portal (Mock),MOCK,6.7,132,6.0,95.0
+EST_RAJANAGARAM,140.0,68.0,Auto / Logistics / FMCG,Y,Land Bank Portal (Mock),MOCK,7.5,220,7.7,101.5
+EST_AMALAPURAM,105.0,52.0,Marine / Aqua / Food Processing,Y,Land Bank Portal (Mock),MOCK,8.3,33,9.4,108.0
+EST_YANAMBORDER,115.0,58.0,Marine / Aqua / Agro,Y,Land Bank Portal (Mock),MOCK,9.1,132,11.1,29.5
+EST_ELURU,155.0,72.0,Textiles / Food Processing / Paper,Y,Land Bank Portal (Mock),MOCK,9.9,33,12.8,36.0
+EST_JANGAREDDYGUDEM,125.0,60.0,Food Processing / Agro,Y,Land Bank Portal (Mock),MOCK,10.7,33,14.5,42.5
+EST_BHIMAVARAM,145.0,68.0,Marine / Aqua / Cold Chain,Y,Land Bank Portal (Mock),MOCK,11.5,132,16.2,49.0
+EST_TADEPALLIGUDEM,130.0,62.0,Food Processing / Agro / Packaging,Y,Land Bank Portal (Mock),MOCK,12.3,33,17.9,55.5
+EST_MACHILIPATNAM,390.0,175.0,Port Logistics / Marine / Petrochemicals,Y,Land Bank Portal (Mock),MOCK,13.1,33,1.6,62.0
+EST_AUTONAGARVJA,85.0,38.0,Auto Components / Light Engg / Logistics,Y,Land Bank Portal (Mock),MOCK,13.9,132,3.3,68.5
+EST_KONDAPALLI,140.0,65.0,Chemicals / Power / Heavy Engg,Y,Land Bank Portal (Mock),MOCK,14.7,33,5.0,75.0
+EST_JAGGAYYAPETA,230.0,110.0,Mining / Minerals / Construction,Y,Land Bank Portal (Mock),MOCK,1.5,220,6.7,81.5
+EST_MANGALAGIRI,95.0,48.0,IT / Electronics / Data Centres,Y,Land Bank Portal (Mock),MOCK,2.3,132,8.4,88.0
+EST_PERECHERLA,165.0,78.0,Textiles / Apparel / Food Processing,Y,Land Bank Portal (Mock),MOCK,3.1,33,10.1,94.5
+EST_NADIKUDI,210.0,100.0,Mining / Minerals / Cement,Y,Land Bank Portal (Mock),MOCK,3.9,33,11.8,101.0
+EST_CHILAKALURIPET,135.0,62.0,Textiles / Apparel / Agro,Y,Land Bank Portal (Mock),MOCK,4.7,132,13.5,107.5
+EST_NIZAMPATNAM,175.0,85.0,Marine / Aqua / Cold Chain,Y,Land Bank Portal (Mock),MOCK,5.5,220,15.2,29.0
+EST_CHIRALA,115.0,55.0,Textiles / Apparel / FMCG,Y,Land Bank Portal (Mock),MOCK,6.3,33,16.9,35.5
+EST_ONGOLE,220.0,105.0,Mining / Minerals / Food Processing,Y,Land Bank Portal (Mock),MOCK,7.1,132,18.6,42.0
+EST_ADONI,180.0,85.0,Textiles / Apparel / Agro,Y,Land Bank Portal (Mock),MOCK,7.9,33,2.3,48.5
+EST_YEMMIGANUR,120.0,58.0,Textiles / Apparel,Y,Land Bank Portal (Mock),MOCK,8.7,33,4.0,55.0
+EST_NANDYAL,240.0,115.0,Mining / Minerals / Food Processing,Y,Land Bank Portal (Mock),MOCK,9.5,132,5.7,61.5
+EST_BETHAMCHERLA,160.0,75.0,Mining / Minerals,N,Land Bank Portal (Mock),MOCK,10.3,33,7.4,68.0
+EST_ANANTAPUR,280.0,130.0,Auto / Renewable / Green Hydrogen,Y,Land Bank Portal (Mock),MOCK,11.1,33,9.1,74.5
+EST_KALYANDURG,360.0,165.0,Renewable / Green Hydrogen / Solar,Y,Land Bank Portal (Mock),MOCK,11.9,132,10.8,81.0
+EST_PENUKONDA,260.0,120.0,Electronics / Auto / FMCG,Y,Land Bank Portal (Mock),MOCK,12.7,33,12.5,87.5
+EST_TIRUPATIEMC,185.0,90.0,Electronics / Semiconductors / IT,Y,Land Bank Portal (Mock),MOCK,13.5,220,14.2,94.0
+EST_KUPPAM,195.0,92.0,Electronics / Auto / Food Processing,Y,Land Bank Portal (Mock),MOCK,14.3,132,15.9,100.5
+EST_CHITTOOR,160.0,78.0,Food Processing / Agro / Packaging,Y,Land Bank Portal (Mock),MOCK,15.1,33,17.6,107.0
+EST_CHEYYERU,210.0,95.0,Mining / Minerals / Food Processing,N,Land Bank Portal (Mock),MOCK,1.9,33,1.3,28.5
+EST_MADANAPALLE,145.0,68.0,Food Processing / Agro / Textiles,Y,Land Bank Portal (Mock),MOCK,2.7,132,3.0,35.0
+EST_KRISHNAPATNAM,480.0,220.0,Port Logistics / Petrochemicals / Renewable,Y,Land Bank Portal (Mock),MOCK,3.5,220,4.7,41.5
+EST_NELLORE,190.0,88.0,Food Processing / Paper / Logistics,Y,Land Bank Portal (Mock),MOCK,4.3,33,6.4,48.0
+EST_JAMMALAMADUGU,350.0,160.0,Heavy Engg / Mining / Minerals,Y,Land Bank Portal (Mock),MOCK,5.1,132,8.1,54.5
+EST_ATCHUTAPURAM_P2,482.0,202.4,Agro & Food Processing,Y,APIIC Land Bank Portal,Simulated,5.9,33,9.8,61.0
+EST_PHARMA_CITY_VIZAG,571.0,239.8,Textiles & Apparel,Y,APIIC Land Bank Portal,Simulated,6.7,33,11.5,67.5
+EST_KAKINADA_SEZ,660.0,277.2,Auto & Engineering,N,APIIC Land Bank Portal,Simulated,7.5,132,13.2,74.0
+EST_NELLORE_IFFCO,749.0,314.6,Petrochemicals & Energy,Y,APIIC Land Bank Portal,Simulated,8.3,33,14.9,80.5
+EST_TIRUPATI_EMC2,838.0,352.0,Multi-Sector SEZ,Y,APIIC Land Bank Portal,Simulated,9.1,33,16.6,87.0
+EST_ORVAKAL_P2,927.0,389.3,Electronics & EV,Y,APIIC Land Bank Portal,Simulated,9.9,132,18.3,93.5
+EST_MALLAVALLI_FOOD,1016.0,426.7,Pharma & Chemicals,Y,APIIC Land Bank Portal,Simulated,10.7,33,2.0,100.0
+EST_HINDUPUR_AUTO,1105.0,464.1,Agro & Food Processing,N,APIIC Land Bank Portal,Simulated,11.5,220,3.7,106.5
+EST_MACHILIPATNAM_PORT,1194.0,501.5,Textiles & Apparel,Y,APIIC Land Bank Portal,Simulated,12.3,132,5.4,28.0
+EST_RAMAYAPATNAM_PORT,1283.0,538.9,Auto & Engineering,Y,APIIC Land Bank Portal,Simulated,13.1,33,7.1,34.5
+EST_KOPPARTHY_EMC,172.0,72.2,Petrochemicals & Energy,Y,APIIC Land Bank Portal,Simulated,13.9,33,8.8,41.0
+EST_SRIKALAHASTI_IND,261.0,109.6,Multi-Sector SEZ,Y,APIIC Land Bank Portal,Simulated,14.7,132,10.5,47.5
+EST_BOBBILI_TEXTILE,350.0,147.0,Electronics & EV,N,APIIC Land Bank Portal,Simulated,1.5,220,12.2,54.0
+EST_PYDIPARRU_CHEM,439.0,184.4,Pharma & Chemicals,Y,APIIC Land Bank Portal,Simulated,2.3,33,13.9,60.5
+EST_JAGGAYYAPETA_CEM,528.0,221.8,Agro & Food Processing,Y,APIIC Land Bank Portal,Simulated,3.1,132,15.6,67.0
+EST_GUNTUR_SPICE,617.0,259.1,Textiles & Apparel,Y,APIIC Land Bank Portal,Simulated,3.9,33,17.3,73.5
+EST_PIDUGURALLA_LIME,706.0,296.5,Auto & Engineering,Y,APIIC Land Bank Portal,Simulated,4.7,33,19.0,80.0
+EST_ONGOLE_GRANITE,795.0,333.9,Petrochemicals & Energy,N,APIIC Land Bank Portal,Simulated,5.5,132,2.7,86.5
+EST_TADIPATRI_SOLAR,884.0,371.3,Multi-Sector SEZ,Y,APIIC Land Bank Portal,Simulated,6.3,33,4.4,93.0
+EST_NANDYAL_AGRO,973.0,408.7,Electronics & EV,Y,APIIC Land Bank Portal,Simulated,7.1,33,6.1,99.5
+EST_RAJAMAHENDRAVARAM_IT,1062.0,446.0,Pharma & Chemicals,Y,APIIC Land Bank Portal,Simulated,7.9,132,7.8,106.0
+EST_SRIKAKULAM_SEAFOOD,1151.0,483.4,Agro & Food Processing,Y,APIIC Land Bank Portal,Simulated,8.7,33,9.5,27.5

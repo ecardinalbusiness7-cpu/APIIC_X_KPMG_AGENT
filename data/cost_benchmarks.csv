@@ -1,0 +1,15 @@
+item,value,unit,source,data_status,category,ap_ssr_year,variance_band_pct
+pipeline_cost,2.0,Cr_per_km,Schedule of Rates 2025-26 (Mock),MOCK,Pipeline,2026-27,10.0
+infrastructure_uplift,1.4,multiplier,Schedule of Rates 2025-26 (Mock),MOCK,Energy & Smart Infra,2026-27,10.0
+base_opex_min,0.7,Cr_per_MLD_yr,Schedule of Rates 2025-26 (Mock),MOCK,Energy & Smart Infra,2026-27,10.0
+base_opex_max,0.8,Cr_per_MLD_yr,Schedule of Rates 2025-26 (Mock),MOCK,Energy & Smart Infra,2026-27,10.0
+desal_plant_capex_per_mld,11.8,Cr_per_MLD,KPMG Deck Slide 15,Verified_Deck_Model,Desalination,2026-27,10.0
+desal_conveyance_capex_per_km,10.44,Cr_per_km,KPMG Deck Slide 15,Verified_Deck_Model,Desalination,2026-27,10.0
+cetp_capex_per_mld,12.5,Cr_per_MLD,KPMG Deck Slide 24,Verified_Deck_Model,Treatment & Reuse,2026-27,10.0
+stp_tertiary_upgrade_per_mld,4.2,Cr_per_MLD,AMRUT 2.0 Benchmark,Simulated,Treatment & Reuse,2026-27,10.0
+zld_evaporator_capex_per_mld,24.0,Cr_per_MLD,CPCB ZLD Benchmark,Simulated,Treatment & Reuse,2026-27,10.0
+pump_station_capex_per_mw,6.5,Cr_per_MW,AP Transco / WRD SSR,Simulated,Energy & Smart Infra,2026-27,10.0
+power_tariff_industrial_kwh,7.2,Rs_per_kWh,APERC Industrial HT,Simulated,Energy & Smart Infra,2026-27,10.0
+solar_captive_offset_kwh,3.4,Rs_per_kWh,AP Solar Policy,Simulated,Energy & Smart Infra,2026-27,10.0
+scada_iot_telemetry_per_node,0.35,Cr_per_node,APIIC Smart Park Spec,Simulated,Energy & Smart Infra,2026-27,10.0
+ro_reject_marine_outfall_per_km,8.5,Cr_per_km,Coastal Engineering Est,Simulated,Treatment & Reuse,2026-27,10.0

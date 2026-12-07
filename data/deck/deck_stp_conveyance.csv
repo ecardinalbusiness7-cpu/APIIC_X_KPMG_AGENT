@@ -1,0 +1,11 @@
+row_id,slide_number,table_name,estate,demand_2027_MLD,source,role,supply_MLD,share_pct,distance_km,elevation_diff_m,capex_Cr,opex_Cr_yr,indicative_note
+DECK_STP_CONVEYANCE_01,21,Type 1 Municipal STP Conveyance Plan,Sricity,44,Kandaleru Reservoir,Primary,24.0,55,152.58,-150.9,0.0,19.4,Indicative / subject to assumed conditions
+DECK_STP_CONVEYANCE_02,21,Type 1 Municipal STP Conveyance Plan,Sricity,44,Tirupati STP,Alternate,20.0,45,93.2,-838.0,261.0,12.6,Indicative / subject to assumed conditions
+DECK_STP_CONVEYANCE_03,21,Type 1 Municipal STP Conveyance Plan,Orvakal,42,Srisailam Reservoir / Muchumarri / Orvakal,Primary,32.0,76,53.07,90.0,0.0,30.7,Indicative / subject to assumed conditions
+DECK_STP_CONVEYANCE_04,21,Type 1 Municipal STP Conveyance Plan,Orvakal,42,Kurnool STP,Alternate,9.9,24,26.0,110.0,72.8,8.8,Indicative / subject to assumed conditions
+DECK_STP_CONVEYANCE_05,21,Type 1 Municipal STP Conveyance Plan,Kopparthy,46,SPVB Reservoir,Primary,26.0,57,57.0,342.0,0.0,32.4,Indicative / subject to assumed conditions
+DECK_STP_CONVEYANCE_06,21,Type 1 Municipal STP Conveyance Plan,Kopparthy,46,Kadapa STP,Alternate,20.0,43,14.0,83.0,39.2,14.0,Indicative / subject to assumed conditions
+DECK_STP_CONVEYANCE_07,21,Type 1 Municipal STP Conveyance Plan,Naidupeta,21,Kandaleru Reservoir,Primary,12.6,60,93.6,100.0,0.0,10.6,Indicative / subject to assumed conditions
+DECK_STP_CONVEYANCE_08,21,Type 1 Municipal STP Conveyance Plan,Naidupeta,21,Nellore STP,Alternate,8.4,40,64.17,42.42,179.7,7.1,Indicative / subject to assumed conditions
+DECK_STP_CONVEYANCE_09,21,Type 1 Municipal STP Conveyance Plan,Hindupur,15,Gollapalli Reservoir,Primary,15.0,100,46.74,243.91,0.0,13.3,Indicative / subject to assumed conditions
+DECK_STP_CONVEYANCE_10,21,Type 1 Municipal STP Conveyance Plan,Total,168,All 5 Estates,Total,168.0,100,600.0,0.0,553.0,149.0,Indicative / subject to assumed conditions

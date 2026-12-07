@@ -1,0 +1,37 @@
+row_id,slide_number,table_name,region,source_name,estate_mapped,demand_2027_MLD,available_water_MLD,demand_2040_MLD
+DECK_SURFACE_SOURCES_01,10,Major Surface Water Sources,Visakhapatnam Region,Yeleru Reservoir,Vizag Cluster,25.0,30-50 (Indicative),65.0
+DECK_SURFACE_SOURCES_02,10,Major Surface Water Sources,Visakhapatnam Region,Raiwada Reservoir,Vizag Cluster,25.0,30-50 (Indicative),65.0
+DECK_SURFACE_SOURCES_03,10,Major Surface Water Sources,Visakhapatnam Region,Gotta Barrage (Vamsadhara),Srikakulam Cluster,25.0,30-50 (Indicative),65.0
+DECK_SURFACE_SOURCES_04,10,Major Surface Water Sources,Visakhapatnam Region,Thotapalli Barrage (Nagavali),Vizianagaram Cluster,25.0,30-50 (Indicative),65.0
+DECK_SURFACE_SOURCES_05,10,Major Surface Water Sources,Visakhapatnam Region,Meghadrigedda Reservoir,Vizag Cluster,25.0,30-50 (Indicative),65.0
+DECK_SURFACE_SOURCES_06,10,Major Surface Water Sources,Godavari Region,Polavaram Left Main Canal,Kakinada Cluster,25.0,30-50 (Indicative),65.0
+DECK_SURFACE_SOURCES_07,10,Major Surface Water Sources,Godavari Region,Polavaram Right Main Canal,Eluru Cluster,25.0,30-50 (Indicative),65.0
+DECK_SURFACE_SOURCES_08,10,Major Surface Water Sources,Godavari Region,Dowleswaram Godavari Barrage,Godavari Cluster,25.0,30-50 (Indicative),65.0
+DECK_SURFACE_SOURCES_09,10,Major Surface Water Sources,Amaravati Region,Prakasam Barrage (Krishna),Amaravati Cluster,25.0,30-50 (Indicative),65.0
+DECK_SURFACE_SOURCES_10,10,Major Surface Water Sources,Amaravati Region,Pulichintala Reservoir,Amaravati Cluster,25.0,30-50 (Indicative),65.0
+DECK_SURFACE_SOURCES_11,10,Major Surface Water Sources,Amaravati Region,Srisailam Reservoir,Kurnool Cluster,25.0,30-50 (Indicative),65.0
+DECK_SURFACE_SOURCES_12,10,Major Surface Water Sources,Amaravati Region,Nagarjuna Sagar Right Canal,Palnadu Cluster,25.0,30-50 (Indicative),65.0
+DECK_SURFACE_SOURCES_13,10,Major Surface Water Sources,Amaravati Region,Handri Neeva Sujala Sravanthi (HNSS) Canal,Anantapur Cluster,25.0,30-50 (Indicative),65.0
+DECK_SURFACE_SOURCES_14,10,Major Surface Water Sources,Tirupati Region,Somasila Reservoir,Tirupati Cluster,25.0,30-50 (Indicative),65.0
+DECK_SURFACE_SOURCES_15,10,Major Surface Water Sources,Tirupati Region,Kandaleru-Poondi Canal,Tirupati Cluster,25.0,30-50 (Indicative),65.0
+DECK_SURFACE_SOURCES_16,10,Major Surface Water Sources,Tirupati Region,SPVB Reservoir,Kadapa Cluster,25.0,30-50 (Indicative),65.0
+DECK_SURFACE_SOURCES_17,10,Major Surface Water Sources,Tirupati Region,Gandikota Reservoir,Kadapa Cluster,25.0,30-50 (Indicative),65.0
+DECK_SURFACE_SOURCES_18,12,Current Scenario for Visakhapatnam Region,Visakhapatnam Region,Yeleru Canal,Atchutapuram SEZ,38.0,45-65,72.2
+DECK_SURFACE_SOURCES_19,12,Current Scenario for Visakhapatnam Region,Visakhapatnam Region,Gotta Barrage (Vamsadhara),Pydibhimavaram,18.0,25-40,34.2
+DECK_SURFACE_SOURCES_20,12,Current Scenario for Visakhapatnam Region,Visakhapatnam Region,Raiwada Reservoir,Parawada Pharma City,34.0,35-50,64.6
+DECK_SURFACE_SOURCES_21,12,Current Scenario for Visakhapatnam Region,Visakhapatnam Region,Thotapalli Barrage (Nagavali),Bobbili Growth Centre,14.0,20-30,26.6
+DECK_SURFACE_SOURCES_22,12,Current Scenario for Godavari Region,Godavari Region,Yeleru Canal,Kakinada SEZ,32.0,40-60,60.8
+DECK_SURFACE_SOURCES_23,12,Current Scenario for Godavari Region,Godavari Region,Dowleswaram Godavari Barrage,Vemagiri Industrial Estate,18.0,45-65,34.2
+DECK_SURFACE_SOURCES_24,12,Current Scenario for Godavari Region,Godavari Region,Polavaram Right Main Canal,Eluru Industrial Park,13.5,35-55,25.65
+DECK_SURFACE_SOURCES_25,12,Current Scenario for Godavari Region,Godavari Region,Dowleswaram Godavari Barrage,Bhimavaram Aqua Processing SEZ,15.0,30-45,28.5
+DECK_SURFACE_SOURCES_26,12,Current Scenario for Amaravati Region,Amaravati Region,Srisailam Reservoir and Orvakal supply,Orvakal,42.0,60-80,79.8
+DECK_SURFACE_SOURCES_27,12,Current Scenario for Amaravati Region,Amaravati Region,Gollapalli Reservoir,Hindupur,15.0,18-25,28.5
+DECK_SURFACE_SOURCES_28,12,Current Scenario for Amaravati Region,Amaravati Region,Prakasam Barrage (Krishna),Mallavalli,16.0,35-55,30.4
+DECK_SURFACE_SOURCES_29,12,Current Scenario for Amaravati Region,Amaravati Region,Veligonda Feeder Canal,Donakonda,12.0,20-30,22.8
+DECK_SURFACE_SOURCES_30,12,Current Scenario for Amaravati Region,Amaravati Region,Handri Neeva Sujala Sravanthi Canal,Anantapur Industrial Park,19.0,25-40,36.1
+DECK_SURFACE_SOURCES_31,12,Current Scenario for Amaravati Region,Amaravati Region,Pulichintala Reservoir,Kondapalli IDA,22.0,35-50,41.8
+DECK_SURFACE_SOURCES_32,12,Current Scenario for Tirupati Region,Tirupati Region,Kandaleru Reservoir,Sri City,44.0,45-60,83.6
+DECK_SURFACE_SOURCES_33,12,Current Scenario for Tirupati Region,Tirupati Region,SPVB Reservoir,Kopparthy,46.0,40-50,87.4
+DECK_SURFACE_SOURCES_34,12,Current Scenario for Tirupati Region,Tirupati Region,Kandaleru Reservoir,Naidupeta,21.0,25-35,39.9
+DECK_SURFACE_SOURCES_35,12,Current Scenario for Tirupati Region,Tirupati Region,Somasila Reservoir,Krishnapatnam Port Industrial SEZ,38.0,45-65,72.2
+DECK_SURFACE_SOURCES_36,12,Current Scenario for Tirupati Region,Tirupati Region,Kalyani Dam (Tirupati),Tirupati EMC Electronics Cluster,26.0,25-35,49.4

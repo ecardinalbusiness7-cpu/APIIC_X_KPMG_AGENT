@@ -1,0 +1,7 @@
+row_id,slide_number,table_name,estate,demand_2026_MLD,demand_2027_MLD,demand_2040_BAU_MLD,demand_2040_rapid_MLD,deficit_2040_BAU_MLD,deficit_2040_rapid_MLD,indicative_note
+DECK_DEMAND_01,6,Industrial Water Demand Assessment,Sri City,26.3,44.6,102.1,144.5,94.1,136.5,Indicative / subject to assumed conditions
+DECK_DEMAND_02,6,Industrial Water Demand Assessment,Orvakal,29.0,42.0,112.6,159.3,70.6,117.3,Indicative / subject to assumed conditions
+DECK_DEMAND_03,6,Industrial Water Demand Assessment,Kopparthy,25.6,46.0,99.3,140.4,53.3,94.4,Indicative / subject to assumed conditions
+DECK_DEMAND_04,6,Industrial Water Demand Assessment,Naidupeta,21.0,21.0,81.5,115.3,60.5,94.3,Indicative / subject to assumed conditions
+DECK_DEMAND_05,6,Industrial Water Demand Assessment,Hindupur,15.0,15.0,58.2,82.4,43.2,67.4,Indicative / subject to assumed conditions
+DECK_DEMAND_06,6,Industrial Water Demand Assessment,Total,116.9,168.6,453.8,641.8,321.8,509.8,Indicative / subject to assumed conditions

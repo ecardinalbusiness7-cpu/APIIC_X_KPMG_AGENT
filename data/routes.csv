@@ -1,0 +1,444 @@
+source_id,estate_id,distance_km,elevation_diff_m,existing_infra,existing_capacity_MLD,base_opex_cr_per_mld,source,data_status,terrain_type,pipe_diameter_mm,pumping_stations_required,row_clearance_status,estimated_lead_months
+SRC_KANDALERU,EST_SRICITY,152.6,-150.9,Y,24.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,NHAI/Canal NOC Pending,22
+SRC_KANDALERU,EST_NAIDUPETA,93.6,20.0,Y,12.6,0.7,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,1,Cleared,22
+SRC_KANDALERU,EST_MENAKUR,55.3,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_KANDALERU,EST_DONAKONDA,192.9,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_SRISAILAM,EST_ORVAKAL,53.1,45.0,Y,32.1,0.8,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,RoW Survey Complete,22
+SRC_SRISAILAM,EST_DONAKONDA,79.0,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_SPVB,EST_KOPPARTHY,57.0,342.0,Y,26.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_SPVB,EST_MENAKUR,207.1,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_SPVB,EST_DONAKONDA,195.8,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,NHAI/Canal NOC Pending,22
+SRC_SOMASILA,EST_MENAKUR,74.0,25.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,1,Cleared,22
+SRC_SOMASILA,EST_DONAKONDA,173.6,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_GOLLAPALLI,EST_HINDUPUR,46.7,140.0,Y,15.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,600,3,Cleared,15
+SRC_GOLLAPALLI,EST_DONAKONDA,318.3,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,RoW Survey Complete,22
+SRC_YELERU,EST_ATCHUTAPURAM,42.0,-30.0,Y,30.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,600,1,Cleared,15
+SRC_YELERU,EST_DONAKONDA,367.1,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_YELERU,EST_MALLAVALLI,162.0,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_YELERU,EST_KAKINADA,35.0,-10.0,Y,20.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,600,1,NHAI/Canal NOC Pending,15
+SRC_SEAWATER_KAKINADA,EST_ATCHUTAPURAM,106.3,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_SEAWATER_KAKINADA,EST_DONAKONDA,380.7,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_SEAWATER_KAKINADA,EST_MALLAVALLI,179.7,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_SEAWATER_KAKINADA,EST_KAKINADA,12.0,15.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,450,1,RoW Survey Complete,9
+SRC_TIRUPATI_STP,EST_SRICITY,93.2,-25.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_TIRUPATI_STP,EST_MENAKUR,67.1,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_TIRUPATI_STP,EST_DONAKONDA,282.6,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_KURNOOL_STP,EST_ORVAKAL,26.0,120.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,600,3,NHAI/Canal NOC Pending,15
+SRC_KURNOOL_STP,EST_DONAKONDA,178.1,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_KADAPA_STP,EST_KOPPARTHY,14.0,35.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,450,2,Cleared,9
+SRC_KADAPA_STP,EST_MENAKUR,143.1,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_KADAPA_STP,EST_DONAKONDA,193.3,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,RoW Survey Complete,22
+SRC_NELLORE_STP,EST_NAIDUPETA,64.2,18.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_NELLORE_STP,EST_MENAKUR,66.8,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_NELLORE_STP,EST_DONAKONDA,188.9,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_VIZAG_STP,EST_ATCHUTAPURAM,28.0,15.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,600,1,NHAI/Canal NOC Pending,15
+SRC_VIZAG_STP,EST_PYDIBHIMAVARAM,75.1,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_VIZAG_STP,EST_DONAKONDA,514.6,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_VIZAG_STP,EST_KAKINADA,140.8,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_TANKER_TEMP,EST_MENAKUR,206.1,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,RoW Survey Complete,22
+SRC_TANKER_TEMP,EST_DONAKONDA,43.3,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,600,2,Cleared,15
+SRC_SWARNAMUKHI,EST_SRICITY,42.0,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,600,2,Cleared,15
+SRC_NELLORE_STP,EST_SRICITY,130.5,120.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_SEAWATER_KRISHNAPATNAM,EST_SRICITY,104.0,15.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,NHAI/Canal NOC Pending,22
+SRC_GANDIKOTA,EST_ORVAKAL,130.5,120.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_HNSS_CANAL,EST_ORVAKAL,134.6,120.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_ANANTAPUR_STP,EST_ORVAKAL,167.6,120.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_GANDIKOTA,EST_KOPPARTHY,80.5,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,RoW Survey Complete,22
+SRC_HNSS_CANAL,EST_KOPPARTHY,166.6,120.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_TIRUPATI_STP,EST_KOPPARTHY,158.4,120.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_SEAWATER_KRISHNAPATNAM,EST_KOPPARTHY,202.6,15.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_SWARNAMUKHI,EST_NAIDUPETA,20.1,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,600,2,NHAI/Canal NOC Pending,15
+SRC_VELIGONDA,EST_NAIDUPETA,286.4,120.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_TIRUPATI_STP,EST_NAIDUPETA,79.0,35.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_SEAWATER_KRISHNAPATNAM,EST_NAIDUPETA,61.6,15.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_NTR_SAGAR,EST_HINDUPUR,118.5,120.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,RoW Survey Complete,22
+SRC_HNSS_CANAL,EST_HINDUPUR,160.7,120.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_ANANTAPUR_STP,EST_HINDUPUR,126.3,120.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_MEGHADRIGEDDA,EST_PYDIBHIMAVARAM,80.3,35.0,Y,9.6,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_YELERU,EST_PYDIBHIMAVARAM,249.7,120.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,NHAI/Canal NOC Pending,22
+SRC_VIZIANAGARAM_STP,EST_PYDIBHIMAVARAM,31.6,-25.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,600,1,Cleared,15
+SRC_SEAWATER_VIZAG,EST_PYDIBHIMAVARAM,133.8,15.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_PULICHINTALA,EST_MALLAVALLI,123.7,120.0,Y,25.2,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_PRAKASAM_BARRAGE,EST_MALLAVALLI,54.4,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,RoW Survey Complete,22
+SRC_ELURU_STP,EST_MALLAVALLI,22.2,-25.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,600,1,Cleared,15
+SRC_SEAWATER_MACHILI,EST_MALLAVALLI,85.8,15.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_GOTTA_BARRAGE,EST_MULAPETA,55.3,35.0,Y,20.4,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_SRIKAKULAM_STP,EST_MULAPETA,64.3,35.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,NHAI/Canal NOC Pending,22
+SRC_SEAWATER_VIZAG,EST_MULAPETA,241.0,15.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_THOTAPALLI,EST_MULAPETA,119.4,120.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_GOTTA_BARRAGE,EST_ETCHERLA,63.3,35.0,Y,20.4,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_YELERU,EST_ETCHERLA,285.2,120.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,RoW Survey Complete,22
+SRC_SRIKAKULAM_STP,EST_ETCHERLA,10.6,-25.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,450,1,Cleared,9
+SRC_SEAWATER_VIZAG,EST_ETCHERLA,169.5,15.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_THOTAPALLI,EST_PARVATHIPURAM,8.3,35.0,Y,13.2,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,450,2,Cleared,9
+SRC_YELERU,EST_PARVATHIPURAM,289.2,120.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,NHAI/Canal NOC Pending,22
+SRC_SRIKAKULAM_STP,EST_PARVATHIPURAM,97.0,35.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_SEAWATER_VIZAG,EST_PARVATHIPURAM,204.0,15.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_THOTAPALLI,EST_BOBBILI,36.0,35.0,Y,13.2,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,600,2,Cleared,15
+SRC_YELERU,EST_BOBBILI,259.8,120.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,RoW Survey Complete,22
+SRC_VIZIANAGARAM_STP,EST_BOBBILI,67.8,35.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_SEAWATER_VIZAG,EST_BOBBILI,171.0,15.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_RAIWADA,EST_GAJAPATHINAGARAM,66.8,35.0,Y,11.1,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_YELERU,EST_GAJAPATHINAGARAM,229.1,120.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,NHAI/Canal NOC Pending,22
+SRC_VIZIANAGARAM_STP,EST_GAJAPATHINAGARAM,26.9,-25.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,600,1,Cleared,15
+SRC_SEAWATER_VIZAG,EST_GAJAPATHINAGARAM,130.6,15.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_MEGHADRIGEDDA,EST_GAMBHIRAM,26.2,35.0,Y,9.6,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,600,2,Cleared,15
+SRC_YELERU,EST_GAMBHIRAM,198.4,120.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,RoW Survey Complete,22
+SRC_VIZAG_STP,EST_GAMBHIRAM,31.2,-25.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,600,1,Cleared,15
+SRC_SEAWATER_VIZAG,EST_GAMBHIRAM,78.8,15.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_MEGHADRIGEDDA,EST_GAMBHEERAMPHASE2,17.9,35.0,Y,9.6,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,450,2,Cleared,9
+SRC_YELERU,EST_GAMBHEERAMPHASE2,163.0,120.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,NHAI/Canal NOC Pending,22
+SRC_VIZAG_STP,EST_GAMBHEERAMPHASE2,9.1,-25.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,450,1,Cleared,9
+SRC_SEAWATER_VIZAG,EST_GAMBHEERAMPHASE2,38.8,15.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,600,1,Cleared,15
+SRC_MEGHADRIGEDDA,EST_PARAWADA,23.4,35.0,Y,9.6,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,600,2,Cleared,15
+SRC_YELERU,EST_PARAWADA,152.8,120.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,RoW Survey Complete,22
+SRC_VIZAG_STP,EST_PARAWADA,18.7,-25.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,450,1,Cleared,9
+SRC_SEAWATER_VIZAG,EST_PARAWADA,31.0,15.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,600,1,Cleared,15
+SRC_MEGHADRIGEDDA,EST_RAMBILLI,56.0,35.0,Y,9.6,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_YELERU,EST_RAMBILLI,123.4,120.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,NHAI/Canal NOC Pending,22
+SRC_VIZAG_STP,EST_RAMBILLI,50.9,-25.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_SEAWATER_VIZAG,EST_RAMBILLI,7.1,15.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,450,1,Cleared,9
+SRC_MEGHADRIGEDDA,EST_NAKKAPALLI,82.0,35.0,Y,9.6,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_YELERU,EST_NAKKAPALLI,95.8,35.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,RoW Survey Complete,22
+SRC_VIZAG_STP,EST_NAKKAPALLI,78.3,35.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_SEAWATER_VIZAG,EST_NAKKAPALLI,33.3,15.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,600,1,Cleared,15
+SRC_RAIWADA,EST_PADERU,46.4,35.0,Y,11.1,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,600,2,Cleared,15
+SRC_YELERU,EST_PADERU,141.8,120.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,NHAI/Canal NOC Pending,22
+SRC_VIZAG_STP,EST_PADERU,96.9,35.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_SEAWATER_VIZAG,EST_PADERU,100.0,15.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_RAIWADA,EST_PEDDAPURAM,177.3,120.0,Y,11.1,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_YELERU,EST_PEDDAPURAM,34.6,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,600,2,RoW Survey Complete,15
+SRC_KAKINADA_STP,EST_PEDDAPURAM,20.1,-25.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,600,1,Cleared,15
+SRC_SEAWATER_KAKINADA,EST_PEDDAPURAM,25.9,15.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,600,1,Cleared,15
+SRC_MEGHADRIGEDDA,EST_PITHAPURAM,162.5,120.0,Y,9.6,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_YELERU,EST_PITHAPURAM,38.5,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,600,2,NHAI/Canal NOC Pending,15
+SRC_KAKINADA_STP,EST_PITHAPURAM,18.5,-25.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,450,1,Cleared,9
+SRC_SEAWATER_KAKINADA,EST_PITHAPURAM,13.2,15.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,450,1,Cleared,9
+SRC_RAIWADA,EST_VEMAGIRI,225.6,120.0,Y,11.1,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_DOWLESWARAM,EST_VEMAGIRI,5.8,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,450,2,RoW Survey Complete,9
+SRC_RAJAHMUNDRY_STP,EST_VEMAGIRI,12.3,-25.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,450,1,Cleared,9
+SRC_SEAWATER_KAKINADA,EST_VEMAGIRI,73.5,15.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_RAIWADA,EST_RAJANAGARAM,202.0,120.0,Y,11.1,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_DOWLESWARAM,EST_RAJANAGARAM,26.4,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,600,2,NHAI/Canal NOC Pending,15
+SRC_RAJAHMUNDRY_STP,EST_RAJANAGARAM,16.5,-25.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,450,1,Cleared,9
+SRC_SEAWATER_KAKINADA,EST_RAJANAGARAM,61.1,15.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_MEGHADRIGEDDA,EST_AMALAPURAM,241.2,120.0,Y,9.6,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_DOWLESWARAM,EST_AMALAPURAM,61.4,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,RoW Survey Complete,22
+SRC_RAJAHMUNDRY_STP,EST_AMALAPURAM,68.3,35.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_SEAWATER_KAKINADA,EST_AMALAPURAM,82.1,15.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_MEGHADRIGEDDA,EST_YANAMBORDER,223.3,120.0,Y,9.6,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_DOWLESWARAM,EST_YANAMBORDER,64.0,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,NHAI/Canal NOC Pending,22
+SRC_KAKINADA_STP,EST_YANAMBORDER,53.6,-25.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_SEAWATER_KAKINADA,EST_YANAMBORDER,65.9,15.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_PULICHINTALA,EST_ELURU,145.5,120.0,Y,25.2,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_PRAKASAM_BARRAGE,EST_ELURU,75.3,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,RoW Survey Complete,22
+SRC_ELURU_STP,EST_ELURU,0.1,-25.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,450,1,Cleared,9
+SRC_SEAWATER_MACHILI,EST_ELURU,81.5,15.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_PULICHINTALA,EST_JANGAREDDYGUDEM,180.3,120.0,Y,25.2,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_POLAVARAM_RMC,EST_JANGAREDDYGUDEM,53.5,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,NHAI/Canal NOC Pending,22
+SRC_ELURU_STP,EST_JANGAREDDYGUDEM,66.5,35.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_SEAWATER_MACHILI,EST_JANGAREDDYGUDEM,141.2,15.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_PULICHINTALA,EST_BHIMAVARAM,207.9,120.0,Y,25.2,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_DOWLESWARAM,EST_BHIMAVARAM,67.8,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,RoW Survey Complete,22
+SRC_ELURU_STP,EST_BHIMAVARAM,64.7,35.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_SEAWATER_MACHILI,EST_BHIMAVARAM,72.1,15.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_PULICHINTALA,EST_TADEPALLIGUDEM,205.9,120.0,Y,25.2,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_DOWLESWARAM,EST_TADEPALLIGUDEM,39.4,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,600,2,NHAI/Canal NOC Pending,15
+SRC_RAJAHMUNDRY_STP,EST_TADEPALLIGUDEM,47.5,-25.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,600,1,Cleared,15
+SRC_SEAWATER_MACHILI,EST_TADEPALLIGUDEM,106.2,15.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_PULICHINTALA,EST_MACHILIPATNAM,174.2,120.0,Y,25.2,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_PRAKASAM_BARRAGE,EST_MACHILIPATNAM,88.4,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,RoW Survey Complete,22
+SRC_MACHILIPATNAM_STP,EST_MACHILIPATNAM,0.2,-25.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,450,1,Cleared,9
+SRC_SEAWATER_MACHILI,EST_MACHILIPATNAM,8.7,15.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,450,1,Cleared,9
+SRC_PULICHINTALA,EST_AUTONAGARVJA,94.4,35.0,Y,25.2,0.8,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_PRAKASAM_BARRAGE,EST_AUTONAGARVJA,8.9,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,450,2,NHAI/Canal NOC Pending,9
+SRC_VIJAYAWADA_STP,EST_AUTONAGARVJA,3.0,-25.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,450,1,Cleared,9
+SRC_SEAWATER_MACHILI,EST_AUTONAGARVJA,88.9,15.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_PULICHINTALA,EST_KONDAPALLI,69.8,35.0,Y,25.2,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_PRAKASAM_BARRAGE,EST_KONDAPALLI,19.8,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,450,2,RoW Survey Complete,9
+SRC_VIJAYAWADA_STP,EST_KONDAPALLI,23.5,-25.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,600,1,Cleared,15
+SRC_SEAWATER_MACHILI,EST_KONDAPALLI,114.9,15.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_PULICHINTALA,EST_JAGGAYYAPETA,17.9,35.0,Y,25.2,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,450,2,Cleared,9
+SRC_PRAKASAM_BARRAGE,EST_JAGGAYYAPETA,91.1,35.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,NHAI/Canal NOC Pending,22
+SRC_VIJAYAWADA_STP,EST_JAGGAYYAPETA,95.9,35.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_SEAWATER_MACHILI,EST_JAGGAYYAPETA,187.7,15.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_PULICHINTALA,EST_MANGALAGIRI,87.2,35.0,Y,25.2,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_PRAKASAM_BARRAGE,EST_MANGALAGIRI,12.0,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,450,2,RoW Survey Complete,9
+SRC_VIJAYAWADA_STP,EST_MANGALAGIRI,15.6,-25.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,450,1,Cleared,9
+SRC_SEAWATER_MACHILI,EST_MANGALAGIRI,96.6,15.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_PULICHINTALA,EST_PERECHERLA,77.7,35.0,Y,25.2,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_PRAKASAM_BARRAGE,EST_PERECHERLA,45.2,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,600,2,NHAI/Canal NOC Pending,15
+SRC_GUNTUR_STP,EST_PERECHERLA,12.6,-25.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,450,1,Cleared,9
+SRC_SEAWATER_MACHILI,EST_PERECHERLA,121.6,15.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_PULICHINTALA,EST_NADIKUDI,54.9,35.0,Y,25.2,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_NAGARJUNA_SAGAR,EST_NADIKUDI,57.2,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,RoW Survey Complete,22
+SRC_GUNTUR_STP,EST_NADIKUDI,109.8,120.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_SEAWATER_MACHILI,EST_NADIKUDI,217.5,15.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_PULICHINTALA,EST_CHILAKALURIPET,101.8,120.0,Y,25.2,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_PRAKASAM_BARRAGE,EST_CHILAKALURIPET,86.9,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,NHAI/Canal NOC Pending,22
+SRC_GUNTUR_STP,EST_CHILAKALURIPET,49.5,-25.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,600,1,Cleared,15
+SRC_SEAWATER_MACHILI,EST_CHILAKALURIPET,145.4,15.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_PULICHINTALA,EST_NIZAMPATNAM,153.2,120.0,Y,25.2,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_PRAKASAM_BARRAGE,EST_NIZAMPATNAM,88.2,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,RoW Survey Complete,22
+SRC_GUNTUR_STP,EST_NIZAMPATNAM,67.0,35.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_SEAWATER_MACHILI,EST_NIZAMPATNAM,83.4,15.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_PULICHINTALA,EST_CHIRALA,145.4,120.0,Y,25.2,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_PRAKASAM_BARRAGE,EST_CHIRALA,106.3,120.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,NHAI/Canal NOC Pending,22
+SRC_ONGOLE_STP,EST_CHIRALA,63.4,35.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_SEAWATER_MACHILI,EST_CHIRALA,129.0,15.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_KANDALERU,EST_ONGOLE,182.1,120.0,Y,22.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_VELIGONDA,EST_ONGOLE,129.0,120.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,RoW Survey Complete,22
+SRC_ONGOLE_STP,EST_ONGOLE,0.1,-25.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,450,1,Cleared,9
+SRC_SEAWATER_KRISHNAPATNAM,EST_ONGOLE,185.0,15.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_NTR_SAGAR,EST_ADONI,148.4,120.0,Y,10.8,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_TUNGABHADRA_HLC,EST_ADONI,67.2,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,NHAI/Canal NOC Pending,22
+SRC_KURNOOL_STP,EST_ADONI,111.6,120.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_HNSS_CANAL,EST_ADONI,117.9,120.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_NTR_SAGAR,EST_YEMMIGANUR,170.4,120.0,Y,10.8,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_TUNGABHADRA_HLC,EST_YEMMIGANUR,101.9,120.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,RoW Survey Complete,22
+SRC_KURNOOL_STP,EST_YEMMIGANUR,78.9,35.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_HNSS_CANAL,EST_YEMMIGANUR,127.9,120.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_GANDIKOTA,EST_NANDYAL,101.7,120.0,Y,16.8,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_VELIGONDA,EST_NANDYAL,102.9,120.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,NHAI/Canal NOC Pending,22
+SRC_KURNOOL_STP,EST_NANDYAL,81.3,35.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_SEAWATER_KRISHNAPATNAM,EST_NANDYAL,296.6,15.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_GANDIKOTA,EST_BETHAMCHERLA,95.9,35.0,Y,16.8,0.8,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_HNSS_CANAL,EST_BETHAMCHERLA,105.9,120.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,RoW Survey Complete,22
+SRC_KURNOOL_STP,EST_BETHAMCHERLA,57.4,-25.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_SPVB,EST_BETHAMCHERLA,112.3,120.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_NTR_SAGAR,EST_ANANTAPUR,41.2,35.0,Y,10.8,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,600,2,Cleared,15
+SRC_HNSS_CANAL,EST_ANANTAPUR,34.7,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,600,2,NHAI/Canal NOC Pending,15
+SRC_ANANTAPUR_STP,EST_ANANTAPUR,0.1,-25.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,450,1,Cleared,9
+SRC_GOLLAPALLI,EST_ANANTAPUR,81.2,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_NTR_SAGAR,EST_KALYANDURG,31.4,35.0,Y,10.8,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,600,2,Cleared,15
+SRC_HNSS_CANAL,EST_KALYANDURG,93.7,35.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,RoW Survey Complete,22
+SRC_ANANTAPUR_STP,EST_KALYANDURG,72.6,35.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_GOLLAPALLI,EST_KALYANDURG,94.8,35.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_GOLLAPALLI,EST_PENUKONDA,7.2,35.0,Y,12.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,450,2,Cleared,9
+SRC_HNSS_CANAL,EST_PENUKONDA,122.1,120.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,NHAI/Canal NOC Pending,22
+SRC_ANANTAPUR_STP,EST_PENUKONDA,88.1,35.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_NTR_SAGAR,EST_PENUKONDA,88.0,35.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_KALYANI_DAM,EST_TIRUPATIEMC,34.7,35.0,Y,8.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,600,2,Cleared,15
+SRC_VELIGONDA,EST_TIRUPATIEMC,307.3,120.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,RoW Survey Complete,22
+SRC_TIRUPATI_STP,EST_TIRUPATIEMC,16.1,-25.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,450,1,Cleared,9
+SRC_SEAWATER_KRISHNAPATNAM,EST_TIRUPATIEMC,123.1,15.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_KALYANI_DAM,EST_KUPPAM,190.1,120.0,Y,8.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_CHITTOOR_STP,EST_KUPPAM,128.4,120.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,NHAI/Canal NOC Pending,22
+SRC_TIRUPATI_STP,EST_KUPPAM,201.0,120.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_GOLLAPALLI,EST_KUPPAM,227.8,120.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_KALYANI_DAM,EST_CHITTOOR,70.4,35.0,Y,8.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_CHITTOOR_STP,EST_CHITTOOR,0.1,-25.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,450,1,RoW Survey Complete,9
+SRC_SEAWATER_KRISHNAPATNAM,EST_CHITTOOR,212.0,15.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_TIRUPATI_STP,EST_CHITTOOR,75.6,35.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_SOMASILA,EST_CHEYYERU,53.3,35.0,Y,15.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_VELIGONDA,EST_CHEYYERU,230.0,120.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,NHAI/Canal NOC Pending,22
+SRC_KADAPA_STP,EST_CHEYYERU,66.7,35.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_SEAWATER_KRISHNAPATNAM,EST_CHEYYERU,139.7,15.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_KALYANI_DAM,EST_MADANAPALLE,112.9,120.0,Y,8.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,Cleared,22
+SRC_HNSS_CANAL,EST_MADANAPALLE,233.5,120.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,RoW Survey Complete,22
+SRC_CHITTOOR_STP,EST_MADANAPALLE,98.5,35.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_SEAWATER_KRISHNAPATNAM,EST_MADANAPALLE,255.1,15.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_KANDALERU,EST_KRISHNAPATNAM,72.5,35.0,Y,22.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_VELIGONDA,EST_KRISHNAPATNAM,254.6,120.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,NHAI/Canal NOC Pending,22
+SRC_NELLORE_STP,EST_KRISHNAPATNAM,33.7,-25.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,600,1,Cleared,15
+SRC_SEAWATER_KRISHNAPATNAM,EST_KRISHNAPATNAM,2.7,15.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,450,1,Cleared,9
+SRC_KANDALERU,EST_NELLORE,51.2,35.0,Y,22.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_VELIGONDA,EST_NELLORE,219.4,120.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,RoW Survey Complete,22
+SRC_NELLORE_STP,EST_NELLORE,3.1,-25.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,450,1,Cleared,9
+SRC_SEAWATER_KRISHNAPATNAM,EST_NELLORE,38.0,15.0,N,5.0,0.75,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,600,1,Cleared,15
+SRC_GANDIKOTA,EST_JAMMALAMADUGU,14.6,35.0,Y,16.8,0.75,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,450,2,Cleared,9
+SRC_HNSS_CANAL,EST_JAMMALAMADUGU,104.0,120.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Upland / Lift,800,3,NHAI/Canal NOC Pending,22
+SRC_KADAPA_STP,EST_JAMMALAMADUGU,83.8,35.0,N,5.0,0.7,APIIC Engineering / GIS (Mock),MOCK,Rolling Plains,800,2,Cleared,22
+SRC_SEAWATER_KRISHNAPATNAM,EST_JAMMALAMADUGU,265.0,15.0,N,5.0,0.8,APIIC Engineering / GIS (Mock),MOCK,Flat Coastal,800,1,Cleared,22
+SRC_KALYANI_DAM,EST_SRICITY,78.0,70.1,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,2,Cleared,22
+SRC_MYLAVARAM_PENNA,EST_ORVAKAL,96.1,21.9,N,0.0,1.05,GIS Distance Matrix,Simulated,Rolling Plains,800,1,RoW Survey Complete,22
+SRC_MYLAVARAM_PENNA,EST_KOPPARTHY,58.4,75.1,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,3,Cleared,22
+SRC_STP_ANANTAPUR,EST_HINDUPUR,96.5,17.9,N,0.0,1.05,GIS Distance Matrix,Simulated,Flat Coastal,800,1,Cleared,22
+SRC_CETP_ATCHUTA,EST_ATCHUTAPURAM,1.5,1.2,Y,8.8,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,Cleared,9
+SRC_SEAWATER_VIZAG,EST_ATCHUTAPURAM,10.8,12.4,Y,12.0,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,NHAI/Canal NOC Pending,9
+SRC_CETP_PARAWADA,EST_ATCHUTAPURAM,15.9,20.2,Y,6.4,0.7,GIS Distance Matrix,Simulated,Rolling Plains,450,1,Cleared,9
+SRC_SWARNAMUKHI,EST_MENAKUR,19.5,21.4,Y,5.6,0.7,GIS Distance Matrix,Simulated,Rolling Plains,450,1,Cleared,9
+SRC_SEAWATER_KRISHNAPATNAM,EST_MENAKUR,47.2,60.3,N,0.0,0.85,GIS Distance Matrix,Simulated,Upland / Lift,600,2,Cleared,15
+SRC_SRIKAKULAM_STP,EST_PYDIBHIMAVARAM,34.3,41.6,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,RoW Survey Complete,15
+SRC_THATIPUDI_RES,EST_PYDIBHIMAVARAM,45.2,38.9,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,Cleared,15
+SRC_STP_GVMC_VIZAG,EST_PYDIBHIMAVARAM,52.7,69.4,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,2,Cleared,22
+SRC_VELIGONDA,EST_DONAKONDA,36.6,39.5,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,Cleared,15
+SRC_GUNDLAKAMMA,EST_DONAKONDA,55.4,60.7,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,2,NHAI/Canal NOC Pending,22
+SRC_STP_VIJAYAWADA,EST_MALLAVALLI,35.8,42.0,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,Cleared,15
+SRC_VIJAYAWADA_STP,EST_MALLAVALLI,37.4,45.9,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,Cleared,15
+SRC_DESAL_KAKINADA,EST_KAKINADA,8.9,9.6,Y,12.0,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,Cleared,9
+SRC_KAKINADA_STP,EST_KAKINADA,10.8,14.2,Y,8.0,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,RoW Survey Complete,9
+SRC_STP_KAKINADA,EST_KAKINADA,12.5,16.1,Y,7.2,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,Cleared,9
+SRC_HIRAMANDALAM,EST_MULAPETA,40.9,47.6,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,Cleared,15
+SRC_HIRAMANDALAM,EST_ETCHERLA,45.8,57.6,N,0.0,0.85,GIS Distance Matrix,Simulated,Upland / Lift,600,2,Cleared,15
+SRC_VIZIANAGARAM_STP,EST_ETCHERLA,49.2,55.4,N,0.0,0.85,GIS Distance Matrix,Simulated,Upland / Lift,600,2,NHAI/Canal NOC Pending,15
+SRC_GOTTA_BARRAGE,EST_PARVATHIPURAM,56.0,52.2,N,0.0,1.05,GIS Distance Matrix,Simulated,Rolling Plains,800,2,Cleared,22
+SRC_HIRAMANDALAM,EST_PARVATHIPURAM,56.4,54.6,N,0.0,1.05,GIS Distance Matrix,Simulated,Rolling Plains,800,2,Cleared,22
+SRC_THATIPUDI_RES,EST_PARVATHIPURAM,72.4,92.1,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,3,Cleared,22
+SRC_THATIPUDI_RES,EST_BOBBILI,47.4,60.9,N,0.0,0.85,GIS Distance Matrix,Simulated,Upland / Lift,600,2,RoW Survey Complete,15
+SRC_HIRAMANDALAM,EST_BOBBILI,63.4,60.4,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,2,Cleared,22
+SRC_THATIPUDI_RES,EST_GAJAPATHINAGARAM,19.4,24.6,Y,5.6,0.7,GIS Distance Matrix,Simulated,Rolling Plains,450,1,Cleared,9
+SRC_THOTAPALLI,EST_GAJAPATHINAGARAM,57.8,72.0,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,2,Cleared,22
+SRC_STP_GVMC_VIZAG,EST_GAMBHIRAM,12.6,14.9,Y,12.0,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,NHAI/Canal NOC Pending,9
+SRC_VIZIANAGARAM_STP,EST_GAMBHIRAM,28.4,33.6,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,1,Cleared,15
+SRC_CETP_PARAWADA,EST_GAMBHEERAMPHASE2,7.7,6.3,Y,6.4,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,Cleared,9
+SRC_STP_GVMC_VIZAG,EST_GAMBHEERAMPHASE2,20.8,24.9,Y,12.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,1,Cleared,15
+SRC_CETP_PARAWADA,EST_PARAWADA,1.6,1.7,Y,6.4,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,RoW Survey Complete,9
+SRC_CETP_ATCHUTA,EST_PARAWADA,13.9,17.3,Y,8.8,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,Cleared,9
+SRC_CETP_ATCHUTA,EST_RAMBILLI,11.2,14.8,Y,8.8,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,Cleared,9
+SRC_CETP_PARAWADA,EST_RAMBILLI,26.0,33.8,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,1,Cleared,15
+SRC_CETP_ATCHUTA,EST_NAKKAPALLI,31.4,37.9,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,NHAI/Canal NOC Pending,15
+SRC_CETP_PARAWADA,EST_NAKKAPALLI,46.2,56.9,N,0.0,0.85,GIS Distance Matrix,Simulated,Upland / Lift,600,2,Cleared,15
+SRC_TANDAVA_RES,EST_NAKKAPALLI,46.5,54.6,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,Cleared,15
+SRC_THATIPUDI_RES,EST_PADERU,57.2,53.6,N,0.0,1.05,GIS Distance Matrix,Simulated,Rolling Plains,800,2,Cleared,22
+SRC_TANDAVA_RES,EST_PADERU,61.6,81.0,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,3,RoW Survey Complete,22
+SRC_MEGHADRIGEDDA,EST_PADERU,66.0,80.0,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,3,Cleared,22
+SRC_STP_KAKINADA,EST_PEDDAPURAM,16.6,21.5,Y,7.2,0.7,GIS Distance Matrix,Simulated,Rolling Plains,450,1,Cleared,9
+SRC_DESAL_KAKINADA,EST_PEDDAPURAM,19.1,22.5,Y,12.0,0.7,GIS Distance Matrix,Simulated,Rolling Plains,450,1,Cleared,9
+SRC_DESAL_KAKINADA,EST_PITHAPURAM,14.0,17.6,Y,12.0,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,NHAI/Canal NOC Pending,9
+SRC_STP_KAKINADA,EST_PITHAPURAM,15.9,17.7,Y,7.2,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,Cleared,9
+SRC_STP_RAJAHMUNDRY,EST_VEMAGIRI,9.1,11.2,Y,7.2,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,Cleared,9
+SRC_POLAVARAM_RMC,EST_VEMAGIRI,41.8,54.2,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,Cleared,15
+SRC_STP_RAJAHMUNDRY,EST_RAJANAGARAM,13.4,17.4,Y,7.2,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,RoW Survey Complete,9
+SRC_POLAVARAM_LMC,EST_RAJANAGARAM,29.7,38.8,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,Cleared,15
+SRC_STP_KAKINADA,EST_AMALAPURAM,50.8,66.6,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,2,Cleared,22
+SRC_STP_RAJAHMUNDRY,EST_AMALAPURAM,51.8,67.3,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,2,Cleared,22
+SRC_STP_KAKINADA,EST_YANAMBORDER,38.9,49.6,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,NHAI/Canal NOC Pending,15
+SRC_DESAL_KAKINADA,EST_YANAMBORDER,43.2,56.2,N,0.0,0.85,GIS Distance Matrix,Simulated,Upland / Lift,600,2,Cleared,15
+SRC_STP_VIJAYAWADA,EST_ELURU,51.8,56.6,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,2,Cleared,22
+SRC_VIJAYAWADA_STP,EST_ELURU,52.9,60.5,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,2,Cleared,22
+SRC_POLAVARAM_LMC,EST_JANGAREDDYGUDEM,47.3,52.4,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,RoW Survey Complete,15
+SRC_STP_RAJAHMUNDRY,EST_JANGAREDDYGUDEM,55.0,55.0,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,2,Cleared,22
+SRC_DESAL_MACHILI,EST_BHIMAVARAM,56.7,74.0,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,2,Cleared,22
+SRC_STP_RAJAHMUNDRY,EST_TADEPALLIGUDEM,35.0,43.4,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,Cleared,15
+SRC_ELURU_STP,EST_TADEPALLIGUDEM,47.4,47.0,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,NHAI/Canal NOC Pending,15
+SRC_DESAL_MACHILI,EST_MACHILIPATNAM,3.9,4.9,Y,10.0,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,Cleared,9
+SRC_ELURU_STP,EST_MACHILIPATNAM,58.3,66.2,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,2,Cleared,22
+SRC_STP_VIJAYAWADA,EST_AUTONAGARVJA,5.6,7.4,Y,12.0,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,Cleared,9
+SRC_STP_GUNTUR,EST_AUTONAGARVJA,30.7,39.4,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,RoW Survey Complete,15
+SRC_STP_VIJAYAWADA,EST_KONDAPALLI,14.6,18.3,Y,12.0,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,Cleared,9
+SRC_STP_GUNTUR,EST_KONDAPALLI,35.3,43.2,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,Cleared,15
+SRC_STP_VIJAYAWADA,EST_JAGGAYYAPETA,69.8,85.5,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,3,Cleared,22
+SRC_STP_VIJAYAWADA,EST_MANGALAGIRI,14.6,19.1,Y,12.0,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,NHAI/Canal NOC Pending,9
+SRC_STP_GUNTUR,EST_MANGALAGIRI,18.0,23.4,Y,8.0,0.7,GIS Distance Matrix,Simulated,Rolling Plains,450,1,Cleared,9
+SRC_STP_GUNTUR,EST_PERECHERLA,11.5,9.8,Y,8.0,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,Cleared,9
+SRC_VIJAYAWADA_STP,EST_PERECHERLA,38.0,46.1,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,Cleared,15
+SRC_STP_GUNTUR,EST_NADIKUDI,84.8,93.3,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,3,RoW Survey Complete,22
+SRC_STP_GUNTUR,EST_CHILAKALURIPET,39.5,49.8,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,Cleared,15
+SRC_GUNDLAKAMMA,EST_CHILAKALURIPET,53.2,68.6,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,2,Cleared,22
+SRC_STP_GUNTUR,EST_NIZAMPATNAM,50.4,65.5,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,2,Cleared,22
+SRC_MACHILIPATNAM_STP,EST_NIZAMPATNAM,59.1,71.2,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,2,NHAI/Canal NOC Pending,22
+SRC_DESAL_MACHILI,EST_NIZAMPATNAM,60.3,70.6,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,2,Cleared,22
+SRC_GUNDLAKAMMA,EST_CHIRALA,45.6,51.6,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,Cleared,15
+SRC_GUNTUR_STP,EST_CHIRALA,54.3,64.6,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,2,Cleared,22
+SRC_STP_GUNTUR,EST_CHIRALA,55.4,66.8,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,2,RoW Survey Complete,22
+SRC_GUNDLAKAMMA,EST_ONGOLE,18.7,24.4,Y,6.4,0.7,GIS Distance Matrix,Simulated,Rolling Plains,450,1,Cleared,9
+SRC_DESAL_RAMAYA,EST_ONGOLE,51.2,56.5,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,2,Cleared,22
+SRC_TANKER_TEMP,EST_ONGOLE,58.8,44.5,N,0.0,1.05,GIS Distance Matrix,Simulated,Rolling Plains,800,2,Cleared,22
+SRC_STP_ANANTAPUR,EST_ADONI,110.6,44.8,N,0.0,1.05,GIS Distance Matrix,Simulated,Rolling Plains,800,2,NHAI/Canal NOC Pending,22
+SRC_STP_ANANTAPUR,EST_YEMMIGANUR,120.9,45.0,N,0.0,1.05,GIS Distance Matrix,Simulated,Rolling Plains,800,2,Cleared,22
+SRC_MYLAVARAM_PENNA,EST_NANDYAL,71.5,86.4,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,3,Cleared,22
+SRC_MYLAVARAM_PENNA,EST_BETHAMCHERLA,70.5,88.5,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,3,Cleared,22
+SRC_STP_ANANTAPUR,EST_ANANTAPUR,1.5,1.7,Y,4.8,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,RoW Survey Complete,9
+SRC_STP_ANANTAPUR,EST_KALYANDURG,56.3,56.8,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,2,Cleared,22
+SRC_STP_ANANTAPUR,EST_PENUKONDA,67.4,74.1,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,2,Cleared,22
+SRC_SWARNAMUKHI,EST_TIRUPATIEMC,35.1,39.0,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,Cleared,15
+SRC_CHITTOOR_STP,EST_TIRUPATIEMC,67.4,87.2,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,3,NHAI/Canal NOC Pending,22
+SRC_SWARNAMUKHI,EST_CHITTOOR,100.6,31.1,N,0.0,1.05,GIS Distance Matrix,Simulated,Rolling Plains,800,1,Cleared,22
+SRC_SOMASILA_RES,EST_CHEYYERU,40.0,51.2,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,Cleared,15
+SRC_KANDALERU,EST_CHEYYERU,53.2,58.2,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,2,Cleared,22
+SRC_TIRUPATI_STP,EST_MADANAPALLE,99.5,82.7,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,3,RoW Survey Complete,22
+SRC_KADAPA_STP,EST_MADANAPALLE,107.7,40.7,N,0.0,1.05,GIS Distance Matrix,Simulated,Rolling Plains,800,2,Cleared,22
+SRC_STP_NELLORE,EST_KRISHNAPATNAM,25.7,33.7,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,1,Cleared,15
+SRC_STP_NELLORE,EST_NELLORE,3.0,2.9,Y,6.4,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,Cleared,9
+SRC_MYLAVARAM_PENNA,EST_JAMMALAMADUGU,3.7,3.1,Y,6.0,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,NHAI/Canal NOC Pending,9
+SRC_SPVB,EST_JAMMALAMADUGU,13.4,15.4,Y,10.4,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,Cleared,9
+SRC_MUNICIPAL_RAYALASEEMA,EST_JAMMALAMADUGU,26.8,34.4,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,1,Cleared,15
+SRC_CETP_ATCHUTA,EST_ATCHUTAPURAM_P2,1.8,2.4,Y,8.8,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,Cleared,9
+SRC_SEAWATER_VIZAG,EST_ATCHUTAPURAM_P2,9.7,11.2,Y,12.0,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,RoW Survey Complete,9
+SRC_CETP_PARAWADA,EST_ATCHUTAPURAM_P2,16.7,21.4,Y,6.4,0.7,GIS Distance Matrix,Simulated,Rolling Plains,450,1,Cleared,9
+SRC_VIZAG_STP,EST_ATCHUTAPURAM_P2,29.6,35.4,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,Cleared,15
+SRC_CETP_PARAWADA,EST_PHARMA_CITY_VIZAG,6.7,8.4,Y,6.4,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,Cleared,9
+SRC_CETP_ATCHUTA,EST_PHARMA_CITY_VIZAG,8.2,10.6,Y,8.8,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,NHAI/Canal NOC Pending,9
+SRC_SEAWATER_VIZAG,EST_PHARMA_CITY_VIZAG,18.6,24.2,Y,12.0,0.7,GIS Distance Matrix,Simulated,Rolling Plains,450,1,Cleared,9
+SRC_VIZAG_STP,EST_PHARMA_CITY_VIZAG,20.0,22.5,Y,12.0,0.7,GIS Distance Matrix,Simulated,Rolling Plains,600,1,Cleared,15
+SRC_SEAWATER_KAKINADA,EST_KAKINADA_SEZ,3.8,5.0,Y,12.0,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,Cleared,9
+SRC_DESAL_KAKINADA,EST_KAKINADA_SEZ,8.9,9.6,Y,12.0,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,RoW Survey Complete,9
+SRC_KAKINADA_STP,EST_KAKINADA_SEZ,10.8,14.2,Y,8.0,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,Cleared,9
+SRC_STP_KAKINADA,EST_KAKINADA_SEZ,12.5,16.1,Y,7.2,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,Cleared,9
+SRC_STP_NELLORE,EST_NELLORE_IFFCO,10.8,13.4,Y,6.4,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,Cleared,9
+SRC_NELLORE_STP,EST_NELLORE_IFFCO,11.3,13.6,Y,6.0,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,NHAI/Canal NOC Pending,9
+SRC_SEAWATER_KRISHNAPATNAM,EST_NELLORE_IFFCO,37.8,49.4,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,Cleared,15
+SRC_KANDALERU,EST_NELLORE_IFFCO,43.5,52.3,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,Cleared,15
+SRC_TIRUPATI_STP,EST_TIRUPATI_EMC2,15.1,14.8,Y,10.0,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,Cleared,9
+SRC_KALYANI_DAM,EST_TIRUPATI_EMC2,29.2,21.6,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,1,RoW Survey Complete,15
+SRC_SWARNAMUKHI,EST_TIRUPATI_EMC2,32.2,36.4,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,Cleared,15
+SRC_CHITTOOR_STP,EST_TIRUPATI_EMC2,69.8,89.8,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,3,Cleared,22
+SRC_KURNOOL_STP,EST_ORVAKAL_P2,19.8,26.0,Y,6.0,0.7,GIS Distance Matrix,Simulated,Rolling Plains,450,1,Cleared,9
+SRC_SRISAILAM,EST_ORVAKAL_P2,91.7,13.2,N,0.0,1.05,GIS Distance Matrix,Simulated,Flat Coastal,800,1,NHAI/Canal NOC Pending,22
+SRC_MYLAVARAM_PENNA,EST_ORVAKAL_P2,95.5,21.4,N,0.0,1.05,GIS Distance Matrix,Simulated,Rolling Plains,800,1,Cleared,22
+SRC_GANDIKOTA,EST_ORVAKAL_P2,98.2,20.7,N,0.0,1.05,GIS Distance Matrix,Simulated,Rolling Plains,800,1,Cleared,22
+SRC_ELURU_STP,EST_MALLAVALLI_FOOD,18.0,19.6,Y,5.6,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,Cleared,9
+SRC_STP_VIJAYAWADA,EST_MALLAVALLI_FOOD,33.8,36.9,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,RoW Survey Complete,15
+SRC_VIJAYAWADA_STP,EST_MALLAVALLI_FOOD,34.9,40.7,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,Cleared,15
+SRC_PRAKASAM_BARRAGE,EST_MALLAVALLI_FOOD,39.0,44.2,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,Cleared,15
+SRC_GOLLAPALLI,EST_HINDUPUR_AUTO,32.9,41.2,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,Cleared,15
+SRC_NTR_SAGAR,EST_HINDUPUR_AUTO,88.7,14.1,N,0.0,1.05,GIS Distance Matrix,Simulated,Flat Coastal,800,1,NHAI/Canal NOC Pending,22
+SRC_ANANTAPUR_STP,EST_HINDUPUR_AUTO,93.5,11.8,N,0.0,1.05,GIS Distance Matrix,Simulated,Flat Coastal,800,1,Cleared,22
+SRC_STP_ANANTAPUR,EST_HINDUPUR_AUTO,94.2,13.4,N,0.0,1.05,GIS Distance Matrix,Simulated,Flat Coastal,800,1,Cleared,22
+SRC_MACHILIPATNAM_STP,EST_MACHILIPATNAM_PORT,1.5,1.8,Y,4.8,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,Cleared,9
+SRC_DESAL_MACHILI,EST_MACHILIPATNAM_PORT,2.3,2.9,Y,10.0,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,RoW Survey Complete,9
+SRC_SEAWATER_MACHILI,EST_MACHILIPATNAM_PORT,5.2,5.3,Y,12.0,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,Cleared,9
+SRC_ELURU_STP,EST_MACHILIPATNAM_PORT,59.5,68.2,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,2,Cleared,22
+SRC_DESAL_RAMAYA,EST_RAMAYAPATNAM_PORT,2.3,2.4,Y,12.0,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,Cleared,9
+SRC_ONGOLE_STP,EST_RAMAYAPATNAM_PORT,50.4,54.8,N,0.0,1.05,GIS Distance Matrix,Simulated,Rolling Plains,800,2,NHAI/Canal NOC Pending,22
+SRC_GUNDLAKAMMA,EST_RAMAYAPATNAM_PORT,67.3,78.4,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,3,Cleared,22
+SRC_STP_NELLORE,EST_RAMAYAPATNAM_PORT,67.4,76.7,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,3,Cleared,22
+SRC_KADAPA_STP,EST_KOPPARTHY_EMC,10.8,11.9,Y,10.0,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,Cleared,9
+SRC_SPVB,EST_KOPPARTHY_EMC,43.7,53.4,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,RoW Survey Complete,15
+SRC_MYLAVARAM_PENNA,EST_KOPPARTHY_EMC,56.2,71.9,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,2,Cleared,22
+SRC_GANDIKOTA,EST_KOPPARTHY_EMC,59.0,72.6,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,2,Cleared,22
+SRC_SWARNAMUKHI,EST_SRIKALAHASTI_IND,13.2,13.3,Y,5.6,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,Cleared,9
+SRC_TIRUPATI_STP,EST_SRIKALAHASTI_IND,34.1,37.9,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,NHAI/Canal NOC Pending,15
+SRC_KALYANI_DAM,EST_SRIKALAHASTI_IND,46.8,44.6,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,Cleared,15
+SRC_KANDALERU,EST_SRIKALAHASTI_IND,65.5,76.8,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,3,Cleared,22
+SRC_THOTAPALLI,EST_BOBBILI_TEXTILE,26.6,34.8,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,1,Cleared,15
+SRC_THATIPUDI_RES,EST_BOBBILI_TEXTILE,48.1,61.8,N,0.0,0.85,GIS Distance Matrix,Simulated,Upland / Lift,600,2,RoW Survey Complete,15
+SRC_VIZIANAGARAM_STP,EST_BOBBILI_TEXTILE,51.8,58.0,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,2,Cleared,22
+SRC_HIRAMANDALAM,EST_BOBBILI_TEXTILE,62.7,59.4,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,2,Cleared,22
+SRC_DOWLESWARAM,EST_PYDIPARRU_CHEM,21.6,27.9,Y,12.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,1,Cleared,15
+SRC_STP_RAJAHMUNDRY,EST_PYDIPARRU_CHEM,28.7,36.8,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,NHAI/Canal NOC Pending,15
+SRC_RAJAHMUNDRY_STP,EST_PYDIPARRU_CHEM,29.4,37.9,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,Cleared,15
+SRC_POLAVARAM_RMC,EST_PYDIPARRU_CHEM,55.8,63.8,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,2,Cleared,22
+SRC_PULICHINTALA,EST_JAGGAYYAPETA_CEM,13.8,17.5,Y,12.0,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,Cleared,9
+SRC_PRAKASAM_BARRAGE,EST_JAGGAYYAPETA_CEM,68.4,86.3,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,3,RoW Survey Complete,22
+SRC_STP_VIJAYAWADA,EST_JAGGAYYAPETA_CEM,69.2,85.0,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,3,Cleared,22
+SRC_VIJAYAWADA_STP,EST_JAGGAYYAPETA_CEM,72.0,89.8,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,3,Cleared,22
+SRC_GUNTUR_STP,EST_GUNTUR_SPICE,1.7,2.1,Y,8.8,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,Cleared,9
+SRC_STP_GUNTUR,EST_GUNTUR_SPICE,3.9,4.3,Y,8.0,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,NHAI/Canal NOC Pending,9
+SRC_PRAKASAM_BARRAGE,EST_GUNTUR_SPICE,30.3,39.6,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,Cleared,15
+SRC_VIJAYAWADA_STP,EST_GUNTUR_SPICE,33.4,43.0,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,Cleared,15
+SRC_PULICHINTALA,EST_PIDUGURALLA_LIME,38.0,49.8,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,Cleared,15
+SRC_GUNTUR_STP,EST_PIDUGURALLA_LIME,61.8,64.7,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,2,RoW Survey Complete,22
+SRC_NAGARJUNA_SAGAR,EST_PIDUGURALLA_LIME,62.0,57.5,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,2,Cleared,22
+SRC_STP_GUNTUR,EST_PIDUGURALLA_LIME,63.5,65.5,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,2,Cleared,22
+SRC_ONGOLE_STP,EST_ONGOLE_GRANITE,1.8,2.0,Y,5.6,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,Cleared,9
+SRC_GUNDLAKAMMA,EST_ONGOLE_GRANITE,17.3,22.4,Y,6.4,0.7,GIS Distance Matrix,Simulated,Rolling Plains,450,1,NHAI/Canal NOC Pending,9
+SRC_DESAL_RAMAYA,EST_ONGOLE_GRANITE,52.0,58.4,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,2,Cleared,22
+SRC_TANKER_TEMP,EST_ONGOLE_GRANITE,57.3,44.2,N,0.0,1.05,GIS Distance Matrix,Simulated,Rolling Plains,800,2,Cleared,22
+SRC_GANDIKOTA,EST_TADIPATRI_SOLAR,31.2,33.4,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,1,Cleared,15
+SRC_MUNICIPAL_RAYALASEEMA,EST_TADIPATRI_SOLAR,32.4,42.4,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,RoW Survey Complete,15
+SRC_CHITRAVATI,EST_TADIPATRI_SOLAR,32.6,38.3,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,Cleared,15
+SRC_MYLAVARAM_PENNA,EST_TADIPATRI_SOLAR,36.7,34.1,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,1,Cleared,15
+SRC_KURNOOL_STP,EST_NANDYAL_AGRO,61.3,77.0,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,3,Cleared,22
+SRC_MYLAVARAM_PENNA,EST_NANDYAL_AGRO,72.3,87.4,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,3,NHAI/Canal NOC Pending,22
+SRC_VELIGONDA,EST_NANDYAL_AGRO,77.4,82.8,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,3,Cleared,22
+SRC_GANDIKOTA,EST_NANDYAL_AGRO,77.9,1.8,N,0.0,1.05,GIS Distance Matrix,Simulated,Flat Coastal,800,1,Cleared,22
+SRC_RAJAHMUNDRY_STP,EST_RAJAMAHENDRAVARAM_IT,1.8,2.3,Y,9.6,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,Cleared,9
+SRC_STP_RAJAHMUNDRY,EST_RAJAMAHENDRAVARAM_IT,2.6,3.4,Y,7.2,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,RoW Survey Complete,9
+SRC_DOWLESWARAM,EST_RAJAMAHENDRAVARAM_IT,9.6,12.3,Y,12.0,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,Cleared,9
+SRC_POLAVARAM_LMC,EST_RAJAMAHENDRAVARAM_IT,32.1,41.0,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,Cleared,15
+SRC_SRIKAKULAM_STP,EST_SRIKAKULAM_SEAFOOD,2.6,2.0,Y,4.8,0.7,GIS Distance Matrix,Simulated,Flat Coastal,450,1,Cleared,9
+SRC_HIRAMANDALAM,EST_SRIKAKULAM_SEAFOOD,42.7,48.4,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,NHAI/Canal NOC Pending,15
+SRC_GOTTA_BARRAGE,EST_SRIKAKULAM_SEAFOOD,44.9,50.8,N,0.0,0.85,GIS Distance Matrix,Simulated,Rolling Plains,600,2,Cleared,15
+SRC_VIZIANAGARAM_STP,EST_SRIKAKULAM_SEAFOOD,59.4,64.6,N,0.0,1.05,GIS Distance Matrix,Simulated,Upland / Lift,800,2,Cleared,22

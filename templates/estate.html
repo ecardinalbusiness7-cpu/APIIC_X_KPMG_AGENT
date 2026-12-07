@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ estate.estate_name }} | Estate MIS{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">{{ estate.estate_name }} Industrial Estate ({{ estate.district }} District)</h4>
+  <a href="/" class="btn btn-outline-secondary btn-sm">Back to Corporation MIS</a>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-3"><div class="card kpi-card p-2"><div class="small text-muted">Demand</div><div class="kpi-value">{{ estate.demand_MLD }} MLD</div></div></div>
+  <div class="col-md-3"><div class="card kpi-card p-2"><div class="small text-muted">Supplied / Gap</div><div class="kpi-value">{{ estate.total_supplied_MLD }} / {{ estate.unmet_gap_MLD }} MLD</div></div></div>
+  <div class="col-md-3"><div class="card kpi-card p-2"><div class="small text-muted">CAPEX / OPEX</div><div class="kpi-value">₹{{ estate.capex_Cr }} Cr / ₹{{ estate.opex_Cr_yr }} Cr/yr</div></div></div>
+  <div class="col-md-3"><div class="card kpi-card p-2"><div class="small text-muted">Revenue / Recovery</div><div class="kpi-value">₹{{ estate.revenue_Cr_yr }} Cr/yr ({{ estate.cost_recovery_ratio }}x)</div></div></div>
+</div>
+
+<div class="card mb-3">
+  <div class="card-header fw-semibold">Source Mix, Conveyance &amp; Cost Breakdown</div>
+  <div class="table-responsive">
+    <table class="table table-sm table-striped mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Source</th><th>Type</th><th>Share</th><th>Flow (MLD)</th><th>Distance (km)</th>
+          <th>Elev Factor</th><th>Infra</th><th>CAPEX (₹ Cr)</th><th>OPEX (₹ Cr/yr)</th><th>Revenue (₹ Cr/yr)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for l in lines %}
+        <tr>
+          <td>{{ l.source_name }}</td>
+          <td>{{ l.source_type }}</td>
+          <td>{{ l.share_pct }}%</td>
+          <td>{{ l.supplied_MLD }}</td>
+          <td>{{ l.distance_km }}{% if l.distance_estimated %} (est){% endif %}</td>
+          <td>{{ l.elevation_factor }}</td>
+          <td>{{ l.capex_status }}</td>
+          <td>₹{{ l.capex_Cr }}</td>
+          <td>₹{{ l.opex_Cr_yr }}</td>
+          <td>₹{{ l.revenue_Cr_yr }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

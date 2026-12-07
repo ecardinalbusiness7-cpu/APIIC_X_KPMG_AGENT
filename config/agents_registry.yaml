@@ -1,0 +1,135 @@
+# APIIC Integrated Decision Support Framework - Agent & Service Registry
+# Maps APIIC services to common pillars, reusable standard models, and illustrative outputs.
+
+pillars:
+  - Business Development
+  - Revenue Augmentation
+  - Cost Optimization
+  - Financial Modelling and Planning
+  - Operational Efficiency
+  - Performance Monitoring
+
+agents:
+  water_source_agent:
+    name: "Water Source and Infrastructure Planning Agent"
+    status: "Pilot (Full Implementation)"
+    pillars:
+      - Financial Modelling and Planning
+      - Cost Optimization
+      - Revenue Augmentation
+      - Operational Efficiency
+    models_applied:
+      - M1_DEMAND_FORECAST
+      - M2_SOURCE_AVAILABILITY
+      - M3_GIS_DISTANCE
+      - M4_ELEVATION_ENERGY
+      - M5_INFRA_CAPEX
+      - M6_OPERATING_COST
+      - M7_REVENUE_RECOVERY
+      - M8_SOURCE_PRIORITIZATION
+      - M9_SCENARIO_ASSESSMENT
+    data_sources:
+      - "estates.csv"
+      - "demand.csv"
+      - "sources.csv"
+      - "routes.csv"
+      - "cost_benchmarks.csv"
+      - "tariffs.csv"
+      - "priority_rules.csv"
+      - "alternative_scenarios.csv"
+    illustrative_output: "Recommended water source mix, CAPEX/OPEX, revenue recovery, and ranked supply scenarios per estate."
+
+  revenue_agent:
+    name: "Revenue Management Agent"
+    status: "Prototype (Reuses Financial & Forecasting Models)"
+    pillars:
+      - Revenue Augmentation
+      - Financial Modelling and Planning
+      - Performance Monitoring
+    models_applied:
+      - M1_DEMAND_FORECAST
+      - M7_REVENUE_RECOVERY
+    data_sources:
+      - "billing_collections.csv"
+    illustrative_output: "Flags arrears, collection gaps, and under-used assets with estimated recoverable value (₹ Cr)."
+
+  project_agent:
+    name: "Infrastructure Project Monitoring Agent"
+    status: "Prototype (Reuses Rules-based & Predictive Models)"
+    pillars:
+      - Performance Monitoring
+      - Operational Efficiency
+      - Cost Optimization
+    models_applied:
+      - M2_SOURCE_AVAILABILITY
+      - M5_INFRA_CAPEX
+    data_sources:
+      - "project_progress.csv"
+    illustrative_output: "Flags schedule delays, cost overruns/variances, and milestone exceptions requiring management intervention."
+
+  investor_agent:
+    name: "Investor Facilitation Agent"
+    status: "Cross-Agent Interoperability Demo"
+    pillars:
+      - Business Development
+      - Operational Efficiency
+    models_applied:
+      - M2_SOURCE_AVAILABILITY
+      - M8_SOURCE_PRIORITIZATION
+      - M5_INFRA_CAPEX
+    data_sources:
+      - "land_bank.csv"
+      - "investor_requests.csv"
+      - "Water Source Agent (live check)"
+    illustrative_output: "Matches investor land (acres) and water (MLD) requirements with suitable estates and identifies infrastructure gaps."
+
+  land_bank_agent:
+    name: "Land Bank Agent"
+    status: "Planned (Registry Mapped)"
+    pillars:
+      - Business Development
+      - Operational Efficiency
+    models_applied:
+      - M3_GIS_DISTANCE
+      - M1_DEMAND_FORECAST
+      - M8_SOURCE_PRIORITIZATION
+      - M7_REVENUE_RECOVERY
+    data_sources:
+      - "land_bank.csv"
+      - "AGILE 2.0 GIS"
+    illustrative_output: "Suitable industrial plots, land utilisation, and allotment recommendations."
+
+  power_infrastructure_agent:
+    name: "Power Infrastructure Agent"
+    status: "Planned (Registry Mapped)"
+    pillars:
+      - Financial Modelling and Planning
+      - Operational Efficiency
+      - Cost Optimization
+    models_applied:
+      - M1_DEMAND_FORECAST
+      - M2_SOURCE_AVAILABILITY
+      - M3_GIS_DISTANCE
+      - M5_INFRA_CAPEX
+      - M6_OPERATING_COST
+    data_sources:
+      - "APTRANSCO / DISCOM Substations"
+      - "estates.csv"
+    illustrative_output: "Power availability, substation capacity gaps, and augmentation cost estimates."
+
+  common_infrastructure_agent:
+    name: "Common Infrastructure Agent"
+    status: "Planned (Registry Mapped)"
+    pillars:
+      - Financial Modelling and Planning
+      - Cost Optimization
+      - Performance Monitoring
+    models_applied:
+      - M5_INFRA_CAPEX
+      - M6_OPERATING_COST
+      - M8_SOURCE_PRIORITIZATION
+      - M9_SCENARIO_ASSESSMENT
+    data_sources:
+      - "project_progress.csv"
+      - "cost_benchmarks.csv"
+    illustrative_output: "Investment requirements, CETP/road asset utilisation, and cost optimization."

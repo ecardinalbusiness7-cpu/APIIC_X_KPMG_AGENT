@@ -1,0 +1,65 @@
+source_id,name,type,lat,lon,available_MLD,existing_allocation_MLD,priority,source,data_status,basin_or_utility,reliability_pct,seasonal_variation_pct,water_quality_grade,raw_tds_mg_L,allocation_expiry_year,go_reference
+SRC_KANDALERU,Kandaleru Reservoir,reservoir,14.335,79.622,36.6,63.4,1,Water Resources Dept (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2035,G.O.Ms.No.57 (WRD)
+SRC_SRISAILAM,Srisailam Reservoir and Orvakal supply,reservoir,16.087,78.897,32.1,45.0,1,Water Resources Dept (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2036,G.O.Ms.No.57 (WRD)
+SRC_SPVB,SPVB Reservoir,reservoir,14.725,78.395,26.0,30.0,1,Water Resources Dept (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2037,G.O.Ms.No.57 (WRD)
+SRC_SOMASILA,Somasila Reservoir,reservoir,14.491,79.308,25.0,40.0,1,Water Resources Dept (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2038,G.O.Ms.No.57 (WRD)
+SRC_GOLLAPALLI,Gollapalli Reservoir,reservoir,14.128,77.612,20.0,15.0,1,Water Resources Dept (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2039,G.O.Ms.No.57 (WRD)
+SRC_YELERU,Yeleru Canal,canal,17.302,82.062,45.0,30.0,1,Water Resources Dept (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2040,G.O.Ms.No.57 (WRD)
+SRC_SEAWATER_KAKINADA,Bay of Bengal Desalination (Coastal),seawater,17.05,82.32,50.0,0.0,2,APSAC Coastal Survey (Mock),MOCK,Bay of Bengal Coast,98.0,2.0,"Seawater (35,000 mg/L TDS)",35000,2041,APIIC Reuse / PPP Guidelines
+SRC_TIRUPATI_STP,Tirupati STP,STP,13.6288,79.4192,25.0,5.0,3,Municipal Authority (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2042,APIIC Reuse / PPP Guidelines
+SRC_KURNOOL_STP,Kurnool STP,STP,15.8281,78.0373,15.0,3.0,3,Municipal Authority (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2043,APIIC Reuse / PPP Guidelines
+SRC_KADAPA_STP,Kadapa STP,STP,14.4673,78.8242,25.0,4.0,3,Municipal Authority (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2044,APIIC Reuse / PPP Guidelines
+SRC_NELLORE_STP,Nellore STP,STP,14.4426,79.9865,15.0,2.0,3,Municipal Authority (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2035,APIIC Reuse / PPP Guidelines
+SRC_VIZAG_STP,Visakhapatnam STP,STP,17.6868,83.2185,30.0,5.0,3,Municipal Authority (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2036,APIIC Reuse / PPP Guidelines
+SRC_TANKER_TEMP,Emergency Municipal Tanker Supply,municipal,15.5,79.5,5.0,0.0,4,Municipal Authority (Mock),MOCK,Municipal / Industrial Utility,84.0,28.0,Raw Surface Freshwater,320,2037,APIIC Reuse / PPP Guidelines
+SRC_GOTTA_BARRAGE,Gotta Barrage (Vamsadhara),reservoir,18.698,83.952,34.0,48.0,1,Water Resources Dept (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2038,G.O.Ms.No.57 (WRD)
+SRC_THOTAPALLI,Thotapalli Barrage (Nagavali),reservoir,18.782,83.488,22.0,32.0,1,Water Resources Dept (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2039,G.O.Ms.No.57 (WRD)
+SRC_RAIWADA,Raiwada Reservoir,reservoir,17.982,82.978,18.5,28.0,1,Water Resources Dept (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2040,G.O.Ms.No.57 (WRD)
+SRC_MEGHADRIGEDDA,Meghadrigedda Reservoir,reservoir,17.768,83.192,16.0,24.0,1,Water Resources Dept (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2041,G.O.Ms.No.57 (WRD)
+SRC_POLAVARAM_RMC,Polavaram Right Main Canal,canal,17.258,81.648,65.0,80.0,1,Water Resources Dept (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2042,G.O.Ms.No.57 (WRD)
+SRC_POLAVARAM_LMC,Polavaram Left Main Canal,canal,17.285,81.705,55.0,75.0,1,Water Resources Dept (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2043,G.O.Ms.No.57 (WRD)
+SRC_DOWLESWARAM,Dowleswaram Godavari Barrage,canal,16.935,81.778,60.0,95.0,1,Water Resources Dept (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2044,G.O.Ms.No.57 (WRD)
+SRC_PRAKASAM_BARRAGE,Prakasam Barrage (Krishna),canal,16.506,80.605,52.0,88.0,1,Water Resources Dept (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2035,G.O.Ms.No.57 (WRD)
+SRC_PULICHINTALA,Pulichintala Reservoir,reservoir,16.775,80.062,42.0,60.0,1,Water Resources Dept (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2036,G.O.Ms.No.57 (WRD)
+SRC_NAGARJUNA_SAGAR,Nagarjuna Sagar Right Canal,canal,16.575,79.312,48.0,72.0,1,Water Resources Dept (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2037,G.O.Ms.No.57 (WRD)
+SRC_GANDIKOTA,Gandikota Reservoir (Penna),reservoir,14.812,78.285,28.0,38.0,1,Water Resources Dept (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2038,G.O.Ms.No.57 (WRD)
+SRC_TUNGABHADRA_HLC,Tungabhadra High Level Canal,canal,15.265,76.985,24.0,42.0,1,Water Resources Dept (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2039,G.O.Ms.No.57 (WRD)
+SRC_HNSS_CANAL,Handri Neeva Sujala Sravanthi Canal,canal,14.912,77.652,30.0,45.0,1,Water Resources Dept (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2040,G.O.Ms.No.57 (WRD)
+SRC_VELIGONDA,Veligonda Feeder Canal,canal,15.722,79.165,22.0,35.0,1,Water Resources Dept (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2041,G.O.Ms.No.57 (WRD)
+SRC_SWARNAMUKHI,Swarnamukhi River Barrage,reservoir,13.785,79.825,14.0,22.0,1,Water Resources Dept (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2042,G.O.Ms.No.57 (WRD)
+SRC_KALYANI_DAM,Kalyani Dam (Tirupati),reservoir,13.662,79.285,12.0,18.0,1,Water Resources Dept (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2043,G.O.Ms.No.57 (WRD)
+SRC_NTR_SAGAR,PABR Reservoir (Anantapur),reservoir,14.618,77.318,18.0,28.0,1,Water Resources Dept (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2044,G.O.Ms.No.57 (WRD)
+SRC_SEAWATER_VIZAG,Bay of Bengal Desalination (North - Rambilli),seawater,17.465,82.968,60.0,0.0,2,APSAC Coastal Survey (Mock),MOCK,Bay of Bengal Coast,98.0,2.0,"Seawater (35,000 mg/L TDS)",35000,2035,APIIC Reuse / PPP Guidelines
+SRC_SEAWATER_MACHILI,Bay of Bengal Desalination (Central - Machilipatnam),seawater,16.165,81.195,50.0,0.0,2,APSAC Coastal Survey (Mock),MOCK,Bay of Bengal Coast,98.0,2.0,"Seawater (35,000 mg/L TDS)",35000,2036,APIIC Reuse / PPP Guidelines
+SRC_SEAWATER_KRISHNAPATNAM,Bay of Bengal Desalination (South - Krishnapatnam),seawater,14.248,80.142,65.0,0.0,2,APSAC Coastal Survey (Mock),MOCK,Bay of Bengal Coast,98.0,2.0,"Seawater (35,000 mg/L TDS)",35000,2037,APIIC Reuse / PPP Guidelines
+SRC_VIJAYAWADA_STP,Vijayawada STP,STP,16.506,80.648,32.0,8.0,3,Municipal Authority (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2038,APIIC Reuse / PPP Guidelines
+SRC_GUNTUR_STP,Guntur STP,STP,16.306,80.436,22.0,6.0,3,Municipal Authority (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2039,APIIC Reuse / PPP Guidelines
+SRC_RAJAHMUNDRY_STP,Rajahmundry STP,STP,17.001,81.804,24.0,5.0,3,Municipal Authority (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2040,APIIC Reuse / PPP Guidelines
+SRC_KAKINADA_STP,Kakinada STP,STP,16.989,82.247,20.0,4.0,3,Municipal Authority (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2041,APIIC Reuse / PPP Guidelines
+SRC_ANANTAPUR_STP,Anantapur STP,STP,14.682,77.601,16.0,3.0,3,Municipal Authority (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2042,APIIC Reuse / PPP Guidelines
+SRC_SRIKAKULAM_STP,Srikakulam STP,STP,18.295,83.897,12.0,2.0,3,Municipal Authority (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2043,APIIC Reuse / PPP Guidelines
+SRC_VIZIANAGARAM_STP,Vizianagaram STP,STP,18.107,83.396,14.0,3.0,3,Municipal Authority (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2044,APIIC Reuse / PPP Guidelines
+SRC_ELURU_STP,Eluru STP,STP,16.711,81.095,14.0,3.0,3,Municipal Authority (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2035,APIIC Reuse / PPP Guidelines
+SRC_ONGOLE_STP,Ongole STP,STP,15.505,80.05,14.0,2.5,3,Municipal Authority (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2036,APIIC Reuse / PPP Guidelines
+SRC_MACHILIPATNAM_STP,Machilipatnam STP,STP,16.187,81.139,12.0,2.0,3,Municipal Authority (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2037,APIIC Reuse / PPP Guidelines
+SRC_CHITTOOR_STP,Chittoor STP,STP,13.217,79.1,12.0,2.0,3,Municipal Authority (Mock),MOCK,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2038,APIIC Reuse / PPP Guidelines
+SRC_MUNICIPAL_RAYALASEEMA,Rayalaseema Municipal Bulk Supply,municipal,14.68,78.2,6.0,1.0,4,Municipal Authority (Mock),MOCK,Municipal / Industrial Utility,84.0,28.0,Raw Surface Freshwater,320,2039,APIIC Reuse / PPP Guidelines
+SRC_SOMASILA_RES,Somasila Reservoir (Penna),reservoir,14.487,79.307,42.0,12.0,1,AP WRD Capacity Tables,Verified_Official_Baseline,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2040,G.O.Ms.No.57 (WRD)
+SRC_TANDAVA_RES,Tandava Reservoir,reservoir,17.615,82.348,18.0,5.0,1,AP WRD Capacity Tables,Verified_Official_Baseline,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2041,G.O.Ms.No.57 (WRD)
+SRC_THATIPUDI_RES,Thatipudi Reservoir,reservoir,18.172,83.195,14.0,4.0,1,AP WRD Capacity Tables,Verified_Official_Baseline,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2042,G.O.Ms.No.57 (WRD)
+SRC_GUNDLAKAMMA,Gundlakamma Reservoir,reservoir,15.652,79.965,16.0,5.0,1,AP WRD Capacity Tables,Verified_Official_Baseline,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2043,G.O.Ms.No.57 (WRD)
+SRC_HIRAMANDALAM,Hiramandalam (Vamsadhara),reservoir,18.678,83.952,28.0,8.0,1,AP WRD Capacity Tables,Verified_Official_Baseline,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2044,G.O.Ms.No.57 (WRD)
+SRC_MYLAVARAM_PENNA,Mylavaram Reservoir (Penna),reservoir,14.848,78.348,15.0,4.0,1,AP WRD Capacity Tables,Verified_Official_Baseline,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2035,G.O.Ms.No.57 (WRD)
+SRC_CHITRAVATI,Chitravati Balancing Reservoir,reservoir,14.618,77.968,12.0,3.0,1,AP WRD Capacity Tables,Verified_Official_Baseline,AP River Basin,84.0,28.0,Raw Surface Freshwater,320,2036,G.O.Ms.No.57 (WRD)
+SRC_DESAL_KAKINADA,Kakinada Seawater Desal Node,seawater,16.995,82.295,50.0,0.0,2,KPMG Strategy Deck Slide 16,Simulated,Bay of Bengal Coast,98.0,2.0,"Seawater (35,000 mg/L TDS)",35000,2037,APIIC Reuse / PPP Guidelines
+SRC_DESAL_MACHILI,Machilipatnam Desal Node,seawater,16.165,81.165,25.0,0.0,2,KPMG Strategy Deck Slide 16,Simulated,Bay of Bengal Coast,98.0,2.0,"Seawater (35,000 mg/L TDS)",35000,2038,APIIC Reuse / PPP Guidelines
+SRC_DESAL_RAMAYA,Ramayapatnam Desal Node,seawater,15.045,80.065,50.0,0.0,2,KPMG Strategy Deck Slide 16,Simulated,Bay of Bengal Coast,98.0,2.0,"Seawater (35,000 mg/L TDS)",35000,2039,APIIC Reuse / PPP Guidelines
+SRC_STP_GVMC_VIZAG,GVMC Appughar / Mudasarlova STP,stp,17.742,83.338,40.0,10.0,3,GVMC / KPMG Reuse Plan,Simulated,Municipal / Industrial Utility,92.0,10.0,Tertiary Treated / TTRO,750,2040,APIIC Reuse / PPP Guidelines
+SRC_STP_VIJAYAWADA,Vijayawada Ajit Singh Nagar STP,stp,16.542,80.642,30.0,6.0,3,VMC / AMRUT 2.0,Simulated,Municipal / Industrial Utility,92.0,10.0,Tertiary Treated / TTRO,750,2041,APIIC Reuse / PPP Guidelines
+SRC_STP_GUNTUR,Guntur Municipal STP,stp,16.312,80.455,20.0,4.0,3,GMC / AMRUT 2.0,Simulated,Municipal / Industrial Utility,92.0,10.0,Tertiary Treated / TTRO,750,2042,APIIC Reuse / PPP Guidelines
+SRC_STP_KAKINADA,Kakinada Municipal STP,stp,16.972,82.248,18.0,3.0,3,KMC / AMRUT 2.0,Simulated,Municipal / Industrial Utility,92.0,10.0,Tertiary Treated / TTRO,750,2043,APIIC Reuse / PPP Guidelines
+SRC_STP_NELLORE,Nellore Municipal STP,stp,14.448,79.992,16.0,3.0,3,NMC / AMRUT 2.0,Simulated,Municipal / Industrial Utility,92.0,10.0,Tertiary Treated / TTRO,750,2044,APIIC Reuse / PPP Guidelines
+SRC_STP_ANANTAPUR,Anantapur Municipal STP,stp,14.688,77.612,12.0,2.0,3,AMC / AMRUT 2.0,Simulated,Municipal / Industrial Utility,92.0,10.0,Tertiary Treated / TTRO,750,2035,APIIC Reuse / PPP Guidelines
+SRC_STP_RAJAHMUNDRY,Rajahmundry Municipal STP,stp,16.998,81.795,18.0,3.0,3,RMC / AMRUT 2.0,Simulated,Municipal / Industrial Utility,92.0,10.0,Tertiary Treated / TTRO,750,2036,APIIC Reuse / PPP Guidelines
+SRC_CETP_ATCHUTA,Atchutapuram Common CETP,cetp,17.565,82.988,22.0,4.0,3,APIIC CETP Plan,Simulated,Municipal / Industrial Utility,92.0,10.0,Tertiary Treated / TTRO,750,2037,APIIC Reuse / PPP Guidelines
+SRC_CETP_PARAWADA,Parawada Pharma CETP,cetp,17.652,83.095,16.0,3.0,3,APIIC CETP Plan,Simulated,Municipal / Industrial Utility,92.0,10.0,Tertiary Treated / TTRO,750,2038,APIIC Reuse / PPP Guidelines

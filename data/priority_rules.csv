@@ -1,0 +1,9 @@
+rank,source_type,source,data_status,policy_rationale,max_distance_km_guideline
+1,reservoir,APIIC Water Policy (Mock),MOCK,Prefer renewable/circular and gravity sources before energy-intensive or stressed aquifers,45
+1,canal,APIIC Water Policy (Mock),MOCK,Prefer renewable/circular and gravity sources before energy-intensive or stressed aquifers,30
+2,seawater,APIIC Water Policy (Mock),MOCK,Prefer renewable/circular and gravity sources before energy-intensive or stressed aquifers,25
+3,STP,APIIC Water Policy (Mock),MOCK,Prefer renewable/circular and gravity sources before energy-intensive or stressed aquifers,15
+4,municipal,APIIC Water Policy (Mock),MOCK,Prefer renewable/circular and gravity sources before energy-intensive or stressed aquifers,20
+6,cetp_zld_recovery,APIIC Circular Economy Policy,Simulated,Prefer renewable/circular and gravity sources before energy-intensive or stressed aquifers,10
+7,rainwater_stormwater_harvesting,APWALTA Guidelines,Simulated,Prefer renewable/circular and gravity sources before energy-intensive or stressed aquifers,5
+8,groundwater_non_critical_only,CGWB / APWALTA,Simulated,Prefer renewable/circular and gravity sources before energy-intensive or stressed aquifers,5

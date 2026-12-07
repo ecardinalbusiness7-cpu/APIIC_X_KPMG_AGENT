@@ -1,0 +1,27 @@
+{
+  "source_document": "APIIC - Draft_CETP_Information.pdf (28 September 2026, KPMG)",
+  "slides": {
+    "1": "Title: Consulting Services for Sustainable & Circular Industrial Water Supply in Andhra Pradesh (APIIC).",
+    "4": "Industry contributes 23.18% to AP GVA; Manufacturing GVA grows 11x (₹3.4L Cr FY24 to ₹39L Cr FY40 at 16.5% CAGR); water demand rises 4x.",
+    "5": "Tirupati Economic Region houses water-intensive semiconductor/electronics estates in water-stressed areas with limited potable groundwater.",
+    "6": "5 estates demand grows from 116.9 MLD (2026) and 168.6 MLD (2027) to 453.8 MLD (2040 BAU) and 641.8 MLD (2040 Rapid Growth).",
+    "8": "Diversified water portfolio priority: 1. Surface Water, 2. Seawater Desalination, 3. Treated Wastewater Reuse, 4. Municipal Supply (emergency).",
+    "10": "Surface sources mapped across Vizag (7), Amaravati (6), Tirupati (3); VIWSCO BOOT model at ₹20/kL vs 50% net revenue sharing.",
+    "11": "G.O.Ms.No.57 allocates 0.60 TMC (20 cusecs) RTTP to Kopparthy; Gandikota committed to GNSS; SPVB requires costly lift.",
+    "12": "Sri City, Naidupeta, Hindupur show 'Information Not Available' for surface water availability; Orvakal 60-80 MLD, Kopparthy 40-50 MLD.",
+    "14": "Desalination projects in India (Jamnagar 100 MLD, Dahej 5-20 MLD, JNPA 200 MLD, CPCL 10 MLD, IREL 5 MLD).",
+    "15": "Desalination assumptions: ₹11.80 Cr/MLD plant CAPEX, ₹10.44 Cr/km conveyance CAPEX, ₹0.48 Cr/MLD/yr plant OPEX.",
+    "16": "Desalination scenarios A-D (15/25/50/100 MLD): 15 MLD not feasible (>25 yrs); 50 MLD breaks even in 9-10 yrs at ₹799.01 Cr CAPEX.",
+    "18": "Reuse Types A-D comparison: Type A Priority 1 (₹553 Cr), Type C Priority 2 (₹758 Cr), Type D Priority 3 (₹1,311 Cr), Type B Priority 4 (₹815 Cr).",
+    "20": "TWW conveyance assumptions: ₹2 Cr/km + 40% uplift, ₹0.70-0.80 Cr/MLD-yr OPEX, distance/elevation brackets, ₹60/kL fresh, 80% eff.",
+    "21": "Type 1 STP conveyance across 5 estates: 600 km total, ₹553 Cr CAPEX, ₹149 Cr/yr OPEX.",
+    "22": "Type 1 net revenue increases by +₹13 Cr/yr (₹213 Cr to ₹226 Cr) at ₹96/kL reuse tariff.",
+    "24": "1 MLD CETP assumptions: ₹7.5 Cr total CAPEX (₹5.5 Cr plant + ₹2.0 Cr conveyance), ₹1.59 Cr/yr OPEX (₹43.5/m3).",
+    "25-26": "Type 2 Centralized CETP+STP for Sri City & Naidupeta meets 40% demand via reuse, adding +₹5 Cr (@₹70/kL) to +₹15 Cr (@₹80/kL).",
+    "28-30": "Type 3 Decentralized CETPs (101.16 MLD capacity, 75.87 MLD recoverable, ₹758.70 Cr CAPEX) yield +₹9 Cr net revenue gain at 100% TWW offtake.",
+    "32": "Type 4 Blend (50% FW + 45% CETP + 5% STP) halves freshwater use to 84.30 MLD and adds +₹16 Cr/yr net revenue (₹229.13 Cr).",
+    "34-36": "Case studies: Tirupur ZLD, Pali Resource Recovery, Nagpur MahaGenCo BOT (110 MLD), Chennai CMWSSB DBO (120 MLD).",
+    "38-39": "5 business models; HAM recommended with 40% APIIC upfront grant, 60% SPV private CAPEX, 15-20 yr output-linked annuity.",
+    "41-47": "Dedicated PMU support (12-24 months) and KPMG national/Gujarat 2050 credentials."
+  }
+}

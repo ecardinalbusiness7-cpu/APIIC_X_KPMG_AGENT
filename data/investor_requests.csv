@@ -1,0 +1,56 @@
+request_id,investor_name,sector,required_water_MLD,required_land_acres,preferred_region,source,data_status,investment_Cr,employment_potential,target_commencement_year,water_quality_spec,effluent_zld_required,application_stage
+INV_001,Apex Green Hydrogen Pvt Ltd,Chemicals / Hydrogen,8.0,50.0,Coastal preferred,Investor Portal (Mock),MOCK,1320.0,900,2027,Ultrapure-RO,Y,DPR Under Review
+INV_002,Deccan Semiconductor Fab,Electronics,12.0,75.0,Tirupati / Kadapa,Investor Portal (Mock),MOCK,1980.0,1350,2028,Cooling-Reuse,N,Land Shortlisted
+INV_003,Rayalaseema Agro Processing,Food Processing,4.5,35.0,Kurnool / Kadapa,Investor Portal (Mock),MOCK,764.5,630,2029,Cooling-Reuse,N,Water NOC Pending
+INV_004,Vayuputra Green Energy Ltd,Renewable / Green Hydrogen,18.0,160.0,Godavari belt,Investor Portal (Mock),MOCK,3122.0,2880,2030,Ultrapure-RO,N,MoU Signed
+INV_005,Coromandel BioPharma Labs,Pharma / Chemicals,10.5,80.0,Vizag / Anakapalli,Investor Portal (Mock),MOCK,1778.5,1440,2027,Process-Soft,Y,DPR Under Review
+INV_006,Amaravati Cloud Data Systems,IT / Data Centres,6.0,35.0,Krishna / Guntur,Investor Portal (Mock),MOCK,982.0,630,2028,Cooling-Reuse,N,Land Shortlisted
+INV_007,Penna Precision Aerospace,Aerospace / Defence,4.5,95.0,Prakasam / Kurnool,Investor Portal (Mock),MOCK,956.5,1710,2029,Cooling-Reuse,N,Water NOC Pending
+INV_008,Godavari Aqua Exports Pvt Ltd,Marine / Aqua,7.5,45.0,West Godavari / Konaseema,Investor Portal (Mock),MOCK,1231.5,810,2030,Cooling-Reuse,N,MoU Signed
+INV_009,Sricity EV Powertrain Co,Auto / EV Components,9.0,65.0,Tirupati / Chittoor,Investor Portal (Mock),MOCK,1513.0,1170,2027,Cooling-Reuse,N,DPR Under Review
+INV_010,Rayalaseema Solar Cell Mfg,Renewable / Solar,14.0,140.0,Anantapur / Sri Sathya Sai,Investor Portal (Mock),MOCK,2478.0,2520,2028,Cooling-Reuse,N,Land Shortlisted
+INV_011,Kalinga Specialty Chemicals,Pharma / Petrochemicals,15.0,110.0,Srikakulam / Vizianagaram,Investor Portal (Mock),MOCK,2527.0,1980,2029,Process-Soft,Y,Water NOC Pending
+INV_012,Krishna Agro & Beverage Corp,Food Processing / Agro,5.5,50.0,Krishna / NTR,Investor Portal (Mock),MOCK,957.5,900,2030,Cooling-Reuse,N,MoU Signed
+INV_013,Nellore Port Petrochem JV,Petrochemicals,24.0,190.0,SPSR Nellore,Investor Portal (Mock),MOCK,4088.0,3420,2027,Cooling-Reuse,Y,DPR Under Review
+INV_014,Kadapa Semiconductor Packaging,Electronics / Semiconductors,11.0,70.0,YSR Kadapa,Investor Portal (Mock),MOCK,1819.0,1260,2028,Ultrapure-RO,Y,Land Shortlisted
+INV_015,Vizag MedTech Instruments,MedTech / Precision Engg,3.5,28.0,Visakhapatnam,Investor Portal (Mock),MOCK,597.1,504,2029,Cooling-Reuse,N,Water NOC Pending
+INV_016,Palnadu Technical Textiles,Textiles / Apparel,8.5,75.0,Palnadu / Guntur,Investor Portal (Mock),MOCK,1472.5,1350,2030,Process-Soft,Y,MoU Signed
+INV_017,Eluru Kraft Paper Mills,Paper / Packaging,12.5,85.0,Eluru / East Godavari,Investor Portal (Mock),MOCK,2084.5,1530,2027,Cooling-Reuse,N,DPR Under Review
+INV_018,Bapatla Cold Chain Logistics,Marine / Cold Chain,4.0,40.0,Bapatla / Krishna,Investor Portal (Mock),MOCK,708.0,720,2028,Cooling-Reuse,N,Land Shortlisted
+INV_019,Kakinada Ammonia & Hydrogen,Renewable / Green Hydrogen,22.0,180.0,Kakinada,Investor Portal (Mock),MOCK,3766.0,3240,2029,Ultrapure-RO,N,Water NOC Pending
+INV_020,Hindupur Aerospace Forgings,Aerospace / Defence,5.0,60.0,Sri Sathya Sai / Anantapur,Investor Portal (Mock),MOCK,917.0,1080,2030,Cooling-Reuse,N,MoU Signed
+INV_021,Kurnool Mega Food Park,Food Processing / Agro,7.0,90.0,Kurnool / Nandyal,Investor Portal (Mock),MOCK,1303.0,1620,2027,Cooling-Reuse,N,DPR Under Review
+INV_022,Chittoor Dairy & Nutraceuticals,Food Processing / Agro,4.5,45.0,Chittoor / Annamayya,Investor Portal (Mock),MOCK,796.5,810,2028,Cooling-Reuse,N,Land Shortlisted
+INV_023,Anakapalli Bulk Drug Synth,Pharma / Bulk Drugs,16.0,105.0,Anakapalli,Investor Portal (Mock),MOCK,2656.0,1890,2029,Process-Soft,Y,Water NOC Pending
+INV_024,Srikakulam Marine Bioactives,Marine / Pharma,6.5,55.0,Srikakulam,Investor Portal (Mock),MOCK,1118.5,990,2030,Process-Soft,Y,MoU Signed
+INV_025,NTR EV Battery Gigafactory,EV / Battery,19.5,150.0,NTR / Krishna,Investor Portal (Mock),MOCK,3307.5,2700,2027,Cooling-Reuse,N,DPR Under Review
+INV_026,Prakasam Defence Composites,Aerospace / Defence,6.0,120.0,Prakasam,Investor Portal (Mock),MOCK,1254.0,2160,2028,Cooling-Reuse,N,Land Shortlisted
+INV_027,East Godavari Ethanol Refinery,Food Processing / Biofuels,9.5,70.0,East Godavari,Investor Portal (Mock),MOCK,1601.5,1260,2029,Cooling-Reuse,N,Water NOC Pending
+INV_028,Tirupati Photonics & Wafer Fab,Electronics / Semiconductors,13.0,80.0,Tirupati,Investor Portal (Mock),MOCK,2141.0,1440,2030,Ultrapure-RO,Y,MoU Signed
+INV_029,Nandyal Mineral Processing,Mining / Minerals,5.0,95.0,Nandyal / Kurnool,Investor Portal (Mock),MOCK,1029.0,1710,2027,Cooling-Reuse,N,DPR Under Review
+INV_030,Vizianagaram Apparel Hub,Textiles / Apparel,6.0,65.0,Vizianagaram / Manyam,Investor Portal (Mock),MOCK,1078.0,1170,2028,Process-Soft,Y,Land Shortlisted
+REQ_031,Deccan Semiconductor Fab,Semiconductors & Electronics,14.5,180.0,Tirupati / Sricity,APIIC Investor Desk,Simulated,2678.5,3240,2029,Ultrapure-RO,Y,Water NOC Pending
+REQ_032,Kakinada Green Ammonia Ltd,Green Hydrogen & Ammonia,22.0,250.0,Kakinada / Coastal,APIIC Investor Desk,Simulated,3990.0,4500,2030,Ultrapure-RO,N,MoU Signed
+REQ_033,Rayalaseema EV Cell Works,EV & Battery,8.5,120.0,Anantapuramu / Hindupur,APIIC Investor Desk,Simulated,1616.5,2160,2027,Cooling-Reuse,N,DPR Under Review
+REQ_034,Godavari Bio-Polymers,Specialty Chemicals,6.2,65.0,East Godavari,APIIC Investor Desk,Simulated,1107.0,1170,2028,Cooling-Reuse,Y,Land Shortlisted
+REQ_035,Coromandel Hyperscale DC,Data Centres,4.8,35.0,Visakhapatnam,APIIC Investor Desk,Simulated,808.0,630,2029,Cooling-Reuse,N,Water NOC Pending
+REQ_036,Aurobindo API Expansion,Pharma & Bulk Drugs,7.4,80.0,Anakapalli / Parawada,APIIC Investor Desk,Simulated,1329.0,1440,2030,Process-Soft,Y,MoU Signed
+REQ_037,Andhra Paper Specialty Mill,Pulp & Paper,11.0,140.0,West Godavari,APIIC Investor Desk,Simulated,2043.0,2520,2027,Cooling-Reuse,N,DPR Under Review
+REQ_038,Nellore Maritime Logistics,Port & Engineering,3.5,95.0,SPSR Nellore,APIIC Investor Desk,Simulated,811.5,1710,2028,Cooling-Reuse,N,Land Shortlisted
+REQ_039,Orvakal Solar Glass Mfg,Renewables Mfg,5.6,110.0,Kurnool / Orvakal,APIIC Investor Desk,Simulated,1164.0,1980,2029,Cooling-Reuse,N,Water NOC Pending
+REQ_040,Kadapa Precision Aerospace,Aerospace & Defence,2.8,75.0,YSR Kadapa / Kopparthy,APIIC Investor Desk,Simulated,646.0,1350,2030,Cooling-Reuse,N,MoU Signed
+REQ_041,Bobbili Technical Textiles,Textiles & Apparel,6.8,90.0,Vizianagaram,APIIC Investor Desk,Simulated,1274.0,1620,2027,Process-Soft,Y,DPR Under Review
+REQ_042,Guntur Agro Cold-Chain Hub,Food Processing,3.2,45.0,Guntur / Krishna,APIIC Investor Desk,Simulated,608.0,810,2028,Cooling-Reuse,N,Land Shortlisted
+REQ_043,Prakasam Titanium Alloys,Metals & Minerals,9.0,150.0,Prakasam,APIIC Investor Desk,Simulated,1785.0,2700,2029,Cooling-Reuse,N,Water NOC Pending
+REQ_044,Machilipatnam Refinery Ancillary,Petrochemicals,16.0,210.0,Krishna / Machilipatnam,APIIC Investor Desk,Simulated,2992.0,3780,2030,Cooling-Reuse,Y,MoU Signed
+REQ_045,Srikakulam Marine Biotech,Marine & Food,4.1,55.0,Srikakulam,APIIC Investor Desk,Simulated,770.5,990,2027,Cooling-Reuse,N,DPR Under Review
+REQ_046,Nandyal Ethanol & Biofuel,Bio-Energy,5.5,70.0,Nandyal,APIIC Investor Desk,Simulated,1021.5,1260,2028,Cooling-Reuse,N,Land Shortlisted
+REQ_047,Chittoor Dairy & Beverage,Food Processing,2.9,38.0,Chittoor,APIIC Investor Desk,Simulated,542.1,684,2029,Cooling-Reuse,N,Water NOC Pending
+REQ_048,Palnadu Green Cement Grinding,Building Materials,3.8,85.0,Palnadu,APIIC Investor Desk,Simulated,823.0,1530,2030,Cooling-Reuse,N,MoU Signed
+REQ_049,Sri City Mobility Systems,Auto & EV,4.4,52.0,Tirupati / Sri City,APIIC Investor Desk,Simulated,804.4,936,2027,Cooling-Reuse,N,DPR Under Review
+REQ_050,Atchutapuram MedTech Park,Medical Devices,3.6,48.0,Anakapalli,APIIC Investor Desk,Simulated,675.6,864,2028,Cooling-Reuse,N,Land Shortlisted
+REQ_051,Krishnapatnam Desal-Hydrogen,Green Hydrogen,18.5,220.0,SPSR Nellore,APIIC Investor Desk,Simulated,3386.5,3960,2029,Ultrapure-RO,N,Water NOC Pending
+REQ_052,Tadipatri Battery Recycling,Circular Economy,4.2,60.0,Anantapuramu,APIIC Investor Desk,Simulated,801.0,1080,2030,Cooling-Reuse,N,MoU Signed
+REQ_053,Rajahmundry Packaging Film,Polymers & Packaging,3.1,42.0,East Godavari,APIIC Investor Desk,Simulated,583.9,756,2027,Cooling-Reuse,N,DPR Under Review
+REQ_054,Naidupeta Composite Materials,Aerospace & Auto,2.6,50.0,Tirupati / Naidupeta,APIIC Investor Desk,Simulated,537.0,900,2028,Cooling-Reuse,N,Land Shortlisted
+REQ_055,Hindupur E-Mobility Hub,EV & Battery,6.0,95.0,Sri Sathya Sai,APIIC Investor Desk,Simulated,1174.0,1710,2029,Cooling-Reuse,N,Water NOC Pending

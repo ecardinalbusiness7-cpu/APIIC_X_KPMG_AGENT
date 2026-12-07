@@ -1,0 +1,8 @@
+row_id,slide_number,table_name,cost_component,value,description
+DECK_CETP_ASSUMPTIONS_01,24,CETP Cost Assumptions,CETP Treatment CAPEX (1 MLD),₹5.5 crore,Mid-point of ₹3-8 Cr/MLD biological treatment + UF/RO polishing
+DECK_CETP_ASSUMPTIONS_02,24,CETP Cost Assumptions,Conveyance CAPEX (1 MLD),₹2.0 crore,~30-40% of ETP CAPEX for greenfield pipework
+DECK_CETP_ASSUMPTIONS_03,24,CETP Cost Assumptions,Total CAPEX (1 MLD),₹7.5 crore,Combined CETP + conveyance CAPEX benchmark
+DECK_CETP_ASSUMPTIONS_04,24,CETP Cost Assumptions,Treatment OPEX,₹37.5/m3,"Mid-point of ₹15-60/m3 (power, chemicals, manpower, sludge)"
+DECK_CETP_ASSUMPTIONS_05,24,CETP Cost Assumptions,Conveyance OPEX,₹6/m3,15% OPEX for pumping and network O&M
+DECK_CETP_ASSUMPTIONS_06,24,CETP Cost Assumptions,Total OPEX,₹43.5/m3,Combined treatment + conveyance OPEX
+DECK_CETP_ASSUMPTIONS_07,24,CETP Cost Assumptions,Annual OPEX (1 MLD),₹1.59 crore/year,Annualized 1 MLD CETP OPEX (ETP Plant Cost India 2025)

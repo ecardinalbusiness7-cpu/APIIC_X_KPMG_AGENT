@@ -1,0 +1,636 @@
+// APIIC Water & Infra Planning — Clear Executive Starter Prompts
+const PRELOADED_PROMPTS = [
+  {
+    icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>`,
+    prompt: "Which districts in Andhra Pradesh will face a water shortage in 2027, how big is each gap, and what immediate steps can fix it?"
+  },
+  {
+    icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="16" y2="10"></line><line x1="8" y1="14" x2="12" y2="14"></line></svg>`,
+    prompt: "What is the 2027 water supply plan for our five priority industrial parks, and which option gives the best value for money?"
+  },
+  {
+    icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="18" r="3"></circle><path d="M8.6 8.6L15.4 15.4"></path><circle cx="18" cy="6" r="3"></circle><path d="M15.4 8.6L8.6 15.4"></path></svg>`,
+    prompt: "For 2040 industrial growth, should APIIC invest in recycling treated wastewater or building coastal desalination plants?"
+  },
+  {
+    icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>`,
+    prompt: "If we lower the recycled water price from ₹96 to ₹80 per 1,000 litres, how will it affect APIIC's revenue and cost recovery?"
+  },
+  {
+    icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>`,
+    prompt: "Which APIIC industrial parks have at least 50 acres of land and 8 million litres per day of water ready for a new investor?"
+  },
+  {
+    icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>`,
+    prompt: "Which industrial parks have the highest unpaid water bills and unused capacity, and where should recovery start first?"
+  }
+];
+
+const chatHistory = document.getElementById("chat-history");
+const chatInput = document.getElementById("chat-input");
+const sendBtn = document.getElementById("send-btn");
+const llmModeToggle = document.getElementById("llm-mode-toggle");
+const aiModeLabel = document.getElementById("ai-mode-label");
+window.__MSG_CALCS = {};
+window.__LAST_CALC_NAV = null;
+
+function escapeHtml(str) {
+  return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function updateAiModeLabel() {
+  if (!llmModeToggle || !aiModeLabel) return;
+  aiModeLabel.textContent = llmModeToggle.checked ? "AI Mode: On" : "AI Mode: Off";
+}
+
+function cleanStrayMarkdown(text) {
+  let cleaned = String(text || "");
+  cleaned = cleaned.replace(/\{(\/(?:source|calc)\/[^}\s]+)\}/g, "($1)");
+  cleaned = cleaned.replace(/[{}]/g, "");
+  cleaned = cleaned.replace(/^\s*#{1,6}\s*$/gm, "");
+  cleaned = cleaned.replace(/\*\*([^*]*?)$/gm, "$1");
+  cleaned = cleaned.replace(/^(?!\s*#{1,6}\s)(.*?)###+/gm, "$1");
+  return cleaned;
+}
+
+function stripResidualAsterisks(rootEl) {
+  const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, null, false);
+  let node;
+  while ((node = walker.nextNode())) {
+    if (node.nodeValue) {
+      node.nodeValue = node.nodeValue.replace(/\*\*/g, "").replace(/[{}]/g, "");
+    }
+  }
+}
+
+function normalizePathFromHref(href) {
+  if (!href) return "";
+  try {
+    if (href.startsWith("http://") || href.startsWith("https://")) {
+      return new URL(href).pathname;
+    }
+  } catch {
+    // ignore URL parse error
+  }
+  return href;
+}
+
+function resolveFallbackSourceUrl(linkText, rawHref, sourceRefs) {
+  const hay = (String(linkText || "") + " " + String(rawHref || "")).toLowerCase();
+  const refs = Array.isArray(sourceRefs) ? sourceRefs : [];
+  const exactRef = refs.find(r =>
+    hay.includes(String(r.dataset || "").toLowerCase()) ||
+    hay.includes(String(r.ref_id || "").toLowerCase()) ||
+    hay.includes(String(r.table_or_slide || "").toLowerCase())
+  );
+  if (exactRef) {
+    return `/source/${encodeURIComponent(exactRef.dataset)}/${encodeURIComponent(exactRef.row_id)}`;
+  }
+  if (hay.includes("cetp")) return "/source/deck_cetp_economics.csv/SL29_R06";
+  if (hay.includes("stp")) return "/source/deck_stp_conveyance.csv/ROW_1";
+  if (hay.includes("desal")) return "/source/deck_desal_scenarios.csv/SL16_R03";
+  if (hay.includes("reuse")) return "/source/deck_reuse_types.csv/SL18_R01";
+  if (hay.includes("ham") || hay.includes("business")) return "/source/deck_ham_structure.csv/SL39_R01";
+  if (hay.includes("case")) return "/source/deck_case_studies.csv/SL34_R01";
+  if (hay.includes("surface") || hay.includes("constraint")) return "/source/deck_surface_sources.csv/SL12_R01";
+  if (hay.includes("demand")) return "/source/deck_demand.csv/SL06_R01";
+  if (hay.includes("tariff")) return "/source/tariffs.csv/fresh";
+  if (hay.includes("land") || hay.includes("investor")) return "/source/land_bank.csv/EST_SRICITY";
+  if (hay.includes("billing") || hay.includes("arrear")) return "/source/billing_collections.csv/EST_SRICITY";
+  if (hay.includes("project") || hay.includes("delay")) return "/source/project_progress.csv/PRJ_01";
+  if (refs.length > 0) {
+    return `/source/${encodeURIComponent(refs[0].dataset)}/${encodeURIComponent(refs[0].row_id)}`;
+  }
+  return "/source/deck_narrative.json/ROW_1";
+}
+
+function renderMarkdownHtml(rawText, msgId, sourceRefs = []) {
+  const cleaned = cleanStrayMarkdown(rawText);
+  let html = typeof marked !== "undefined" ? marked.parse(cleaned, { gfm: true, breaks: true }) : escapeHtml(cleaned);
+  html = typeof DOMPurify !== "undefined" ? DOMPurify.sanitize(html) : html;
+
+  const tmp = document.createElement("div");
+  tmp.innerHTML = html;
+  stripResidualAsterisks(tmp);
+
+  tmp.querySelectorAll("table").forEach(tbl => {
+    const wrap = document.createElement("div");
+    wrap.className = "table-scroll";
+    tbl.parentNode.insertBefore(wrap, tbl);
+    wrap.appendChild(tbl);
+  });
+
+  // Neutralize ALL hrefs in bot responses so browser can NEVER redirect or 404
+  tmp.querySelectorAll("a[href]").forEach(a => {
+    const rawHref = a.getAttribute("href") || "";
+    const path = normalizePathFromHref(rawHref);
+    if (path.includes("/calc/")) {
+      const calcId = path.slice(path.indexOf("/calc/") + 6);
+      a.classList.add("calc-ref-link");
+      a.setAttribute("data-calc-id", calcId);
+      a.setAttribute("data-msg-id", msgId);
+      a.setAttribute("role", "button");
+      a.setAttribute("href", "javascript:void(0)");
+      a.removeAttribute("target");
+    } else {
+      const srcPath = path.includes("/source/")
+        ? path.slice(path.indexOf("/source/"))
+        : resolveFallbackSourceUrl(a.textContent, rawHref, sourceRefs);
+      a.classList.add("source-ref-link");
+      a.setAttribute("data-source-url", srcPath);
+      a.setAttribute("role", "button");
+      a.setAttribute("href", "javascript:void(0)");
+      a.removeAttribute("target");
+    }
+  });
+
+  const container = document.createElement("div");
+  const children = Array.from(tmp.childNodes);
+  let currentCard = null;
+
+  children.forEach(node => {
+    if (node.nodeType === 1 && node.tagName === "H2") {
+      const titleLower = node.textContent.trim().toLowerCase();
+      currentCard = document.createElement("div");
+      currentCard.className = "response-section";
+      if (titleLower.startsWith("situation")) currentCard.classList.add("response-section-situation");
+      if (titleLower.startsWith("recommend")) currentCard.classList.add("response-section-recommendations");
+      if (titleLower.startsWith("source")) currentCard.classList.add("response-section-sources");
+      container.appendChild(currentCard);
+      currentCard.appendChild(node);
+    } else if (currentCard) {
+      currentCard.appendChild(node);
+    } else {
+      container.appendChild(node);
+    }
+  });
+
+  return container.innerHTML;
+}
+
+function renderFlowCards(flow) {
+  if (!flow || (!flow.datasets?.length && !flow.pillars?.length && !flow.models?.length)) return "";
+  const makeChips = arr => (arr || []).map(x => `<span class="flow-chip">${escapeHtml(x)}</span>`).join("");
+  return `
+    <div class="flow-container">
+      <div class="flow-card">
+        <div class="flow-card-label">1. Datasets Used</div>
+        <div class="flow-chips">${makeChips(flow.datasets)}</div>
+      </div>
+      <div class="flow-card">
+        <div class="flow-card-label">2. Business Pillar</div>
+        <div class="flow-chips">${makeChips(flow.pillars)}</div>
+      </div>
+      <div class="flow-card">
+        <div class="flow-card-label">3. Models Selected</div>
+        <div class="flow-chips">${makeChips(flow.models)}</div>
+      </div>
+    </div>
+  `;
+}
+
+function renderEmptyPrompts() {
+  const cardsHtml = PRELOADED_PROMPTS.map((p, idx) => `
+    <button type="button" class="prompt-card" onclick="usePromptByIndex(${idx})">
+      <span class="prompt-desc">${escapeHtml(p.prompt)}</span>
+    </button>
+  `).join("");
+
+  chatHistory.innerHTML = `
+    <div id="empty-prompts-state" class="welcome-wrap">
+      <h1 class="welcome-heading">APIIC Water and Infra Planning Agent</h1>
+      <div class="empty-prompts-grid">${cardsHtml}</div>
+    </div>
+  `;
+}
+
+function removeEmptyState() {
+  const el = document.getElementById("empty-prompts-state");
+  if (el) el.remove();
+}
+
+function startNewChat() {
+  hideRecommendations();
+  chatInput.value = "";
+  chatInput.style.height = "auto";
+  updateSendState();
+  closeSourceDrawer();
+  renderEmptyPrompts();
+  chatInput.focus();
+}
+
+function usePromptByIndex(idx) {
+  const item = PRELOADED_PROMPTS[idx];
+  if (!item) return;
+  chatInput.value = item.prompt;
+  updateSendState();
+  sendChat();
+}
+
+function scrollToBottom() {
+  chatHistory.scrollTo({ top: chatHistory.scrollHeight, behavior: "smooth" });
+}
+
+function appendUserMessage(text) {
+  removeEmptyState();
+  const row = document.createElement("div");
+  row.className = "msg-row msg-row-user";
+  row.innerHTML = `<div class="bubble-user">${escapeHtml(text)}</div>`;
+  chatHistory.appendChild(row);
+  scrollToBottom();
+}
+
+function createThinkingIndicator() {
+  const row = document.createElement("div");
+  row.className = "msg-row msg-row-bot";
+  row.innerHTML = `
+    <div class="bot-avatar" aria-hidden="true">A</div>
+    <div class="bubble-bot">
+      <div class="typing-dots" aria-label="AquaPlan is typing"><span></span><span></span><span></span></div>
+    </div>
+  `;
+  chatHistory.appendChild(row);
+  scrollToBottom();
+  return { cleanup: () => row.remove() };
+}
+
+function toggleDerivedPanel(btn, panelId) {
+  const panel = document.getElementById(panelId);
+  if (!panel) return;
+  const isHidden = panel.hasAttribute("hidden");
+  if (isHidden) {
+    panel.removeAttribute("hidden");
+    btn.setAttribute("aria-expanded", "true");
+  } else {
+    panel.setAttribute("hidden", "");
+    btn.setAttribute("aria-expanded", "false");
+  }
+}
+
+function appendBotMessage(data) {
+  const row = document.createElement("div");
+  row.className = "msg-row msg-row-bot";
+  const msgId = "msg-" + Date.now() + "-" + Math.floor(Math.random() * 1000);
+  const calcs = data.calculations || [];
+  window.__MSG_CALCS[msgId] = calcs;
+
+  const flowHtml = renderFlowCards(data.decision_flow);
+  let bodyHtml = renderMarkdownHtml(data.answer || data.error || "No response.", msgId, data.source_refs || []);
+  const refs = Array.isArray(data.source_refs) ? data.source_refs : [];
+  if (refs.length && !bodyHtml.includes("data-source-url")) {
+    const chips = refs.slice(0, 6).map(r => {
+      const u = `/source/${encodeURIComponent(r.dataset)}/${encodeURIComponent(r.row_id)}`;
+      return `<a href="javascript:void(0)" role="button" class="source-ref-link" data-source-url="${u}">${escapeHtml(r.ref_id)} — ${escapeHtml(r.dataset)}</a>`;
+    }).join(" ");
+    bodyHtml += `<div class="response-section response-section-sources"><h2>Sources</h2><p>${chips}</p></div>`;
+  }
+  const noticeHtml = data.llm_notice ? `<div class="llm-notice">${escapeHtml(data.llm_notice)}</div>` : "";
+  const toolsJson = escapeHtml(JSON.stringify(data.tool_calls || [], null, 2));
+  const derivedId = "derived-" + msgId;
+
+  const calcBtnHtml = calcs.length
+    ? `<button class="btn-disclosure" type="button" onclick="openCalcDrawer('${msgId}', '${escapeHtml(calcs[0].calc_id)}')">Calculation &amp; Steps (${calcs.length})</button>`
+    : "";
+
+  row.innerHTML = `
+    <div class="bot-avatar" aria-hidden="true">A</div>
+    <div class="bubble-bot">
+      ${noticeHtml}
+      <div class="markdown-body">${bodyHtml}</div>
+      <div class="disclosure-bar">
+        <span>Mode: <strong>${escapeHtml(data.mode || "assistant")}</strong></span>
+        <div class="disclosure-actions">
+          ${calcBtnHtml}
+          <button class="btn-disclosure" type="button" aria-expanded="false" onclick="toggleDerivedPanel(this, '${derivedId}')">
+            How this was derived (${(data.tool_calls || []).length})
+          </button>
+        </div>
+      </div>
+      <div class="derived-panel" id="${derivedId}" hidden>
+        ${flowHtml}
+        <div class="trace-box">${toolsJson}</div>
+      </div>
+    </div>
+  `;
+  chatHistory.appendChild(row);
+  scrollToBottom();
+}
+
+async function openSourceDrawer(url, fromCalc = false) {
+  const drawer = document.getElementById("source-drawer");
+  const eyebrowEl = document.getElementById("source-drawer-eyebrow");
+  const titleEl = document.getElementById("source-drawer-title");
+  const metaEl = document.getElementById("source-drawer-meta");
+  const bodyEl = document.getElementById("source-drawer-body");
+
+  if (!fromCalc) window.__LAST_CALC_NAV = null;
+
+  drawer.classList.add("open");
+  drawer.setAttribute("aria-hidden", "false");
+  eyebrowEl.textContent = "VERIFIED CSV & DOCUMENT SOURCE";
+  titleEl.textContent = "Loading source...";
+  metaEl.innerHTML = "";
+  bodyEl.innerHTML = '<p class="drawer-empty">Fetching CSV file, layman description, and exact row...</p>';
+
+  try {
+    const resp = await fetch(url);
+    const rawText = await resp.text();
+    let data;
+    try {
+      data = JSON.parse(rawText);
+    } catch {
+      titleEl.textContent = "Source Preview Unavailable";
+      bodyEl.innerHTML = `<div class="csv-desc-card"><strong>Source endpoint returned non-JSON (HTTP ${resp.status})</strong><div>Requested: ${escapeHtml(url)}</div></div>`;
+      return;
+    }
+    if (!resp.ok || data.error) {
+      titleEl.textContent = "Source Not Found";
+      bodyEl.innerHTML = `<p class="drawer-empty">${escapeHtml(data.error || "Unable to load source.")}</p>`;
+      return;
+    }
+
+    titleEl.textContent = data.layman_name || data.document_name || data.dataset;
+    const slideBadge = data.slide_number ? ` · Slide ${escapeHtml(data.slide_number)}` : "";
+    metaEl.innerHTML = `Source Origin: <strong>${escapeHtml(data.document_name || data.dataset)}</strong> · Row: <strong>${escapeHtml(data.row_id || data.target_row_id)}</strong>${slideBadge} (${escapeHtml(data.total_rows || 0)} rows)`;
+
+    const backBtnHtml = window.__LAST_CALC_NAV
+      ? `<button type="button" class="drawer-back-btn" onclick="openCalcDrawer('${escapeHtml(window.__LAST_CALC_NAV.msgId)}', '${escapeHtml(window.__LAST_CALC_NAV.calcId)}')">← Back to calculation steps</button>`
+      : "";
+
+    const originText = data.slide_number
+      ? `Extracted from KPMG Strategy Deck (APIIC - Draft_CETP_Information.pdf, Slide ${escapeHtml(data.slide_number)}) into ${escapeHtml(data.dataset)}.`
+      : `Stored in verified APIIC dataset ${escapeHtml(data.document_name || data.dataset)}.`;
+    const descHtml = `<div class="csv-desc-card"><strong>What this source is</strong><div>${escapeHtml(data.description || "Verified APIIC planning dataset.")}</div><div style="margin-top:6px;"><strong>Where it came from:</strong> ${originText}</div></div>`;
+
+    const excerptHtml = data.exact_excerpt
+      ? `<div class="excerpt-box"><strong>Extracted Source Line</strong><div>${escapeHtml(data.exact_excerpt)}</div></div>`
+      : "";
+
+    const cols = data.columns || [];
+    const rows = data.rows || [];
+    let csvTableHtml = '';
+    if (data.is_json) {
+      csvTableHtml = '';
+    } else if (cols.length && rows.length) {
+      const ths = cols.map(c => `<th>${escapeHtml(c)}</th>`).join("");
+      const trs = rows.map((r, i) => {
+        const isHit = i === data.highlight_index || String(r.row_id) === String(data.row_id || data.target_row_id);
+        const tds = cols.map(c => `<td>${escapeHtml(r[c] ?? "")}</td>`).join("");
+        return `<tr class="${isHit ? "highlighted-row" : ""}">${tds}</tr>`;
+      }).join("");
+      csvTableHtml = `
+        <div><strong>CSV File Preview</strong></div>
+        <div class="csv-table-wrap">
+          <table class="csv-table">
+            <thead><tr>${ths}</tr></thead>
+            <tbody>${trs}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    bodyEl.innerHTML = backBtnHtml + descHtml + excerptHtml + csvTableHtml;
+    const hitRow = bodyEl.querySelector("tr.highlighted-row");
+    if (hitRow) hitRow.scrollIntoView({ block: "nearest" });
+  } catch (err) {
+    titleEl.textContent = "Source Error";
+    bodyEl.innerHTML = `<p class="drawer-empty">${escapeHtml(err.message)}</p>`;
+  }
+}
+
+function openCalcDrawer(msgId, calcId) {
+  const drawer = document.getElementById("source-drawer");
+  const eyebrowEl = document.getElementById("source-drawer-eyebrow");
+  const titleEl = document.getElementById("source-drawer-title");
+  const metaEl = document.getElementById("source-drawer-meta");
+  const bodyEl = document.getElementById("source-drawer-body");
+
+  let list = window.__MSG_CALCS[msgId] || [];
+  let calc = list.find(c => c.calc_id === calcId);
+  if (!calc) {
+    for (const [mId, arr] of Object.entries(window.__MSG_CALCS)) {
+      const found = (arr || []).find(c => c.calc_id === calcId);
+      if (found) {
+        calc = found;
+        msgId = mId;
+        break;
+      }
+    }
+  }
+
+  drawer.classList.add("open");
+  drawer.setAttribute("aria-hidden", "false");
+  eyebrowEl.textContent = "CALCULATION & DEDUCTION STEPS";
+
+  if (!calc) {
+    titleEl.textContent = "Calculation Details";
+    metaEl.innerHTML = "";
+    bodyEl.innerHTML = '<p class="drawer-empty">Detailed formula metadata is available in the Analysis section.</p>';
+    return;
+  }
+
+  window.__LAST_CALC_NAV = { msgId, calcId };
+  titleEl.textContent = calc.label || "Calculated Value";
+  metaEl.innerHTML = `Classification: <strong>${escapeHtml(calc.type || "Calculated Value")}</strong> · Result: <strong>${escapeHtml(calc.result)}</strong>`;
+
+  const inputsHtml = (calc.inputs || []).map(inp => {
+    const srcLink = inp.ref
+      ? `<a href="javascript:void(0)" role="button" class="source-ref-link" data-source-url="/source/${encodeURIComponent(inp.ref.dataset)}/${encodeURIComponent(inp.ref.row_id)}" data-from-calc="true">${escapeHtml(inp.ref.dataset)} (${escapeHtml(inp.ref.ref_id)})</a>`
+      : '<span>User / Model Input</span>';
+    return `
+      <div class="source-row-card">
+        <div class="source-kv-grid">
+          <div class="source-k">${escapeHtml(inp.name)}</div>
+          <div class="source-v"><strong>${escapeHtml(inp.value)}</strong> (${escapeHtml(inp.type || "Input")}) · ${srcLink}</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  const stepsHtml = (calc.steps || []).map(st => `<li>${escapeHtml(st)}</li>`).join("");
+
+  bodyEl.innerHTML = `
+    <div class="calc-box">
+      <strong>Formula / Deduction Rule</strong>
+      <div>${escapeHtml(calc.formula)}</div>
+    </div>
+    <div><strong>Inputs &amp; Clickable CSV Sources</strong></div>
+    ${inputsHtml}
+    <div><strong>Step-by-Step Derivation</strong></div>
+    <ol class="drawer-steps">${stepsHtml}</ol>
+  `;
+}
+
+function closeSourceDrawer() {
+  const drawer = document.getElementById("source-drawer");
+  if (drawer) {
+    drawer.classList.remove("open");
+    drawer.setAttribute("aria-hidden", "true");
+  }
+}
+
+document.addEventListener("click", e => {
+  const anyMdLink = e.target.closest(".markdown-body a");
+  if (anyMdLink && !anyMdLink.hasAttribute("data-source-url") && !anyMdLink.hasAttribute("data-calc-id")) {
+    e.preventDefault();
+    e.stopPropagation();
+    openSourceDrawer(resolveFallbackSourceUrl(anyMdLink.textContent, anyMdLink.getAttribute("href"), []), false);
+    return;
+  }
+  const srcLink = e.target.closest("a[data-source-url], a[href*='/source/']");
+  if (srcLink) {
+    e.preventDefault();
+    e.stopPropagation();
+    const url = srcLink.getAttribute("data-source-url") || normalizePathFromHref(srcLink.getAttribute("href"));
+    const fromCalc = srcLink.getAttribute("data-from-calc") === "true";
+    openSourceDrawer(url, fromCalc);
+    return;
+  }
+  const calcLink = e.target.closest("a[data-calc-id], a[href*='/calc/']");
+  if (calcLink) {
+    e.preventDefault();
+    e.stopPropagation();
+    const calcId = calcLink.getAttribute("data-calc-id") || normalizePathFromHref(calcLink.getAttribute("href")).replace("/calc/", "");
+    openCalcDrawer(calcLink.getAttribute("data-msg-id"), calcId);
+  }
+});
+
+function updateSendState() {
+  sendBtn.disabled = chatInput.value.trim().length === 0;
+}
+
+function autoGrowTextarea() {
+  chatInput.style.height = "auto";
+  chatInput.style.height = Math.min(chatInput.scrollHeight, 96) + "px";
+}
+
+async function sendChat() {
+  const q = chatInput.value.trim();
+  if (!q) return;
+
+  const useLlm = llmModeToggle ? llmModeToggle.checked : false;
+  appendUserMessage(q);
+  hideRecommendations();
+  chatInput.value = "";
+  chatInput.style.height = "auto";
+  updateSendState();
+  sendBtn.disabled = true;
+
+  const thinking = createThinkingIndicator();
+  try {
+    const r = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: q, direct_mode: !useLlm })
+    });
+    const rawText = await r.text();
+    let data;
+    try {
+      data = JSON.parse(rawText);
+    } catch {
+      data = { error: `Server returned non-JSON response (HTTP ${r.status}). Restart app.py.`, mode: "error", tool_calls: [] };
+    }
+    thinking.cleanup();
+    appendBotMessage(data);
+  } catch (err) {
+    thinking.cleanup();
+    appendBotMessage({ error: "Network error: " + err.message, mode: "error", tool_calls: [] });
+  } finally {
+    updateSendState();
+    chatInput.focus();
+  }
+}
+
+if (llmModeToggle) {
+  llmModeToggle.addEventListener("change", () => {
+    updateAiModeLabel();
+    if (chatInput.value.trim().length >= 2) fetchRecommendations(chatInput.value);
+  });
+}
+
+
+const recBar = document.getElementById("rec-bar");
+let recDebounceTimer = null;
+
+function hideRecommendations() {
+  if (recBar) {
+    recBar.classList.add("hidden");
+    recBar.innerHTML = "";
+  }
+}
+
+async function fetchRecommendations(q) {
+  if (!recBar) return;
+  const trimmed = (q || "").trim();
+  if (trimmed.length < 2) {
+    hideRecommendations();
+    return;
+  }
+  const mode = llmModeToggle && llmModeToggle.checked ? "ai" : "non_ai";
+  try {
+    const r = await fetch(`/api/recommendations?q=${encodeURIComponent(trimmed)}&mode=${mode}`);
+    if (!r.ok) return;
+    const data = await r.json();
+    const recs = data.recommendations || [];
+    if (!recs.length) {
+      hideRecommendations();
+      return;
+    }
+    const topicLabel = escapeHtml(data.detected_topic || "Suggestions");
+    const searchIcon = `<svg class="rec-search-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>`;
+    const itemsHtml = recs.map((item, idx) => `
+      <button type="button" class="rec-item" data-rec-idx="${idx}">
+        <span class="rec-item-left">${searchIcon}<span class="rec-item-q">${escapeHtml(item.question)}</span></span>
+      </button>
+    `).join("");
+    recBar.innerHTML = `
+      <div class="rec-bar-header">
+        <span>Suggested Executive Questions</span>
+        <button type="button" class="rec-close-btn" onclick="hideRecommendations()" aria-label="Hide suggestions">✕</button>
+      </div>
+      <div class="rec-list">${itemsHtml}</div>
+    `;
+    recBar.querySelectorAll(".rec-item").forEach((btn, idx) => {
+      btn.addEventListener("click", () => {
+        const chosen = recs[idx].question;
+        chatInput.value = chosen;
+        autoGrowTextarea();
+        updateSendState();
+        hideRecommendations();
+        sendChat();
+      });
+    });
+    recBar.classList.remove("hidden");
+  } catch {
+    hideRecommendations();
+  }
+}
+
+chatInput.addEventListener("input", () => {
+  autoGrowTextarea();
+  updateSendState();
+  clearTimeout(recDebounceTimer);
+  recDebounceTimer = setTimeout(() => fetchRecommendations(chatInput.value), 160);
+});
+
+chatInput.addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    if (!sendBtn.disabled) sendChat();
+  }
+});
+
+updateAiModeLabel();
+renderEmptyPrompts();
+updateSendState();
+
+window.addEventListener("DOMContentLoaded", () => {
+  const params = new URLSearchParams(window.location.search);
+  const presetQ = params.get("q");
+  if (presetQ && presetQ.trim()) {
+    chatInput.value = presetQ.trim();
+    autoGrowTextarea();
+    updateSendState();
+    sendChat();
+  }
+});

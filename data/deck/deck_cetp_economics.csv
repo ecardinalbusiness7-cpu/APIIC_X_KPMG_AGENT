@@ -1,0 +1,9 @@
+row_id,slide_number,table_name,model_type,estate,demand_MLD,cetp_cap_MLD,recoverable_MLD,capex_Cr,opex_Cr_yr,rev_72_Cr,rev_96_or_80_Cr,breakeven,indicative_note
+DECK_CETP_ECONOMICS_01,26,CETP Economics,Type B (Centralized CETP+STP),Sricity,44.6,7.0,7.0,,,65.0,71.0,8-9 yrs,"Indicative; ₹65 Cr @₹70/kL, ₹71 Cr @₹80/kL"
+DECK_CETP_ECONOMICS_02,26,CETP Economics,Type B (Centralized CETP+STP),Naidupeta,21.0,3.0,3.0,,,27.0,31.0,8-9 yrs,"Indicative; ₹27 Cr @₹70/kL, ₹31 Cr @₹80/kL"
+DECK_CETP_ECONOMICS_03,29,CETP Economics,Type C (Decentralized CETP),Sri City,44.6,26.76,20.07,200.7,42.55,52.74,70.33,~20 yrs (@72) / ~7 yrs (@96),Indicative / subject to assumed conditions
+DECK_CETP_ECONOMICS_04,29,CETP Economics,Type C (Decentralized CETP),Orvakal,42.0,25.2,18.9,189.0,40.07,49.67,66.23,~20 yrs (@72) / ~7 yrs (@96),Indicative / subject to assumed conditions
+DECK_CETP_ECONOMICS_05,29,CETP Economics,Type C (Decentralized CETP),Kopparthy,46.0,27.6,20.7,207.0,43.88,54.4,72.53,~20 yrs (@72) / ~7 yrs (@96),Indicative / subject to assumed conditions
+DECK_CETP_ECONOMICS_06,29,CETP Economics,Type C (Decentralized CETP),Naidupeta,21.0,12.6,9.45,94.5,20.03,24.83,33.11,~20 yrs (@72) / ~7 yrs (@96),Indicative / subject to assumed conditions
+DECK_CETP_ECONOMICS_07,29,CETP Economics,Type C (Decentralized CETP),Hindupur,15.0,9.0,6.75,67.5,14.31,17.74,23.65,~20 yrs (@72) / ~7 yrs (@96),Indicative / subject to assumed conditions
+DECK_CETP_ECONOMICS_08,29,CETP Economics,Type C (Decentralized CETP),Total,168.6,101.16,75.87,758.7,160.84,199.39,265.85,~20 yrs (@72) / ~7 yrs (@96),Indicative; margin ₹38.54 Cr @72 vs ₹105.00 Cr @96

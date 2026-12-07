@@ -1,0 +1,81 @@
+estate_id,name,district,lat,lon,boundary,source,data_status,region,estate_type,total_area_acres,occupied_units,primary_sector,water_tariff_zone,environmental_category
+EST_SRICITY,Sri City,Tirupati,13.5535,79.9985,Polygon Ready,APIIC GIS (Mock),MOCK,South Coastal,SEZ,320,18,Electronics & EV,Coastal-Industrial,Green
+EST_ORVAKAL,Orvakal,Kurnool,15.6918,78.1528,Polygon Ready,APIIC GIS (Mock),MOCK,Rayalaseema,Mega Industrial Park,457,29,Pharma & Chemicals,Inland-Rayalaseema,Red
+EST_KOPPARTHY,Kopparthy,YSR Kadapa,14.482,78.738,Polygon Ready,APIIC GIS (Mock),MOCK,Rayalaseema,Mega Industrial Park,594,40,Agro & Food Processing,Inland-Rayalaseema,Orange
+EST_NAIDUPETA,Naidupeta,Tirupati,13.903,79.896,Polygon Ready,APIIC GIS (Mock),MOCK,South Coastal,Mega Industrial Park,731,51,Textiles & Apparel,Coastal-Industrial,Orange
+EST_HINDUPUR,Hindupur,Sri Sathya Sai,13.828,77.491,Polygon Ready,APIIC GIS (Mock),MOCK,Rayalaseema,Sectoral Cluster,868,62,Auto & Engineering,Inland-Rayalaseema,Orange
+EST_ATCHUTAPURAM,Atchutapuram SEZ,Anakapalli,17.562,82.978,Polygon Ready,APIIC GIS (Mock),MOCK,North Coastal,SEZ,1005,73,Petrochemicals & Energy,Coastal-Industrial,Red
+EST_MENAKUR,Menakur,Tirupati,13.96,79.82,Polygon Ready,APIIC GIS (Mock),MOCK,South Coastal,SEZ,1142,84,Multi-Sector SEZ,Coastal-Industrial,Green
+EST_PYDIBHIMAVARAM,Pydibhimavaram,Srikakulam,18.132,83.621,Polygon Ready,APIIC GIS (Mock),MOCK,North Coastal,Mega Industrial Park,1279,95,Electronics & EV,Coastal-Industrial,Green
+EST_DONAKONDA,Donakonda,Prakasam,15.838,79.485,Polygon Ready,APIIC GIS (Mock),MOCK,South Coastal,Sectoral Cluster,1416,106,Pharma & Chemicals,Coastal-Industrial,Red
+EST_MALLAVALLI,Mallavalli,Krishna,16.695,80.938,Polygon Ready,APIIC GIS (Mock),MOCK,Central Coastal,MSME Industrial Park,1553,117,Agro & Food Processing,Coastal-Industrial,Orange
+EST_KAKINADA,Kakinada SEZ,Kakinada,17.075,82.295,Polygon Ready,APIIC GIS (Mock),MOCK,Central Coastal,SEZ,1690,128,Textiles & Apparel,Coastal-Industrial,Orange
+EST_MULAPETA,Mulapeta Port Park,Srikakulam,18.512,84.298,Polygon Ready,APIIC GIS (Mock),MOCK,North Coastal,Mega Industrial Park,1827,139,Auto & Engineering,Coastal-Industrial,Orange
+EST_ETCHERLA,Etcherla Industrial Park,Srikakulam,18.285,83.822,Polygon Ready,APIIC GIS (Mock),MOCK,North Coastal,Sectoral Cluster,1964,150,Petrochemicals & Energy,Coastal-Industrial,Red
+EST_PARVATHIPURAM,Parvathipuram Agro Park,Parvathipuram Manyam,18.784,83.428,Polygon Ready,APIIC GIS (Mock),MOCK,North Coastal,MSME Industrial Park,2101,161,Multi-Sector SEZ,Coastal-Industrial,Green
+EST_BOBBILI,Bobbili Growth Centre,Vizianagaram,18.568,83.362,Polygon Ready,APIIC GIS (Mock),MOCK,North Coastal,SEZ,2238,27,Electronics & EV,Coastal-Industrial,Green
+EST_GAJAPATHINAGARAM,Gajapathinagaram Park,Vizianagaram,18.282,83.338,Polygon Ready,APIIC GIS (Mock),MOCK,North Coastal,Mega Industrial Park,2375,38,Pharma & Chemicals,Coastal-Industrial,Red
+EST_GAMBHIRAM,Gambhiram IT & Fintech SEZ,Visakhapatnam,17.854,83.356,Polygon Ready,APIIC GIS (Mock),MOCK,North Coastal,SEZ,2512,49,Agro & Food Processing,Coastal-Industrial,Orange
+EST_GAMBHEERAMPHASE2,Visakhapatnam MedTech Zone,Visakhapatnam,17.648,83.168,Polygon Ready,APIIC GIS (Mock),MOCK,North Coastal,MSME Industrial Park,2649,60,Textiles & Apparel,Coastal-Industrial,Orange
+EST_PARAWADA,Parawada Pharma City,Anakapalli,17.638,83.095,Polygon Ready,APIIC GIS (Mock),MOCK,North Coastal,SEZ,2786,71,Auto & Engineering,Coastal-Industrial,Orange
+EST_RAMBILLI,Rambilli Industrial Cluster,Anakapalli,17.486,82.922,Polygon Ready,APIIC GIS (Mock),MOCK,North Coastal,Mega Industrial Park,2923,82,Petrochemicals & Energy,Coastal-Industrial,Red
+EST_NAKKAPALLI,Nakkapalli Bulk Drug Park,Anakapalli,17.418,82.735,Polygon Ready,APIIC GIS (Mock),MOCK,North Coastal,Sectoral Cluster,3060,93,Multi-Sector SEZ,Coastal-Industrial,Green
+EST_PADERU,Paderu Spice & Agro Hub,Alluri Sitharama Raju,18.081,82.662,Polygon Ready,APIIC GIS (Mock),MOCK,North Coastal,MSME Industrial Park,397,104,Electronics & EV,Coastal-Industrial,Green
+EST_PEDDAPURAM,Peddapuram Food & Bio Park,Kakinada,17.078,82.138,Polygon Ready,APIIC GIS (Mock),MOCK,Central Coastal,SEZ,534,115,Pharma & Chemicals,Coastal-Industrial,Red
+EST_PITHAPURAM,Pithapuram Agro SEZ,Kakinada,17.115,82.255,Polygon Ready,APIIC GIS (Mock),MOCK,Central Coastal,SEZ,671,126,Agro & Food Processing,Coastal-Industrial,Orange
+EST_VEMAGIRI,Vemagiri Industrial Estate,East Godavari,16.918,81.815,Polygon Ready,APIIC GIS (Mock),MOCK,Central Coastal,Sectoral Cluster,808,137,Textiles & Apparel,Coastal-Industrial,Orange
+EST_RAJANAGARAM,Rajanagaram Auto & Logistics,East Godavari,17.082,81.886,Polygon Ready,APIIC GIS (Mock),MOCK,Central Coastal,MSME Industrial Park,945,148,Auto & Engineering,Coastal-Industrial,Orange
+EST_AMALAPURAM,Amalapuram Aqua & Coir Park,Dr. B.R. Ambedkar Konaseema,16.578,82.006,Polygon Ready,APIIC GIS (Mock),MOCK,Central Coastal,SEZ,1082,159,Petrochemicals & Energy,Coastal-Industrial,Red
+EST_YANAMBORDER,Mummidivaram Marine Cluster,Dr. B.R. Ambedkar Konaseema,16.645,82.118,Polygon Ready,APIIC GIS (Mock),MOCK,Central Coastal,Mega Industrial Park,1219,25,Multi-Sector SEZ,Coastal-Industrial,Green
+EST_ELURU,Eluru Industrial Park,Eluru,16.712,81.095,Polygon Ready,APIIC GIS (Mock),MOCK,Central Coastal,Sectoral Cluster,1356,36,Electronics & EV,Coastal-Industrial,Green
+EST_JANGAREDDYGUDEM,Jangareddygudem Agro Park,Eluru,17.122,81.294,Polygon Ready,APIIC GIS (Mock),MOCK,Central Coastal,MSME Industrial Park,1493,47,Pharma & Chemicals,Coastal-Industrial,Red
+EST_BHIMAVARAM,Bhimavaram Aqua Processing SEZ,West Godavari,16.544,81.521,Polygon Ready,APIIC GIS (Mock),MOCK,Central Coastal,SEZ,1630,58,Agro & Food Processing,Coastal-Industrial,Orange
+EST_TADEPALLIGUDEM,Tadepalligudem Industrial Park,West Godavari,16.815,81.527,Polygon Ready,APIIC GIS (Mock),MOCK,Central Coastal,Mega Industrial Park,1767,69,Textiles & Apparel,Coastal-Industrial,Orange
+EST_MACHILIPATNAM,Machilipatnam Port Industrial Park,Krishna,16.188,81.138,Polygon Ready,APIIC GIS (Mock),MOCK,Central Coastal,Sectoral Cluster,1904,80,Auto & Engineering,Coastal-Industrial,Orange
+EST_AUTONAGARVJA,Autonagar Vijayawada,NTR,16.498,80.668,Polygon Ready,APIIC GIS (Mock),MOCK,Central Coastal,MSME Industrial Park,2041,91,Petrochemicals & Energy,Coastal-Industrial,Red
+EST_KONDAPALLI,Kondapalli IDA,NTR,16.621,80.532,Polygon Ready,APIIC GIS (Mock),MOCK,Central Coastal,SEZ,2178,102,Multi-Sector SEZ,Coastal-Industrial,Green
+EST_JAGGAYYAPETA,Jaggayyapeta Mineral & Cement Park,NTR,16.892,80.098,Polygon Ready,APIIC GIS (Mock),MOCK,Central Coastal,Mega Industrial Park,2315,113,Electronics & EV,Coastal-Industrial,Green
+EST_MANGALAGIRI,Mangalagiri IT & Electronics Park,Guntur,16.432,80.568,Polygon Ready,APIIC GIS (Mock),MOCK,Central Coastal,Sectoral Cluster,2452,124,Pharma & Chemicals,Coastal-Industrial,Red
+EST_PERECHERLA,Perecherla Textile & Agro Park,Guntur,16.322,80.348,Polygon Ready,APIIC GIS (Mock),MOCK,Central Coastal,MSME Industrial Park,2589,135,Agro & Food Processing,Coastal-Industrial,Orange
+EST_NADIKUDI,Nadikudi Industrial Cluster,Palnadu,16.598,79.718,Polygon Ready,APIIC GIS (Mock),MOCK,Central Coastal,SEZ,2726,146,Textiles & Apparel,Coastal-Industrial,Orange
+EST_CHILAKALURIPET,Chilakaluripet Textile Park,Palnadu,16.089,80.167,Polygon Ready,APIIC GIS (Mock),MOCK,Central Coastal,Mega Industrial Park,2863,157,Auto & Engineering,Coastal-Industrial,Orange
+EST_NIZAMPATNAM,Nizampatnam Marine & Aqua Park,Bapatla,15.908,80.668,Polygon Ready,APIIC GIS (Mock),MOCK,Central Coastal,Sectoral Cluster,3000,23,Petrochemicals & Energy,Coastal-Industrial,Red
+EST_CHIRALA,Chirala Textile & Apparel Park,Bapatla,15.824,80.352,Polygon Ready,APIIC GIS (Mock),MOCK,Central Coastal,MSME Industrial Park,337,34,Multi-Sector SEZ,Coastal-Industrial,Green
+EST_ONGOLE,Ongole Granite & Agro Park,Prakasam,15.505,80.049,Polygon Ready,APIIC GIS (Mock),MOCK,South Coastal,SEZ,474,45,Electronics & EV,Coastal-Industrial,Green
+EST_ADONI,Adoni Textile & Oilseed Park,Kurnool,15.628,77.275,Polygon Ready,APIIC GIS (Mock),MOCK,Rayalaseema,Mega Industrial Park,611,56,Pharma & Chemicals,Inland-Rayalaseema,Red
+EST_YEMMIGANUR,Yemmiganur Weaving Cluster,Kurnool,15.768,77.482,Polygon Ready,APIIC GIS (Mock),MOCK,Rayalaseema,Sectoral Cluster,748,67,Agro & Food Processing,Inland-Rayalaseema,Orange
+EST_NANDYAL,Nandyal Agro & Cement Park,Nandyal,15.478,78.483,Polygon Ready,APIIC GIS (Mock),MOCK,Rayalaseema,MSME Industrial Park,885,78,Textiles & Apparel,Inland-Rayalaseema,Orange
+EST_BETHAMCHERLA,Bethamcherla Stone & Mineral Park,Nandyal,15.452,78.148,Polygon Ready,APIIC GIS (Mock),MOCK,Rayalaseema,SEZ,1022,89,Auto & Engineering,Inland-Rayalaseema,Orange
+EST_ANANTAPUR,Anantapur Industrial Park,Anantapur,14.681,77.601,Polygon Ready,APIIC GIS (Mock),MOCK,Central Coastal,Mega Industrial Park,1159,100,Petrochemicals & Energy,Coastal-Industrial,Red
+EST_KALYANDURG,Kalyandurg Renewable Hub,Anantapur,14.551,77.108,Polygon Ready,APIIC GIS (Mock),MOCK,Central Coastal,Sectoral Cluster,1296,111,Multi-Sector SEZ,Coastal-Industrial,Green
+EST_PENUKONDA,Penukonda Auto Ancillary Park,Sri Sathya Sai,14.082,77.595,Polygon Ready,APIIC GIS (Mock),MOCK,Rayalaseema,MSME Industrial Park,1433,122,Electronics & EV,Inland-Rayalaseema,Green
+EST_TIRUPATIEMC,Tirupati EMC Electronics Cluster,Tirupati,13.658,79.528,Polygon Ready,APIIC GIS (Mock),MOCK,South Coastal,SEZ,1570,133,Pharma & Chemicals,Coastal-Industrial,Red
+EST_KUPPAM,Kuppam Industrial Park,Chittoor,12.748,78.342,Polygon Ready,APIIC GIS (Mock),MOCK,Rayalaseema,Mega Industrial Park,1707,144,Agro & Food Processing,Inland-Rayalaseema,Orange
+EST_CHITTOOR,Chittoor Food & Dairy Park,Chittoor,13.217,79.101,Polygon Ready,APIIC GIS (Mock),MOCK,Rayalaseema,Sectoral Cluster,1844,155,Textiles & Apparel,Inland-Rayalaseema,Orange
+EST_CHEYYERU,Cheyyeru Industrial Cluster,Annamayya,14.155,79.165,Polygon Ready,APIIC GIS (Mock),MOCK,Rayalaseema,MSME Industrial Park,1981,21,Auto & Engineering,Inland-Rayalaseema,Orange
+EST_MADANAPALLE,Madanapalle Agro & Textile Park,Annamayya,13.551,78.502,Polygon Ready,APIIC GIS (Mock),MOCK,Rayalaseema,SEZ,2118,32,Petrochemicals & Energy,Inland-Rayalaseema,Red
+EST_KRISHNAPATNAM,Krishnapatnam Port Industrial SEZ,SPSR Nellore,14.256,80.125,Polygon Ready,APIIC GIS (Mock),MOCK,South Coastal,SEZ,2255,43,Multi-Sector SEZ,Coastal-Industrial,Green
+EST_NELLORE,Nellore Industrial Park,SPSR Nellore,14.442,79.965,Polygon Ready,APIIC GIS (Mock),MOCK,South Coastal,Sectoral Cluster,2392,54,Electronics & EV,Coastal-Industrial,Green
+EST_JAMMALAMADUGU,Jammalamadugu Steel & Mineral Park,YSR Kadapa,14.845,78.382,Polygon Ready,APIIC GIS (Mock),MOCK,Rayalaseema,MSME Industrial Park,2529,65,Pharma & Chemicals,Inland-Rayalaseema,Red
+EST_ATCHUTAPURAM_P2,Atchutapuram SEZ Phase-II,Anakapalli,17.552,82.978,"17.54,82.96;17.56,82.99",APIIC Master Plan 2026,Simulated,North Coastal,SEZ,2666,76,Agro & Food Processing,Coastal-Industrial,Orange
+EST_PHARMA_CITY_VIZAG,Visakhapatnam Pharma City,Anakapalli,17.615,83.045,"17.60,83.03;17.63,83.06",APIIC Master Plan 2026,Simulated,North Coastal,SEZ,2803,87,Textiles & Apparel,Coastal-Industrial,Orange
+EST_KAKINADA_SEZ,Kakinada Gateway SEZ,Kakinada,17.075,82.295,"17.06,82.28;17.09,82.31",APIIC Master Plan 2026,Simulated,Central Coastal,SEZ,2940,98,Auto & Engineering,Coastal-Industrial,Orange
+EST_NELLORE_IFFCO,Nellore IFFCO Kisan SEZ,SPSR Nellore,14.542,79.965,"14.53,79.95;14.56,79.98",APIIC Master Plan 2026,Simulated,South Coastal,SEZ,3077,109,Petrochemicals & Energy,Coastal-Industrial,Red
+EST_TIRUPATI_EMC2,Tirupati EMC-2 Electronics,Tirupati,13.662,79.555,"13.65,79.54;13.68,79.57",APIIC Master Plan 2026,Simulated,South Coastal,SEZ,414,120,Multi-Sector SEZ,Coastal-Industrial,Green
+EST_ORVAKAL_P2,Orvakal Mega Park Phase-II,Kurnool,15.685,78.148,"15.67,78.13;15.70,78.16",APIIC Master Plan 2026,Simulated,Rayalaseema,Mega Industrial Park,551,131,Electronics & EV,Inland-Rayalaseema,Green
+EST_MALLAVALLI_FOOD,Mallavalli Mega Food Park,Krishna,16.652,80.938,"16.64,80.92;16.67,80.95",APIIC Master Plan 2026,Simulated,Central Coastal,Mega Industrial Park,688,142,Pharma & Chemicals,Coastal-Industrial,Red
+EST_HINDUPUR_AUTO,Hindupur Auto Ancillary Cluster,Sri Sathya Sai,13.845,77.522,"13.83,77.51;13.86,77.54",APIIC Master Plan 2026,Simulated,Rayalaseema,MSME Industrial Park,825,153,Agro & Food Processing,Inland-Rayalaseema,Orange
+EST_MACHILIPATNAM_PORT,Machilipatnam Port Industrial Zone,Krishna,16.178,81.148,"16.16,81.13;16.19,81.16",APIIC Master Plan 2026,Simulated,Central Coastal,SEZ,962,19,Textiles & Apparel,Coastal-Industrial,Orange
+EST_RAMAYAPATNAM_PORT,Ramayapatnam Maritime Cluster,SPSR Nellore,15.052,80.045,"15.04,80.03;15.07,80.06",APIIC Master Plan 2026,Simulated,South Coastal,Mega Industrial Park,1099,30,Auto & Engineering,Coastal-Industrial,Orange
+EST_KOPPARTHY_EMC,Kopparthy Electronics Hub,YSR Kadapa,14.505,78.732,"14.49,78.72;14.52,78.75",APIIC Master Plan 2026,Simulated,Rayalaseema,Mega Industrial Park,1236,41,Petrochemicals & Energy,Inland-Rayalaseema,Red
+EST_SRIKALAHASTI_IND,Srikalahasti Foundry & Engineering,Tirupati,13.752,79.708,"13.74,79.69;13.77,79.72",APIIC Master Plan 2026,Simulated,South Coastal,MSME Industrial Park,1373,52,Multi-Sector SEZ,Coastal-Industrial,Green
+EST_BOBBILI_TEXTILE,Bobbili Textile & Agro Park,Vizianagaram,18.572,83.368,"18.56,83.35;18.59,83.38",APIIC Master Plan 2026,Simulated,North Coastal,SEZ,1510,63,Electronics & EV,Coastal-Industrial,Green
+EST_PYDIPARRU_CHEM,Pydiparru Chemical & Paper Node,West Godavari,16.758,81.695,"16.74,81.68;16.77,81.71",APIIC Master Plan 2026,Simulated,Central Coastal,Mega Industrial Park,1647,74,Pharma & Chemicals,Coastal-Industrial,Red
+EST_JAGGAYYAPETA_CEM,Jaggayyapeta Mineral & Cement Park,NTR,16.892,80.105,"16.88,80.09;16.91,80.12",APIIC Master Plan 2026,Simulated,Central Coastal,Sectoral Cluster,1784,85,Agro & Food Processing,Coastal-Industrial,Orange
+EST_GUNTUR_SPICE,Guntur Spice & Cold-Chain Park,Guntur,16.298,80.422,"16.28,80.41;16.31,80.44",APIIC Master Plan 2026,Simulated,Central Coastal,MSME Industrial Park,1921,96,Textiles & Apparel,Coastal-Industrial,Orange
+EST_PIDUGURALLA_LIME,Piduguralla Lime & Ceramics Cluster,Palnadu,16.478,79.885,"16.46,79.87;16.49,79.90",APIIC Master Plan 2026,Simulated,Central Coastal,SEZ,2058,107,Auto & Engineering,Coastal-Industrial,Orange
+EST_ONGOLE_GRANITE,Ongole Granite & Stone Park,Prakasam,15.512,80.035,"15.50,80.02;15.53,80.05",APIIC Master Plan 2026,Simulated,South Coastal,Mega Industrial Park,2195,118,Petrochemicals & Energy,Coastal-Industrial,Red
+EST_TADIPATRI_SOLAR,Tadipatri Solar & Stone Cluster,Anantapuramu,14.908,78.012,"14.89,78.00;14.92,78.03",APIIC Master Plan 2026,Simulated,Rayalaseema,Sectoral Cluster,2332,129,Multi-Sector SEZ,Inland-Rayalaseema,Green
+EST_NANDYAL_AGRO,Nandyal Seed & Bio-Energy Park,Nandyal,15.485,78.485,"15.47,78.47;15.50,78.50",APIIC Master Plan 2026,Simulated,Rayalaseema,MSME Industrial Park,2469,140,Electronics & EV,Inland-Rayalaseema,Green
+EST_RAJAMAHENDRAVARAM_IT,Rajahmundry IT & Light Mfg Park,East Godavari,17.015,81.812,"17.00,81.80;17.03,81.83",APIIC Master Plan 2026,Simulated,Central Coastal,SEZ,2606,151,Pharma & Chemicals,Coastal-Industrial,Red
+EST_SRIKAKULAM_SEAFOOD,Srikakulam Marine & Seafood Park,Srikakulam,18.295,83.922,"18.28,83.91;18.31,83.94",APIIC Master Plan 2026,Simulated,North Coastal,Mega Industrial Park,2743,162,Agro & Food Processing,Coastal-Industrial,Orange

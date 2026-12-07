@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}APIIC Water & Infra FAQs{% endblock %}
+{% block content %}
+<div class="faqs-page">
+  <header class="working-topbar">
+    <div class="working-topbar-inner">
+      <div class="header-left-group">
+        <a href="/" class="pill-action-btn" aria-label="Back to Chat">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>Back to Chat</span>
+        </a>
+        <a href="/working" class="pill-action-btn" aria-label="Working">
+          <span>Working</span>
+        </a>
+        <a href="/faqs" class="pill-action-btn active-nav-pill" aria-label="FAQs">
+          <span>FAQs ({{ faqs|length }})</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="faqs-main">
+    <section class="faqs-hero">
+      <div class="faqs-cat-pills" role="tablist" aria-label="FAQ Categories">
+        <button type="button" class="faq-cat-pill active" data-cat="All">All ({{ faqs|length }})</button>
+        {% for cat, cnt in categories.items() %}
+        <button type="button" class="faq-cat-pill" data-cat="{{ cat }}">{{ cat }} ({{ cnt }})</button>
+        {% endfor %}
+      </div>
+    </section>
+
+    <div id="faqs-empty" class="faqs-empty hidden">No matching FAQs found. Try another keyword or clear the category filter.</div>
+
+    <section class="faqs-grid" id="faqs-grid">
+      {% for item in faqs %}
+      <article class="faq-item-card" data-category="{{ item.category }}" data-search="{{ (item.question ~ ' ' ~ item.answer ~ ' ' ~ item.category ~ ' ' ~ item.datasets_used)|lower }}">
+        <div class="faq-item-top">
+          <span class="faq-badge-cat">{{ item.category }}</span>
+        </div>
+        <h2 class="faq-item-q">{{ item.question }}</h2>
+        <p class="faq-item-a">{{ item.answer }}</p>
+        <div class="faq-item-footer">
+          <a href="/?q={{ item.question|urlencode }}" class="faq-ask-btn">Ask in Agent →</a>
+        </div>
+      </article>
+      {% endfor %}
+    </section>
+  </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  const catButtons = Array.from(document.querySelectorAll(".faq-cat-pill"));
+  const cards = Array.from(document.querySelectorAll(".faq-item-card"));
+  const emptyEl = document.getElementById("faqs-empty");
+  let activeCat = "All";
+
+  function applyFilter() {
+    let visible = 0;
+    cards.forEach((card) => {
+      const show = activeCat === "All" || card.dataset.category === activeCat;
+      card.classList.toggle("hidden", !show);
+      if (show) visible += 1;
+    });
+    emptyEl.classList.toggle("hidden", visible > 0);
+  }
+
+  catButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      catButtons.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCat = btn.dataset.cat;
+      applyFilter();
+    });
+  });
+})();
+</script>
+{% endblock %}

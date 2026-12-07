@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ summary.district }} District | APIIC MIS{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">{{ summary.district }} District / Regional Water Summary</h4>
+  <a href="/" class="btn btn-outline-secondary btn-sm">Back to Corporation MIS</a>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-3"><div class="card kpi-card p-2"><div class="small text-muted">District Demand</div><div class="kpi-value">{{ summary.total_demand_MLD }} MLD</div></div></div>
+  <div class="col-md-3"><div class="card kpi-card p-2"><div class="small text-muted">District Supplied</div><div class="kpi-value">{{ summary.total_supplied_MLD }} MLD</div></div></div>
+  <div class="col-md-3"><div class="card kpi-card p-2"><div class="small text-muted">Total CAPEX</div><div class="kpi-value">₹{{ summary.total_capex_Cr }} Cr</div></div></div>
+  <div class="col-md-3"><div class="card kpi-card p-2"><div class="small text-muted">Annual OPEX / Rev</div><div class="kpi-value">₹{{ summary.total_opex_Cr_yr }} / ₹{{ summary.total_revenue_Cr_yr }} Cr</div></div></div>
+</div>
+
+<div class="card">
+  <div class="card-header fw-semibold">Estates in {{ summary.district }}</div>
+  <div class="table-responsive">
+    <table class="table table-sm mb-0">
+      <thead class="table-light">
+        <tr><th>Estate</th><th>Demand (MLD)</th><th>Supplied (MLD)</th><th>Gap</th><th>CAPEX (₹ Cr)</th><th>OPEX (₹ Cr/yr)</th><th>Intervention</th></tr>
+      </thead>
+      <tbody>
+        {% for e in estates %}
+        <tr>
+          <td><a href="/estate/{{ e.estate_id }}">{{ e.estate_name }}</a></td>
+          <td>{{ e.demand_MLD }}</td>
+          <td>{{ e.total_supplied_MLD }}</td>
+          <td>{{ e.unmet_gap_MLD }}</td>
+          <td>{{ e.capex_Cr }}</td>
+          <td>{{ e.opex_Cr_yr }}</td>
+          <td>{% if e.priority_intervention %}<span class="badge bg-warning text-dark">Priority</span>{% else %}<span class="badge bg-success">Adequate</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

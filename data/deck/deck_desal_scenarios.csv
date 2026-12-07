@@ -1,0 +1,5 @@
+row_id,slide_number,table_name,scenario,capacity_MLD,distance_km,plant_capex_Cr,plant_opex_yr1_Cr,conveyance_capex_Cr,conveyance_opex_yr1_Cr,total_capex_Cr,total_opex_yr1_Cr,annual_revenue_120_80pct_Cr,breakeven_period,indicative_note
+DECK_DESAL_SCENARIOS_01,16,Desalination Scenarios A-D,Scenario -A,15,15-25,177.05,7.19,208.86,1.03,385.9,8.22,52.56,Not Feasible (>25yrs),Indicative / subject to assumed conditions
+DECK_DESAL_SCENARIOS_02,16,Desalination Scenarios A-D,Scenario -B,25,15-25,295.08,11.98,208.86,1.03,503.94,13.01,87.6,14-15 yrs,Indicative / subject to assumed conditions
+DECK_DESAL_SCENARIOS_03,16,Desalination Scenarios A-D,Scenario -C,50,15-25,590.16,23.97,208.86,1.03,799.01,25.0,175.2,9-10 yrs,Indicative / subject to assumed conditions
+DECK_DESAL_SCENARIOS_04,16,Desalination Scenarios A-D,Scenario -D,100,15-25,1180.31,47.93,208.86,1.03,1389.17,48.96,350.4,6-7 yrs,Indicative / subject to assumed conditions

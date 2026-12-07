@@ -1,0 +1,18 @@
+# Scenario Assessment Criteria Weights (default equal, editable by APIIC officials)
+# Weights are automatically normalized to sum to 1.0 during scoring.
+
+criteria_weights:
+  financial_viability_and_cost_recovery: 1.0
+  capex_and_opex_efficiency: 1.0
+  source_availability_and_reliability: 1.0
+  infrastructure_and_operational_feasibility: 1.0
+  freshwater_dependence_reduction: 1.0
+  long_term_sustainability: 1.0
+
+criteria_descriptions:
+  financial_viability_and_cost_recovery: "Net revenue, break-even period, and OPEX cost recovery ratio"
+  capex_and_opex_efficiency: "Capital investment requirement and annual operating expenditure"
+  source_availability_and_reliability: "Dependability of supply across seasons and existing allocations"
+  infrastructure_and_operational_feasibility: "Use of existing infrastructure and ease of execution"
+  freshwater_dependence_reduction: "Reduction in freshwater reservoir withdrawal via STP/CETP reuse"
+  long_term_sustainability: "Water security through 2040 under rapid industrial growth"

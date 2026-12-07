@@ -1,0 +1,11 @@
+row_id,slide_number,table_name,metric,value,notes,indicative_note
+DECK_GROWTH_OUTLOOK_01,4,Industrial Growth & Sectoral Share,Industry Sector Contribution to AP GVA (FY24-25),23.18%,Socio-Economic-Survey-2024-25.pdf,Deck baseline
+DECK_GROWTH_OUTLOOK_02,4,Industrial Growth & Sectoral Share,Manufacturing GVA (FY24),₹3.4 Lakh Crore,Base year,Deck baseline
+DECK_GROWTH_OUTLOOK_03,4,Industrial Growth & Sectoral Share,Manufacturing GVA Target (FY29),₹7.3 Lakh Crore,16.5% CAGR over 5 years,Indicative target
+DECK_GROWTH_OUTLOOK_04,4,Industrial Growth & Sectoral Share,Manufacturing GVA Target (FY40),₹39 Lakh Crore,~11x expansion at 16.5% CAGR; water demand 4x,Indicative / subject to assumed conditions
+DECK_GROWTH_OUTLOOK_05,4,Industrial Growth & Sectoral Share,Sectoral Investment Share - Data Centres & IT,35%,Highest sectoral share,Deck chart
+DECK_GROWTH_OUTLOOK_06,4,Industrial Growth & Sectoral Share,Sectoral Investment Share - Metals & Minerals,18%,Heavy industry,Deck chart
+DECK_GROWTH_OUTLOOK_07,4,Industrial Growth & Sectoral Share,Sectoral Investment Share - Petroleum & Refining,14%,Process water intensive,Deck chart
+DECK_GROWTH_OUTLOOK_08,4,Industrial Growth & Sectoral Share,Sectoral Investment Share - Electronics & Semiconductors,13%,Ultrapure water intensive,Deck chart
+DECK_GROWTH_OUTLOOK_09,4,Industrial Growth & Sectoral Share,"Sectoral Investment Share - Energy, Solar & Batteries",9%,Clean energy,Deck chart
+DECK_GROWTH_OUTLOOK_10,4,Industrial Growth & Sectoral Share,Sectoral Investment Share - Pharma & Chemicals,5%,High effluent treatment need,Deck chart

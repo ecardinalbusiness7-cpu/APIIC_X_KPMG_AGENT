@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Agent & Model Registry | APIIC Framework{% endblock %}
+{% block content %}
+<h4 class="mb-3">APIIC Common Pillars, Standard Model Readiness &amp; Agent Interoperability</h4>
+
+<div class="card mb-3">
+  <div class="card-header fw-semibold">1. Standard Model Readiness Registry (Define Once, Reuse Everywhere)</div>
+  <div class="table-responsive">
+    <table class="table table-sm mb-0">
+      <thead class="table-light">
+        <tr><th>Model ID</th><th>Name</th><th>Type</th><th>Pillars</th><th>Reuse Potential</th><th>Readiness</th></tr>
+      </thead>
+      <tbody>
+        {% for key, m in models_meta.items() %}
+        <tr>
+          <td><code>{{ m.model_id }}</code></td>
+          <td>{{ m.name }}</td>
+          <td>{{ m.type }}</td>
+          <td>{{ m.pillars | join(', ') }}</td>
+          <td>{{ m.reuse_potential }}</td>
+          <td><span class="badge bg-{% if m.readiness == 'ready for pilot' %}success{% elif 'data' in m.readiness %}warning text-dark{% else %}secondary{% endif %}">{{ m.readiness }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card mb-3">
+  <div class="card-header fw-semibold">2. APIIC Service-to-Agent Mapping Registry</div>
+  <div class="table-responsive">
+    <table class="table table-sm mb-0">
+      <thead class="table-light">
+        <tr><th>Agent / Service</th><th>Status</th><th>Pillars</th><th>Models Applied</th><th>Illustrative Output</th></tr>
+      </thead>
+      <tbody>
+        {% for aid, a in registry.agents.items() %}
+        <tr>
+          <td class="fw-semibold">{{ a.name }}</td>
+          <td>{{ a.status }}</td>
+          <td>{{ a.pillars | join(', ') }}</td>
+          <td><code>{{ a.models_applied | join(', ') }}</code></td>
+          <td>{{ a.illustrative_output }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-header fw-semibold">Live Reuse Demo: Revenue Agent</div>
+      <div class="card-body small">
+        <p><strong>Arrears:</strong> ₹{{ rev_res.summary.total_arrears_Cr }} Cr<br>
+        <strong>Recoverable (Under-used Assets):</strong> ₹{{ rev_res.summary.total_recoverable_utilisation_Cr_yr }} Cr/yr<br>
+        <strong>Flagged Estates:</strong> {{ rev_res.summary.flagged_estates | join(', ') }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-header fw-semibold">Live Reuse Demo: Project Monitoring Agent</div>
+      <div class="card-body small">
+        <p><strong>Total Works:</strong> {{ prj_res.summary.total_projects }}<br>
+        <strong>Delayed / At Risk:</strong> {{ prj_res.summary.delayed_or_at_risk }}<br>
+        <strong>Total Cost Overrun:</strong> ₹{{ prj_res.summary.total_cost_overrun_Cr }} Cr</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-header fw-semibold">Cross-Agent Demo: Investor Facilitation (8 MLD, 50 acres)</div>
+      <div class="card-body small">
+        <p><strong>Recommended Suitable Estates:</strong> {{ inv_res.recommended_estates | join(', ') }}<br>
+        <strong>Role:</strong> {{ inv_res.role }} (Financials visible: {{ inv_res.permissions.can_view_financials }})</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
