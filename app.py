@@ -12,7 +12,7 @@ import sys
 ROOT_DIR = Path(__file__).resolve().parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
-from flask import Flask, Response, jsonify, render_template, request, send_file
+from flask import Flask, Response, jsonify, render_template, request, send_file, stream_with_context
 
 def _sanitize_json(obj):
     if isinstance(obj, float):
@@ -199,6 +199,31 @@ def api_chat():
             "mode": "error",
             "tool_calls": []
         }), 500
+
+
+@app.route("/api/chat/stream", methods=["POST"])
+def api_chat_stream():
+    body = request.get_json(silent=True) or {}
+    question = str(body.get("question", "")).strip()
+    direct_mode = bool(body.get("direct_mode", False))
+    if not question:
+        return jsonify({"error": "Question cannot be empty."}), 400
+
+    def generate():
+        try:
+            for ev in orchestrator.ask_stream(question, direct_mode=direct_mode):
+                safe_ev = _sanitize_json(ev)
+                yield f"data: {json.dumps(safe_ev, default=str, allow_nan=False)}\n\n"
+        except Exception as exc:
+            err_ev = {"type": "fatal_error", "message": f"LLM/Agent error: {type(exc).__name__}: {exc}"}
+            yield f"data: {json.dumps(err_ev, default=str)}\n\n"
+
+    return Response(
+        stream_with_context(generate()),
+        status=200,
+        mimetype="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
 
 
 @app.route("/api/export/<run_id>", methods=["GET"])

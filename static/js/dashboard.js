@@ -35,6 +35,17 @@ window.__MSG_CALCS = {};
 window.__MSG_DERIVATIONS = {};
 window.__CURRENT_DERIVED_ID = null;
 window.__LAST_CALC_NAV = null;
+window.__IS_STREAMING = false;
+window.__ACTIVE_CHAT_ABORT = null;
+window.__ACTIVE_STEP_TIMER = null;
+let userScrolledUp = false;
+
+if (chatHistory) {
+  chatHistory.addEventListener("scroll", () => {
+    const dist = chatHistory.scrollHeight - chatHistory.scrollTop - chatHistory.clientHeight;
+    userScrolledUp = dist > 60;
+  });
+}
 
 function escapeHtml(str) {
   return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -377,6 +388,16 @@ function removeEmptyState() {
 }
 
 function startNewChat() {
+  if (window.__ACTIVE_CHAT_ABORT) {
+    window.__ACTIVE_CHAT_ABORT.abort();
+    window.__ACTIVE_CHAT_ABORT = null;
+  }
+  if (window.__ACTIVE_STEP_TIMER) {
+    clearTimeout(window.__ACTIVE_STEP_TIMER);
+    window.__ACTIVE_STEP_TIMER = null;
+  }
+  window.__IS_STREAMING = false;
+  userScrolledUp = false;
   hideRecommendations();
   chatInput.value = "";
   chatInput.style.height = "auto";
@@ -398,31 +419,194 @@ function usePromptByIndex(idx) {
   sendChat();
 }
 
-function scrollToBottom() {
-  chatHistory.scrollTo({ top: chatHistory.scrollHeight, behavior: "smooth" });
+function scrollToBottom(force = false) {
+  if (!chatHistory) return;
+  if (!force && userScrolledUp) return;
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  chatHistory.scrollTo({ top: chatHistory.scrollHeight, behavior: reduced ? "auto" : "smooth" });
 }
 
 function appendUserMessage(text) {
   removeEmptyState();
+  userScrolledUp = false;
   const row = document.createElement("div");
   row.className = "msg-row msg-row-user";
   row.innerHTML = `<div class="bubble-user">${escapeHtml(text)}</div>`;
   chatHistory.appendChild(row);
-  scrollToBottom();
+  scrollToBottom(true);
 }
 
-function createThinkingIndicator() {
+function createStatusBox(onRetry) {
   const row = document.createElement("div");
   row.className = "msg-row msg-row-bot";
   row.innerHTML = `
     <div class="bot-avatar" aria-hidden="true">A</div>
     <div class="bubble-bot">
-      <div class="typing-dots" aria-label="AquaPlan is typing"><span></span><span></span><span></span></div>
+      <div class="sr-only" aria-live="polite"></div>
+      <div class="status-box">
+        <span class="status-icon" aria-hidden="true"><span class="status-ring"></span></span>
+        <div class="status-line is-active">
+          <span class="status-stage">Prompt received</span>
+          <span class="status-detail"></span>
+        </div>
+      </div>
+      <div class="stream-output-body" hidden></div>
+      <div class="final-answer-body" hidden></div>
     </div>
   `;
   chatHistory.appendChild(row);
   scrollToBottom();
-  return { cleanup: () => row.remove() };
+
+  const liveEl = row.querySelector("[aria-live='polite']");
+  const statusBoxEl = row.querySelector(".status-box");
+  const statusIconEl = row.querySelector(".status-icon");
+  let statusLineEl = row.querySelector(".status-line");
+  const warnSvg = `<span class="status-warn-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></span>`;
+  const streamEl = row.querySelector(".stream-output-body");
+  const finalEl = row.querySelector(".final-answer-body");
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const clearTimer = () => {
+    if (window.__ACTIVE_STEP_TIMER) {
+      clearTimeout(window.__ACTIVE_STEP_TIMER);
+      window.__ACTIVE_STEP_TIMER = null;
+    }
+  };
+
+  const armLongWaitTimer = (stageName) => {
+    clearTimer();
+    window.__ACTIVE_STEP_TIMER = setTimeout(() => {
+      if (!statusBoxEl || !statusBoxEl.isConnected) return;
+      setLineContent(stageName, "Still working. This request needs more time.", false);
+    }, 20000);
+  };
+
+  const setLineContent = (stage, detail, isWarning) => {
+    const cleanStage = String(stage || "").trim();
+    const cleanDetail = String(detail || "").trim();
+    if (liveEl) {
+      liveEl.textContent = cleanDetail ? `${cleanStage}: ${cleanDetail}` : cleanStage;
+    }
+
+    const applyText = () => {
+      if (!statusLineEl) return;
+      if (statusIconEl) {
+        statusIconEl.innerHTML = isWarning ? warnSvg : '<span class="status-ring"></span>';
+      }
+      statusLineEl.className = "status-line " + (isWarning ? "is-warning" : "is-active");
+      const stageSpan = statusLineEl.querySelector(".status-stage");
+      const detailSpan = statusLineEl.querySelector(".status-detail");
+      if (stageSpan) stageSpan.textContent = cleanDetail ? `${cleanStage}: ` : cleanStage;
+      if (detailSpan) detailSpan.textContent = cleanDetail;
+    };
+
+    if (reducedMotion) {
+      applyText();
+      return;
+    }
+
+    statusLineEl.classList.remove("is-entering");
+    statusLineEl.classList.add("is-leaving");
+    setTimeout(() => {
+      if (!statusBoxEl.isConnected) return;
+      applyText();
+      statusLineEl.classList.remove("is-leaving");
+      statusLineEl.classList.add("is-entering");
+    }, 110);
+  };
+
+  const showStatus = (stage, detail, isWarning = false) => {
+    if (!statusBoxEl.isConnected) return;
+    setLineContent(stage, detail, isWarning);
+    armLongWaitTimer(stage);
+    scrollToBottom();
+  };
+
+  const removeBoxForOutput = () => {
+    clearTimer();
+    if (statusBoxEl && statusBoxEl.isConnected) {
+      statusBoxEl.remove();
+    }
+  };
+
+  const appendOutputChunk = (text) => {
+    removeBoxForOutput();
+    if (!text) return;
+    streamEl.removeAttribute("hidden");
+    streamEl.textContent += text;
+    scrollToBottom();
+  };
+
+  const finishWithPayload = (data) => {
+    removeBoxForOutput();
+    streamEl.setAttribute("hidden", "");
+    streamEl.textContent = "";
+
+    const msgId = "msg-" + Date.now() + "-" + Math.floor(Math.random() * 1000);
+    const calcs = data.calculations || [];
+    window.__MSG_CALCS[msgId] = calcs;
+    window.__MSG_DERIVATIONS[msgId] = data;
+
+    let bodyHtml = renderMarkdownHtml(data.answer || data.error || "No response.", msgId, data.source_refs || []);
+    const refs = Array.isArray(data.source_refs) ? data.source_refs : [];
+    if (refs.length && !bodyHtml.includes("data-source-url")) {
+      const chips = refs.slice(0, 6).map(r => {
+        const u = `/source/${encodeURIComponent(r.dataset)}/${encodeURIComponent(r.row_id)}`;
+        return `<a href="javascript:void(0)" role="button" class="source-ref-link" data-source-url="${u}">${escapeHtml(r.ref_id)} — ${escapeHtml(r.dataset)}</a>`;
+      }).join(" ");
+      bodyHtml += `<div class="response-section response-section-sources"><h2>Sources</h2><p>${chips}</p></div>`;
+    }
+    const noticeHtml = data.llm_notice ? `<div class="llm-notice">${escapeHtml(data.llm_notice)}</div>` : "";
+    const calcBarHtml = calcs.length
+      ? `<div class="disclosure-bar"><div class="disclosure-actions"><button class="btn-disclosure" type="button" onclick="openCalcDrawer('${msgId}', '${escapeHtml(calcs[0].calc_id)}')">Calculation &amp; Steps (${calcs.length})</button></div></div>`
+      : "";
+
+    finalEl.innerHTML = `
+      ${noticeHtml}
+      <div class="markdown-body">${bodyHtml}</div>
+      ${calcBarHtml}
+    `;
+    finalEl.removeAttribute("hidden");
+    if (liveEl) liveEl.textContent = "Response complete.";
+    scrollToBottom();
+    showDerivedForMessage(msgId);
+  };
+
+  const failCompletely = (message) => {
+    clearTimer();
+    const errDiv = document.createElement("div");
+    errDiv.className = "status-error-box";
+    errDiv.innerHTML = `
+      <div>${escapeHtml(message || "Unable to complete this request. Please try again.")}</div>
+      <button type="button" class="btn-try-again">Try again</button>
+    `;
+    const retryBtn = errDiv.querySelector(".btn-try-again");
+    if (retryBtn && typeof onRetry === "function") {
+      retryBtn.addEventListener("click", () => {
+        row.remove();
+        onRetry();
+      });
+    }
+    if (statusBoxEl && statusBoxEl.isConnected) {
+      statusBoxEl.replaceWith(errDiv);
+    } else {
+      row.querySelector(".bubble-bot").appendChild(errDiv);
+    }
+    if (liveEl) liveEl.textContent = message || "Unable to complete this request.";
+    scrollToBottom();
+  };
+
+  return {
+    row,
+    showStatus,
+    appendOutputChunk,
+    finishWithPayload,
+    failCompletely,
+    cleanup: () => {
+      clearTimer();
+      row.remove();
+    }
+  };
 }
 
 function toggleDerivedPanel(btn, panelId) {
@@ -656,7 +840,7 @@ document.addEventListener("click", e => {
 });
 
 function updateSendState() {
-  sendBtn.disabled = chatInput.value.trim().length === 0;
+  sendBtn.disabled = window.__IS_STREAMING || chatInput.value.trim().length === 0;
 }
 
 function autoGrowTextarea() {
@@ -664,41 +848,149 @@ function autoGrowTextarea() {
   chatInput.style.height = Math.min(chatInput.scrollHeight, 96) + "px";
 }
 
+async function runChatStream(q, useLlm) {
+  if (window.__ACTIVE_CHAT_ABORT) {
+    window.__ACTIVE_CHAT_ABORT.abort();
+  }
+  const abortCtrl = new AbortController();
+  window.__ACTIVE_CHAT_ABORT = abortCtrl;
+  window.__IS_STREAMING = true;
+  updateSendState();
+
+  const box = createStatusBox(() => runChatStream(q, useLlm));
+  let completedPayload = null;
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const minStageMs = reducedMotion ? 0 : 400;
+
+  // Queue status events so each is readable (>= 400ms), but NEVER delay output/complete
+  const statusQueue = [];
+  let statusRunning = false;
+  let outputStarted = false;
+  let statusTimer = null;
+
+  const stopStatusQueue = () => {
+    statusQueue.length = 0;
+    if (statusTimer) {
+      clearTimeout(statusTimer);
+      statusTimer = null;
+    }
+    statusRunning = false;
+  };
+
+  const pumpStatusQueue = () => {
+    if (statusRunning || outputStarted || abortCtrl.signal.aborted) return;
+    if (statusQueue.length === 0) return;
+    statusRunning = true;
+    const ev = statusQueue.shift();
+    box.showStatus(ev.stage, ev.detail, Boolean(ev.is_warning));
+    statusTimer = setTimeout(() => {
+      statusTimer = null;
+      statusRunning = false;
+      pumpStatusQueue();
+    }, minStageMs);
+  };
+
+  const handleEvent = (ev) => {
+    if (!ev || !ev.type || abortCtrl.signal.aborted) return;
+    if (ev.type === "status") {
+      if (!outputStarted) {
+        statusQueue.push(ev);
+        pumpStatusQueue();
+      }
+    } else if (ev.type === "output_chunk") {
+      outputStarted = true;
+      stopStatusQueue();
+      box.appendOutputChunk(ev.text);
+    } else if (ev.type === "complete") {
+      outputStarted = true;
+      stopStatusQueue();
+      completedPayload = ev.payload;
+      box.finishWithPayload(ev.payload);
+    } else if (ev.type === "fatal_error") {
+      outputStarted = true;
+      stopStatusQueue();
+      box.failCompletely(ev.message);
+    }
+  };
+
+  try {
+    const resp = await fetch("/api/chat/stream", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: q, direct_mode: !useLlm }),
+      signal: abortCtrl.signal
+    });
+    if (!resp.ok || !resp.body) {
+      stopStatusQueue();
+      box.failCompletely(`Server returned an error (HTTP ${resp.status}). Please try again.`);
+      return;
+    }
+
+    const reader = resp.body.getReader();
+    const decoder = new TextDecoder("utf-8");
+    let buffer = "";
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const frames = buffer.split("\n\n");
+      buffer = frames.pop() || "";
+      for (const frame of frames) {
+        for (const line of frame.split("\n")) {
+          if (line.startsWith("data: ")) {
+            try {
+              handleEvent(JSON.parse(line.slice(6)));
+            } catch {
+              // ignore malformed partial frame
+            }
+          }
+        }
+      }
+    }
+    if (buffer.trim()) {
+      for (const line of buffer.split("\n")) {
+        if (line.startsWith("data: ")) {
+          try {
+            handleEvent(JSON.parse(line.slice(6)));
+          } catch {
+            // ignore
+          }
+        }
+      }
+    }
+    if (!abortCtrl.signal.aborted && !completedPayload && !box.row.querySelector(".status-error-box")) {
+      stopStatusQueue();
+      box.failCompletely("Connection ended before a complete answer was received.");
+    }
+  } catch (err) {
+    stopStatusQueue();
+    if (err && err.name === "AbortError") {
+      box.cleanup();
+      return;
+    }
+    box.failCompletely("Network error: " + (err && err.message ? err.message : "Unable to reach server."));
+  } finally {
+    stopStatusQueue();
+    if (window.__ACTIVE_CHAT_ABORT === abortCtrl) {
+      window.__ACTIVE_CHAT_ABORT = null;
+    }
+    window.__IS_STREAMING = false;
+    updateSendState();
+    chatInput.focus();
+  }
+}
+
 async function sendChat() {
   const q = chatInput.value.trim();
-  if (!q) return;
+  if (!q || window.__IS_STREAMING) return;
 
   const useLlm = llmModeToggle ? llmModeToggle.checked : false;
   appendUserMessage(q);
   hideRecommendations();
   chatInput.value = "";
   chatInput.style.height = "auto";
-  updateSendState();
-  sendBtn.disabled = true;
-
-  const thinking = createThinkingIndicator();
-  try {
-    const r = await fetch("/api/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question: q, direct_mode: !useLlm })
-    });
-    const rawText = await r.text();
-    let data;
-    try {
-      data = JSON.parse(rawText);
-    } catch {
-      data = { error: `Server returned non-JSON response (HTTP ${r.status}). Restart app.py.`, mode: "error", tool_calls: [] };
-    }
-    thinking.cleanup();
-    appendBotMessage(data);
-  } catch (err) {
-    thinking.cleanup();
-    appendBotMessage({ error: "Network error: " + err.message, mode: "error", tool_calls: [] });
-  } finally {
-    updateSendState();
-    chatInput.focus();
-  }
+  await runChatStream(q, useLlm);
 }
 
 if (llmModeToggle) {

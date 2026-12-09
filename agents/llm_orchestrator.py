@@ -8,7 +8,9 @@ and strict numeric + source_ref grounding verification.
 
 import json
 import os
+import queue
 import re
+import threading
 from pathlib import Path
 from typing import Any
 from dotenv import load_dotenv
@@ -19,7 +21,7 @@ from agents.revenue_agent import RevenueAgent
 from agents.project_agent import ProjectMonitoringAgent
 from agents.investor_agent import InvestorFacilitationAgent
 from models.config_loader import DATA_DIR, load_parameters, load_agents_registry
-from models.taxonomy import build_decision_flow, TOOL_REGISTRY
+from models.taxonomy import build_decision_flow, MODELS_REGISTRY, TOOL_REGISTRY
 from models.financial_suite import (
     FINANCIAL_MODELS_REGISTRY,
     list_financial_models,
@@ -1041,6 +1043,84 @@ def _ensure_checklist_completeness_offline(answer_text: str, source_refs: list[d
     return s
 
 
+
+_STREAM_TL = threading.local()
+
+
+def _emit_stream_event(event: dict[str, Any]) -> None:
+    cb = getattr(_STREAM_TL, "callback", None)
+    if cb is not None:
+        try:
+            cb(event)
+        except Exception:
+            pass
+
+
+def _stream_record_tool_start(tool_name: str, args: dict[str, Any]) -> None:
+    state = getattr(_STREAM_TL, "state", None)
+    if state is None:
+        return
+    meta = TOOL_REGISTRY.get(tool_name, {})
+    seen_ds = state.setdefault("seen_datasets", set())
+    ds_list = list(meta.get("datasets", []))
+    if isinstance(args, dict) and args.get("dataset"):
+        ds_list = [str(args["dataset"])] + ds_list
+    for ds in ds_list:
+        if ds not in seen_ds:
+            seen_ds.add(ds)
+            _emit_stream_event({"type": "status", "stage": "Searching through data", "detail": ds})
+    _emit_stream_event({"type": "status", "stage": "Analysing", "detail": tool_name.replace("_", " ")})
+
+
+def _stream_record_tool_result(tool_name: str, result: Any) -> None:
+    state = getattr(_STREAM_TL, "state", None)
+    if state is None:
+        return
+    if isinstance(result, dict) and result.get("error"):
+        _emit_stream_event({
+            "type": "status",
+            "stage": "Could not complete this step.",
+            "detail": "Continuing with available information.",
+            "is_warning": True,
+        })
+        return
+
+    pillars: list[str] = []
+    model_details: list[str] = []
+
+    if tool_name == "run_financial_chain" and isinstance(result, dict):
+        exec_models = result.get("executed_models") or []
+        total = len(exec_models)
+        for idx, em in enumerate(exec_models, 1):
+            for p in em.get("pillars") or []:
+                if p not in pillars:
+                    pillars.append(p)
+            model_details.append(f"{em['id']} {em['name']} ({idx} of {total})")
+    elif tool_name == "run_financial_model" and isinstance(result, dict) and result.get("status") == "ok":
+        pillars = list(result.get("pillars") or [])
+        model_details.append(f"{result['model_id']} {result['name']} (1 of 1)")
+    else:
+        meta = TOOL_REGISTRY.get(tool_name, {})
+        pillars = list(meta.get("pillars", []))
+        m_ids = list(meta.get("models", []))
+        total = max(1, len(m_ids))
+        for idx, mid in enumerate(m_ids, 1):
+            mname = MODELS_REGISTRY.get(mid, {}).get("short_name") or MODELS_REGISTRY.get(mid, {}).get("name", mid)
+            model_details.append(f"{mname} ({idx} of {total})")
+
+    seen_p = state.setdefault("seen_pillars", set())
+    for p in pillars:
+        if p not in seen_p:
+            seen_p.add(p)
+            _emit_stream_event({"type": "status", "stage": "Applying business pillar", "detail": p})
+
+    seen_m = state.setdefault("seen_models", set())
+    for md in model_details:
+        if md not in seen_m:
+            seen_m.add(md)
+            _emit_stream_event({"type": "status", "stage": "Applying model", "detail": md})
+
+
 class LLMOrchestrator:
     def __init__(self):
         self.water_agent = WaterSourceAgent()
@@ -1050,6 +1130,12 @@ class LLMOrchestrator:
         self.audit_log: list[dict[str, Any]] = []
 
     def execute_tool(self, name: str, args: dict[str, Any]) -> Any:
+        _stream_record_tool_start(name, args)
+        res = self._execute_tool_inner(name, args)
+        _stream_record_tool_result(name, res)
+        return res
+
+    def _execute_tool_inner(self, name: str, args: dict[str, Any]) -> Any:
         self.audit_log.append({"tool": name, "arguments": args})
         dfs = self.water_agent.load_data()
 
@@ -2627,3 +2713,46 @@ class LLMOrchestrator:
             }
 
         return self.direct_fallback(question)
+
+    def ask_stream(self, question: str, direct_mode: bool = False):
+        """Yield real-time single-line status and output SSE events as ask() executes."""
+        ev_queue: queue.Queue[dict[str, Any] | None] = queue.Queue()
+        short_q = " ".join(str(question or "").split()).strip()
+        if len(short_q) > 80:
+            short_q = short_q[:77].rstrip() + "..."
+
+        def _worker() -> None:
+            _STREAM_TL.callback = ev_queue.put
+            _STREAM_TL.state = {}
+            try:
+                ev_queue.put({"type": "status", "stage": "Prompt received", "detail": short_q})
+                resp = self.ask(question, direct_mode=direct_mode)
+                ev_queue.put({"type": "status", "stage": "Preparing output", "detail": ""})
+                ans = str(resp.get("answer") or resp.get("error") or "")
+                lines = ans.splitlines(keepends=True)
+                buf = ""
+                for ln in lines:
+                    buf += ln
+                    if len(buf) >= 120:
+                        ev_queue.put({"type": "output_chunk", "text": buf})
+                        buf = ""
+                if buf:
+                    ev_queue.put({"type": "output_chunk", "text": buf})
+                ev_queue.put({"type": "complete", "payload": resp})
+            except Exception as exc:
+                ev_queue.put({
+                    "type": "fatal_error",
+                    "message": f"Could not complete request ({type(exc).__name__}: {exc}).",
+                })
+            finally:
+                _STREAM_TL.callback = None
+                _STREAM_TL.state = None
+                ev_queue.put(None)
+
+        t = threading.Thread(target=_worker, daemon=True)
+        t.start()
+        while True:
+            item = ev_queue.get()
+            if item is None:
+                break
+            yield item
