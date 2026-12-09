@@ -19,6 +19,7 @@ from agents.revenue_agent import RevenueAgent
 from agents.project_agent import ProjectMonitoringAgent
 from agents.investor_agent import InvestorFacilitationAgent
 from models.config_loader import DATA_DIR, load_parameters, load_agents_registry
+from models.taxonomy import build_decision_flow, TOOL_REGISTRY
 from services.source_refs import make_ref  # ADDED
 from tools.deck_tools import (  # ADDED
     get_deck_knowledge,
@@ -86,174 +87,7 @@ SCOPE_KEYWORDS = {
     "eluru", "bapatla", "palnadu", "guntur", "chittoor", "annamayya", "nandyal",
 }
 
-TOOL_DECISION_FLOW = {
-    "get_district_water_summary": {
-        "pillars": ["Financial Modelling and Planning", "Cost Optimization", "Operational Efficiency"],
-        "models": ["Demand Forecast (M1)", "Source Availability (M2)", "Source Prioritization (M8)", "CAPEX & OPEX (M5, M6)"],
-        "datasets": ["estates.csv", "demand.csv", "sources.csv", "routes.csv"],
-    },
-    "list_water_sources": {
-        "pillars": ["Operational Efficiency", "Financial Modelling and Planning"],
-        "models": ["Source Inventory & Availability"],
-        "datasets": ["sources.csv"],
-    },
-    "list_estates": {
-        "pillars": ["Business Development", "Operational Efficiency"],
-        "models": ["GIS & Estate Directory"],
-        "datasets": ["estates.csv"],
-    },
-    "get_demand_summary": {
-        "pillars": ["Business Development", "Financial Modelling and Planning"],
-        "models": ["Demand Forecasting (M1)"],
-        "datasets": ["demand.csv", "estates.csv"],
-    },
-    "get_route_details": {
-        "pillars": ["Cost Optimization", "Operational Efficiency"],
-        "models": ["GIS Distance (M3)", "Elevation & Energy (M4)"],
-        "datasets": ["routes.csv", "sources.csv", "estates.csv"],
-    },
-    "get_policy_tariffs_and_benchmarks": {
-        "pillars": ["Financial Modelling and Planning", "Revenue Augmentation", "Cost Optimization"],
-        "models": ["Tariff & Cost Benchmarks", "Priority Rules"],
-        "datasets": ["tariffs.csv", "cost_benchmarks.csv", "priority_rules.csv", "groundwater_quality.csv"],
-    },
-    "list_alternative_scenarios": {
-        "pillars": ["Financial Modelling and Planning", "Performance Monitoring"],
-        "models": ["Scenario Comparison (M9)"],
-        "datasets": ["alternative_scenarios.csv"],
-    },
-    "list_land_bank_and_investors": {
-        "pillars": ["Business Development", "Operational Efficiency"],
-        "models": ["Land Bank & Investor Pipeline"],
-        "datasets": ["land_bank.csv", "investor_requests.csv", "estates.csv"],
-    },
-    "get_framework_registry": {
-        "pillars": ["Performance Monitoring", "Operational Efficiency"],
-        "models": ["Model Readiness Registry", "Agent Service Mapping"],
-        "datasets": ["agents_registry.yaml", "parameters.yaml"],
-    },
-    "run_data_validation": {
-        "pillars": ["Operational Efficiency", "Performance Monitoring"],
-        "models": ["Data Completeness & Range Rules"],
-        "datasets": ["estates.csv", "demand.csv", "sources.csv", "routes.csv", "tariffs.csv"],
-    },
-    "run_water_source_pipeline": {
-        "pillars": ["Financial Modelling and Planning", "Cost Optimization", "Revenue Augmentation"],
-        "models": ["Demand Forecast", "Source Availability", "GIS & Elevation", "CAPEX & OPEX", "Revenue Recovery", "Scenario Ranking"],
-        "datasets": ["estates.csv", "demand.csv", "sources.csv", "routes.csv", "tariffs.csv", "alternative_scenarios.csv"],
-    },
-    "run_whatif_analysis": {
-        "pillars": ["Financial Modelling and Planning", "Revenue Augmentation"],
-        "models": ["Demand / Tariff Override", "Revenue Recovery", "Scenario Re-Ranking"],
-        "datasets": ["tariffs.csv", "demand.csv", "alternative_scenarios.csv"],
-    },
-    "run_investor_facilitation": {
-        "pillars": ["Business Development", "Operational Efficiency"],
-        "models": ["Land Suitability Check", "Live Water Source Check", "Incremental CAPEX"],
-        "datasets": ["land_bank.csv", "estates.csv", "demand.csv", "sources.csv"],
-    },
-    "run_revenue_agent": {
-        "pillars": ["Revenue Augmentation", "Performance Monitoring"],
-        "models": ["Revenue & Cost Recovery", "Asset Utilisation Check"],
-        "datasets": ["billing_collections.csv", "estates.csv"],
-    },
-    "run_project_monitoring_agent": {
-        "pillars": ["Performance Monitoring", "Cost Optimization"],
-        "models": ["Schedule Variance Rules", "CAPEX Overrun Check"],
-        "datasets": ["project_progress.csv", "estates.csv"],
-    },
-    # ADDED new deck/calculator tools
-    "get_deck_knowledge": {
-        "pillars": ["Financial Modelling and Planning", "Operational Efficiency"],
-        "models": ["Deck Slide Search"],
-        "datasets": ["deck_narrative.json"],
-    },
-    "get_reuse_model_comparison": {
-        "pillars": ["Financial Modelling and Planning", "Cost Optimization"],
-        "models": ["Reuse Types A-D Comparison"],
-        "datasets": ["deck_reuse_types.csv", "deck_type4_blend.csv"],
-    },
-    "get_desalination_scenarios": {
-        "pillars": ["Financial Modelling and Planning", "Business Development"],
-        "models": ["Desalination Viability (Scenarios A-D)"],
-        "datasets": ["deck_desal_scenarios.csv", "deck_desal_assumptions.csv"],
-    },
-    "get_stp_conveyance_plan": {
-        "pillars": ["Cost Optimization", "Financial Modelling and Planning"],
-        "models": ["Type 1 STP Conveyance & Revenue"],
-        "datasets": ["deck_stp_conveyance.csv", "deck_stp_revenue.csv"],
-    },
-    "get_cetp_economics": {
-        "pillars": ["Financial Modelling and Planning", "Revenue Augmentation"],
-        "models": ["CETP Cost & TWW Offtake Model"],
-        "datasets": ["deck_cetp_assumptions.csv", "deck_cetp_economics.csv", "deck_cetp_finance_impact.csv"],
-    },
-    "get_business_models": {
-        "pillars": ["Financial Modelling and Planning", "Business Development"],
-        "models": ["HAM 40/60 & PPP Structuring"],
-        "datasets": ["deck_business_models.csv", "deck_ham_structure.csv"],
-    },
-    "get_case_studies": {
-        "pillars": ["Business Development", "Operational Efficiency"],
-        "models": ["National Reuse Benchmarks"],
-        "datasets": ["deck_case_studies.csv"],
-    },
-    "get_surface_water_constraints": {
-        "pillars": ["Operational Efficiency", "Cost Optimization"],
-        "models": ["Surface Source & Policy Constraints"],
-        "datasets": ["deck_surface_sources.csv", "deck_surface_constraints.csv"],
-    },
-    "get_deck_demand_projection": {
-        "pillars": ["Business Development", "Financial Modelling and Planning"],
-        "models": ["Deck 2040 Demand & GVA Outlook"],
-        "datasets": ["deck_demand.csv", "deck_growth_outlook.csv"],
-    },
-    "calculate_opex_with_adjustments": {
-        "pillars": ["Cost Optimization", "Financial Modelling and Planning"],
-        "models": ["GIS Distance (M3)", "Elevation & Energy (M4)", "CAPEX & OPEX (M5, M6)"],
-        "datasets": ["deck_opex_adjustment_rules.csv", "parameters.yaml"],
-    },
-    "calculate_breakeven": {
-        "pillars": ["Financial Modelling and Planning", "Revenue Augmentation"],
-        "models": ["Revenue & Payback Calculator (M7)"],
-        "datasets": ["tariffs.csv", "parameters.yaml"],
-    },
-    "reconcile_deck_vs_csv": {
-        "pillars": ["Performance Monitoring", "Operational Efficiency"],
-        "models": ["Cross-Source Reconciliation"],
-        "datasets": ["deck_demand.csv", "demand.csv", "deck_surface_sources.csv", "sources.csv"],
-    },
-    "get_source_ref": {
-        "pillars": ["Performance Monitoring"],
-        "models": ["Row-Level Source Drill-Down"],
-        "datasets": ["data/*.csv", "data/deck/*.csv"],
-    },
-    "search_faq_bank": {
-        "pillars": ["Business Development", "Operational Efficiency", "Financial Modelling and Planning"],
-        "models": ["Verified FAQ & Slide Knowledge Base"],
-        "datasets": ["FAQ_BANK.csv", "deck_narrative.json"],
-    },
-    "search_all_data_sources": {
-        "pillars": ["Operational Efficiency", "Performance Monitoring", "Financial Modelling and Planning"],
-        "models": ["Cross-Source Dataset Search (data/ + data/deck/)"],
-        "datasets": ["data/*.csv", "data/deck/*.csv", "deck_narrative.json"],
-    },
-    "query_ap_water_scenario": {
-        "pillars": ["Operational Efficiency", "Financial Modelling and Planning"],
-        "models": ["AP Water Ecosystem & Verified Official Statistics"],
-        "datasets": ["ap_water_scenario.csv", "ap_water_faqs.csv"],
-    },
-    "analyze_dataset_metrics": {
-        "pillars": ["Performance Monitoring", "Financial Modelling and Planning", "Cost Optimization"],
-        "models": ["Dynamic Dataset Aggregation & Ranking"],
-        "datasets": ["data/*.csv", "data/deck/*.csv"],
-    },
-    "cross_dataset_estate_profile": {
-        "pillars": ["Business Development", "Operational Efficiency", "Revenue Augmentation", "Performance Monitoring"],
-        "models": ["360-Degree Cross-Dataset Estate Join"],
-        "datasets": ["estates.csv", "demand.csv", "routes.csv", "groundwater_quality.csv", "land_bank.csv", "billing_collections.csv", "project_progress.csv"],
-    },
-}
+TOOL_DECISION_FLOW = TOOL_REGISTRY
 
 # CHANGED: Directive advisory prompt (no permission-seeking, uses deck + CSVs, cites ref_ids)
 SYSTEM_PROMPT = """You are a senior water-infrastructure and industrial-planning decision analyst. You turn APIIC service data and the 48-slide KPMG deck into a decision-ready brief.
@@ -828,20 +662,11 @@ def _format_source_links(refs: list[dict[str, Any]], max_links: int = 6) -> str:
     return "\n".join(f"- {lnk}" for lnk in links) if links else "- No external row references attached."
 
 
-def _build_decision_flow(tool_names: list[str]) -> dict[str, list[str]]:
-    pillars, models, datasets = [], [], []
-    for name in tool_names:
-        meta = TOOL_DECISION_FLOW.get(name, {})
-        for p in meta.get("pillars", []):
-            if p not in pillars:
-                pillars.append(p)
-        for m in meta.get("models", []):
-            if m not in models:
-                models.append(m)
-        for d in meta.get("datasets", []):
-            if d not in datasets:
-                datasets.append(d)
-    return {"datasets": datasets, "pillars": pillars, "models": models}
+def _build_decision_flow(tool_names: list[str]) -> dict[str, Any]:
+    return build_decision_flow(
+        question="",
+        tool_calls=[{"tool": n, "args": {}} for n in tool_names],
+    )
 
 
 def _inline_ref(refs: list[dict[str, Any]], idx: int = 0, label: str | None = None) -> str:  # ADDED
@@ -1504,6 +1329,14 @@ class LLMOrchestrator:
             # Validation metadata is stored internally; never expose raw warning banners to officials
             res["answer"] = repaired
             res["validation"] = val
+        res["decision_flow"] = build_decision_flow(
+            question=question,
+            tool_calls=res.get("tool_calls") or [],
+            raw_outputs=[res["raw_result"]] if res.get("raw_result") is not None else [],
+            calculations=res.get("calculations") or [],
+            source_refs=res.get("source_refs") or [],
+            mode=res.get("mode", ""),
+        )
         return res
 
     def _direct_fallback_impl(self, question: str) -> dict[str, Any]:
@@ -1512,7 +1345,7 @@ class LLMOrchestrator:
                 "mode": "scope_guard",
                 "answer": OUT_OF_SCOPE_MESSAGE,
                 "tool_calls": [],
-                "decision_flow": {"datasets": [], "pillars": [], "models": []},
+                "decision_flow": build_decision_flow(question, mode="scope_guard"),
                 "source_refs": [],
                 "calculations": [],
                 "raw_result": None,
@@ -2463,7 +2296,7 @@ class LLMOrchestrator:
                 "mode": "scope_guard",
                 "answer": OUT_OF_SCOPE_MESSAGE,
                 "tool_calls": [],
-                "decision_flow": {"datasets": [], "pillars": [], "models": []},
+                "decision_flow": build_decision_flow(question, mode="scope_guard"),
                 "source_refs": [],
                 "calculations": [],
                 "raw_result": None,
@@ -2580,12 +2413,22 @@ class LLMOrchestrator:
                     all_refs = fb.get("source_refs") or all_refs
                     calcs = fb.get("calculations") or calcs
                     val = fb.get("validation") or val
+                    tool_calls_trace = fb.get("tool_calls") or tool_calls_trace
+                    if fb.get("raw_result") is not None:
+                        raw_tool_outputs = [fb["raw_result"]]
 
             return {
                 "mode": f"openai:{model_name}",
                 "answer": answer_text,
                 "tool_calls": tool_calls_trace,
-                "decision_flow": _build_decision_flow(tools_used_names),
+                "decision_flow": build_decision_flow(
+                    question=question,
+                    tool_calls=tool_calls_trace,
+                    raw_outputs=raw_tool_outputs,
+                    calculations=calcs,
+                    source_refs=all_refs,
+                    mode=f"openai:{model_name}",
+                ),
                 "source_refs": all_refs,
                 "calculations": calcs,
                 "validation": val,

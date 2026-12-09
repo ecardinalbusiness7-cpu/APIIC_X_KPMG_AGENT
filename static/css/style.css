@@ -1799,6 +1799,252 @@ a.pill-action-btn {
   flex-shrink: 0;
 }
 
+/* Redesigned "How this was derived" Panel */
+.derived-panel {
+  margin-top: 12px;
+  padding: 12px;
+  background: #f8fcff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.derived-pillars-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pillar-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-light);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.pillar-pill.is-active {
+  background: var(--coral-blue);
+  border-color: var(--coral-blue);
+  color: var(--white);
+}
+.pillar-pill.is-inactive {
+  background: var(--white);
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+.derived-status-note {
+  font-size: 0.8rem;
+  color: var(--navy);
+  background: var(--coral-blue-tint);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.derived-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.derived-section-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--navy);
+}
+.flow-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 6px;
+}
+.flow-node {
+  flex: 1 1 120px;
+  min-width: 110px;
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 7px 9px;
+}
+.flow-node-label {
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.flow-node-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.flow-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--coral-blue);
+  font-size: 0.9rem;
+  padding: 0 2px;
+}
+.pillar-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pillar-card {
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pillar-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pillar-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--white);
+  font-size: 0.74rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.pillar-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+.pillar-explain {
+  font-size: 0.8rem;
+  color: #1e3554;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  line-height: 1.4;
+}
+.nested-models-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 10px;
+  border-left: 2px solid var(--coral-blue);
+}
+.model-card {
+  background: #fbfdff;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.model-card.is-failed {
+  border-color: #e57373;
+  background: #fff8f8;
+}
+.model-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.model-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+.model-type-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--coral-blue-tint);
+  color: var(--coral-blue-hover);
+  border: 1px solid var(--border-light);
+}
+.model-failed-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: #fdecea;
+  color: #b71c1c;
+}
+.model-meta-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: #1e3554;
+}
+.meta-k {
+  font-weight: 700;
+  color: var(--navy);
+}
+.meta-v {
+  color: #1e3554;
+}
+.model-tags-row, .linked-models-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.76rem;
+}
+.chip-tool {
+  background: #eef6fc;
+  border: 1px solid #cce3f5;
+}
+.chip-dataset {
+  background: #f1f5f9;
+  border: 1px solid #dbe4ee;
+}
+.trace-details {
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  background: var(--white);
+  padding: 6px 10px;
+}
+.trace-summary {
+  cursor: pointer;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+.trace-details[open] .trace-summary {
+  margin-bottom: 6px;
+}
+.trace-box {
+  margin: 0;
+}
+@media (max-width: 720px) {
+  .flow-strip {
+    flex-direction: column;
+  }
+  .flow-node {
+    min-width: 0;
+  }
+  .flow-arrow {
+    transform: rotate(90deg);
+    padding: 2px 0;
+  }
+  .nested-models-list {
+    padding-left: 6px;
+  }
+}
+
 /* Framework overview page */
 .main-shell > .fw { width: 100%; max-width: 1120px; height: 100%; overflow-y: auto; background: #fff; color: #0f274d; font-size: 16px; line-height: 1.6; }
 .fw-wrap { max-width: 1040px; margin: 0 auto; padding: 0 32px; }

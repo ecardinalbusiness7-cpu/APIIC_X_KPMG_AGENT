@@ -168,25 +168,114 @@ function renderMarkdownHtml(rawText, msgId, sourceRefs = []) {
   return container.innerHTML;
 }
 
+const FIXED_PILLARS = [
+  "Business Development",
+  "Revenue Augmentation",
+  "Cost Optimization",
+  "Financial Modelling and Planning",
+  "Operational Efficiency",
+  "Performance Monitoring"
+];
+
 function renderFlowCards(flow) {
-  if (!flow || (!flow.datasets?.length && !flow.pillars?.length && !flow.models?.length)) return "";
-  const makeChips = arr => (arr || []).map(x => `<span class="flow-chip">${escapeHtml(x)}</span>`).join("");
-  return `
-    <div class="flow-container">
-      <div class="flow-card">
-        <div class="flow-card-label">1. Datasets Used</div>
-        <div class="flow-chips">${makeChips(flow.datasets)}</div>
-      </div>
-      <div class="flow-card">
-        <div class="flow-card-label">2. Business Pillar</div>
-        <div class="flow-chips">${makeChips(flow.pillars)}</div>
-      </div>
-      <div class="flow-card">
-        <div class="flow-card-label">3. Models Selected</div>
-        <div class="flow-chips">${makeChips(flow.models)}</div>
-      </div>
+  if (!flow) return "";
+  const allPillars = Array.isArray(flow.all_pillars) && flow.all_pillars.length ? flow.all_pillars : FIXED_PILLARS;
+  const activeSet = new Set(flow.pillars || []);
+  const makeChips = (arr, cls = "flow-chip") => (arr || []).map(x => `<span class="${cls}">${escapeHtml(x)}</span>`).join("");
+
+  // Compact 6-pillar row
+  const pillarRowHtml = `
+    <div class="derived-pillars-row" aria-label="Business pillars">
+      ${allPillars.map(p => {
+        const active = activeSet.has(p);
+        return `<span class="pillar-pill ${active ? "is-active" : "is-inactive"}">${escapeHtml(p)}</span>`;
+      }).join("")}
     </div>
   `;
+
+  const statusHtml = flow.status_note
+    ? `<div class="derived-status-note">${escapeHtml(flow.status_note)}</div>`
+    : "";
+
+  // A. Flow strip: Question -> Pillar(s) -> Model(s) -> Tool(s) -> Dataset(s) -> Answer
+  const strip = flow.flow_strip || {};
+  const stripSteps = [
+    { label: "Question", items: strip.question ? [strip.question] : [] },
+    { label: "Pillar(s)", items: strip.pillars || [] },
+    { label: "Model(s)", items: strip.models || [] },
+    { label: "Tool(s)", items: strip.tools || [] },
+    { label: "Dataset(s)", items: strip.datasets || [] },
+    { label: "Answer", items: strip.answer_summary ? [strip.answer_summary] : [] }
+  ].filter(s => s.items.length > 0);
+
+  const flowStripHtml = stripSteps.length ? `
+    <div class="derived-section">
+      <div class="derived-section-title">A. Execution Flow</div>
+      <div class="flow-strip">
+        ${stripSteps.map((step, idx) => `
+          <div class="flow-node">
+            <div class="flow-node-label">${escapeHtml(step.label)}</div>
+            <div class="flow-node-items">${makeChips(step.items)}</div>
+          </div>
+          ${idx < stripSteps.length - 1 ? '<div class="flow-arrow" aria-hidden="true">&#8594;</div>' : ""}
+        `).join("")}
+      </div>
+    </div>
+  ` : "";
+
+  // B. Numbered Pillar cards + C. Nested Model cards
+  const pillarCards = Array.isArray(flow.pillar_cards) ? flow.pillar_cards : [];
+  const pillarsHtml = pillarCards.length ? `
+    <div class="derived-section">
+      <div class="derived-section-title">B. Business Pillars &amp; C. Models Applied</div>
+      <div class="pillar-cards-list">
+        ${pillarCards.map(p => {
+          const modelsHtml = (p.models || []).map(m => `
+            <div class="model-card ${m.failed ? "is-failed" : ""}">
+              <div class="model-card-header">
+                <span class="model-name">${escapeHtml(m.name)}</span>
+                <span class="model-type-badge">${escapeHtml(m.type)}</span>
+                ${m.failed ? '<span class="model-failed-badge">Failed</span>' : ""}
+              </div>
+              <div class="model-meta-grid">
+                <div class="model-meta-row"><span class="meta-k">Why chosen:</span> <span class="meta-v">${escapeHtml(m.why)}</span></div>
+                <div class="model-meta-row"><span class="meta-k">Inputs:</span> <span class="meta-v">${escapeHtml(m.inputs)}</span></div>
+                <div class="model-meta-row"><span class="meta-k">Method:</span> <span class="meta-v">${escapeHtml(m.method)}</span></div>
+                <div class="model-meta-row"><span class="meta-k">Output:</span> <span class="meta-v">${escapeHtml(m.output)}</span></div>
+                <div class="model-meta-row"><span class="meta-k">Key assumptions:</span> <span class="meta-v">${escapeHtml(m.assumptions || "Not available.")}</span></div>
+                ${m.sequence ? `<div class="model-meta-row"><span class="meta-k">Sequence:</span> <span class="meta-v">${escapeHtml(m.sequence)}</span></div>` : ""}
+              </div>
+              <div class="model-tags-row">
+                <span class="meta-k">Tools:</span> ${makeChips(m.tools, "flow-chip chip-tool")}
+                <span class="meta-k">Datasets:</span> ${makeChips(m.datasets, "flow-chip chip-dataset")}
+              </div>
+            </div>
+          `).join("");
+
+          const linkedHtml = (p.linked_models && p.linked_models.length)
+            ? `<div class="linked-models-row"><span class="meta-k">Also linked to:</span> ${makeChips(p.linked_models)}</div>`
+            : "";
+
+          return `
+            <div class="pillar-card">
+              <div class="pillar-card-head">
+                <span class="pillar-num">${escapeHtml(String(p.number))}</span>
+                <span class="pillar-title">${escapeHtml(p.name)}</span>
+              </div>
+              <div class="pillar-explain">
+                <div><span class="meta-k">Why chosen:</span> ${escapeHtml(p.why)}</div>
+                <div><span class="meta-k">How applied:</span> ${escapeHtml(p.how)}</div>
+              </div>
+              ${modelsHtml ? `<div class="nested-models-list">${modelsHtml}</div>` : ""}
+              ${linkedHtml}
+            </div>
+          `;
+        }).join("")}
+      </div>
+    </div>
+  ` : "";
+
+  return pillarRowHtml + statusHtml + flowStripHtml + pillarsHtml;
 }
 
 function renderEmptyPrompts() {
@@ -307,7 +396,10 @@ function appendBotMessage(data) {
       </div>
       <div class="derived-panel" id="${derivedId}" hidden>
         ${flowHtml}
-        <div class="trace-box">${toolsJson}</div>
+        <details class="trace-details">
+          <summary class="trace-summary">Technical trace</summary>
+          <pre class="trace-box">${toolsJson}</pre>
+        </details>
       </div>
     </div>
   `;
