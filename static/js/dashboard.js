@@ -2,7 +2,7 @@
 const PRELOADED_PROMPTS = [
   {
     icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>`,
-    prompt: "Which districts in Andhra Pradesh will face a water shortage in 2027, how big is each gap, and what immediate steps can fix it?"
+    prompt: "Is a 50 MLD recycled water plant at Sri City worth building? Show the return, payback and what happens if tariffs fall by 10%."
   },
   {
     icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="16" y2="10"></line><line x1="8" y1="14" x2="12" y2="14"></line></svg>`,
@@ -203,6 +203,7 @@ function renderDerivedContent(data) {
             ${(m.tools && m.tools.length) ? `<div><span class="sub-k">Tools:</span> ${makeChips(m.tools, "flow-chip chip-tool")}</div>` : ""}
             <div><span class="sub-k">Inputs:</span> ${escapeHtml(m.inputs || "Not available")}</div>
             <div><span class="sub-k">Key assumptions:</span> ${escapeHtml(m.assumptions || "Not available")}</div>
+            ${m.output ? `<div><span class="sub-k">Output:</span> ${escapeHtml(m.output)}</div>` : ""}
             ${m.note ? `<div><span class="sub-k">Note:</span> ${escapeHtml(m.note)}</div>` : ""}
           </div>
         </li>

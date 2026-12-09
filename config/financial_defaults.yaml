@@ -1,0 +1,33 @@
+# APIIC Financial Modelling Defaults
+# All default rates below are marked "to be validated by APIIC".
+
+status: "to be validated by APIIC"
+
+rates:
+  discount_rate: 0.10                  # 10.0% nominal discount rate (to be validated by APIIC)
+  real_discount_rate: 0.0476           # ~4.76% real discount rate at 5% inflation (to be validated by APIIC)
+  inflation_rate: 0.05                 # 5.0% annual general inflation (to be validated by APIIC)
+  opex_escalation_rate: 0.05           # 5.0% annual OPEX escalation (to be validated by APIIC)
+  tariff_escalation_rate: 0.05         # 5.0% annual tariff escalation (to be validated by APIIC)
+  corporate_tax_rate: 0.2517           # 25.17% effective corporate tax rate (to be validated by APIIC)
+  loan_interest_rate: 0.095            # 9.5% p.a. term loan interest rate (to be validated by APIIC)
+  loan_tenure_years: 12                # 12-year debt repayment tenure (to be validated by APIIC)
+  debt_share: 0.70                     # 70% debt share (to be validated by APIIC)
+  equity_share: 0.30                   # 30% equity share (to be validated by APIIC)
+  cost_of_equity: 0.14                 # 14.0% cost of equity (to be validated by APIIC)
+  project_life_years: 20               # 20-year asset economic life (to be validated by APIIC)
+  construction_years: 2                # 2-year construction period (to be validated by APIIC)
+  depreciation_rate_slm: 0.05          # 5.0% straight-line depreciation rate (to be validated by APIIC)
+  depreciation_rate_wdv: 0.15          # 15.0% written-down-value depreciation rate (to be validated by APIIC)
+  contingency_pct: 0.10                # 10.0% capital contingency allowance (to be validated by APIIC)
+  working_capital_days: 45             # 45 days working capital cycle (to be validated by APIIC)
+  late_payment_penalty_annual: 0.18    # 18.0% p.a. late payment interest (to be validated by APIIC)
+  price_elasticity_of_demand: -0.25    # -0.25 industrial water demand elasticity (to be validated by APIIC)
+  social_discount_rate: 0.08           # 8.0% social discount rate (to be validated by APIIC)
+  shadow_wage_factor: 0.85             # 0.85 shadow wage conversion factor (to be validated by APIIC)
+  economic_multiplier: 2.50            # 2.5x industrial output multiplier (to be validated by APIIC)
+  unserved_water_cost_rs_per_kl: 150.0 # Rs 150/kL emergency tanker benchmark (to be validated by APIIC)
+  carbon_price_rs_per_tonne: 2000.0    # Rs 2,000/tCO2e shadow carbon price (to be validated by APIIC)
+  co2_kg_per_kwh: 0.716                # 0.716 kg CO2/kWh grid emission factor (to be validated by APIIC)
+  monte_carlo_seed: 42                 # Fixed PRNG seed for repeatable simulations (to be validated by APIIC)
+  monte_carlo_trials: 1000             # Number of Monte Carlo simulation trials (to be validated by APIIC)

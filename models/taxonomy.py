@@ -255,6 +255,20 @@ MODELS_REGISTRY: dict[str, dict[str, Any]] = {
     },
 }
 
+from models.financial_suite import FINANCIAL_MODELS_REGISTRY as _FM_REG
+for _fid, _fmeta in _FM_REG.items():
+    MODELS_REGISTRY[_fid] = {
+        "name": f"{_fid} {_fmeta['name']}",
+        "short_name": _fid,
+        "type": _fmeta["model_type"],
+        "pillars": [p for p in _fmeta["pillars"] if p in BUSINESS_PILLARS],
+        "execution_mode": "computed",
+        "feeds": [],
+        "receives_from": [],
+        "why_chosen": f"needed for {_fmeta['category'].lower()} evaluation",
+        "what_it_did": _fmeta["method"].lower(),
+    }
+
 
 TOOL_REGISTRY: dict[str, dict[str, Any]] = {
     "get_district_water_summary": {
@@ -464,6 +478,18 @@ TOOL_REGISTRY: dict[str, dict[str, Any]] = {
         "datasets": ["estates.csv", "demand.csv", "routes.csv", "groundwater_quality.csv", "land_bank.csv", "billing_collections.csv", "project_progress.csv"],
         "execution_mode": "computed",
     },
+    "run_financial_model": {
+        "pillars": [],
+        "models": [],
+        "datasets": ["config/financial_defaults.yaml", "estates.csv", "demand.csv", "tariffs.csv", "deck_stp_conveyance.csv"],
+        "execution_mode": "computed",
+    },
+    "run_financial_chain": {
+        "pillars": [],
+        "models": [],
+        "datasets": ["config/financial_defaults.yaml", "estates.csv", "demand.csv", "tariffs.csv", "deck_stp_conveyance.csv"],
+        "execution_mode": "computed",
+    },
 }
 
 
@@ -520,6 +546,10 @@ def _extract_assumptions_list(raw_outputs: list[Any], calculations: list[dict[st
             elif isinstance(a, list):
                 for x in a[:4]:
                     items.append(str(x))
+            au = raw_out.get("assumptions_used")
+            if isinstance(au, dict):
+                for k, v in list(au.items())[:8]:
+                    items.append(f"{k}: {v}")
     if not items and calculations:
         for c in calculations:
             for inp in c.get("inputs", []):
@@ -649,6 +679,17 @@ def _extract_step5_recommendations(
                 20,
             ))
             return recs
+        if "final_outputs" in raw_out and isinstance(raw_out["final_outputs"], dict):
+            fo = raw_out["final_outputs"]
+            npv = fo.get("npv_cr")
+            irr = fo.get("irr_pct")
+            pb = fo.get("discounted_payback_years") or fo.get("payback_years")
+            if npv is not None:
+                recs.append(cap_words(
+                    f"Financial evaluation shows NPV ₹{npv} Cr, IRR {irr}%, and payback {pb} years.",
+                    20,
+                ))
+                return recs
         if "districts_with_deficit_count" in raw_out:
             recs.append(cap_words(
                 f"Address water deficits across {raw_out['districts_with_deficit_count']} priority districts with targeted supply additions.",
@@ -801,6 +842,45 @@ def build_decision_flow(
         tool_pillars = [p for p in meta.get("pillars", []) if p in BUSINESS_PILLARS]
         arg_summary = ", ".join(f"{k.replace('_', ' ')}: {v}" for k, v in args.items() if v not in (None, "", [], {})) or "Default scope"
 
+        dynamic_fm_entries: list[dict[str, Any]] = []
+        if tname == "run_financial_chain" and isinstance(raw_out, dict):
+            for em in raw_out.get("executed_models") or []:
+                fid = em.get("id")
+                if fid in MODELS_REGISTRY:
+                    dynamic_fm_entries.append((fid, em))
+        elif tname == "run_financial_model" and isinstance(raw_out, dict) and raw_out.get("status") == "ok":
+            fid = raw_out.get("model_id")
+            if fid in MODELS_REGISTRY:
+                dynamic_fm_entries.append((fid, {
+                    "id": fid,
+                    "name": raw_out.get("name", MODELS_REGISTRY[fid]["name"]),
+                    "inputs": raw_out.get("inputs_used", {}),
+                    "assumptions": raw_out.get("assumptions_used", {}),
+                    "output_summary": ", ".join(f"{k}={v}" for k, v in raw_out.items() if k not in ("model_id", "name", "category", "level", "pillars", "model_type", "method", "status", "assumptions_used", "inputs_used") and not isinstance(v, (list, dict)))[:120],
+                }))
+
+        for fid, em in dynamic_fm_entries:
+            mdef = MODELS_REGISTRY[fid]
+            inp_str = ", ".join(f"{k}: {v}" for k, v in (em.get("inputs") or {}).items()) or arg_summary
+            ass_str = "; ".join(f"{k}: {v}" for k, v in (em.get("assumptions") or {}).items()) or assump_summary
+            model_execs[fid] = {
+                "id": fid,
+                "name": mdef["name"],
+                "type": mdef["type"],
+                "why_chosen": mdef["why_chosen"],
+                "what_it_did": mdef["what_it_did"],
+                "is_precomputed": False,
+                "pillars": [p for p in mdef["pillars"] if p in BUSINESS_PILLARS],
+                "tools": [tname],
+                "inputs": inp_str,
+                "assumptions": ass_str,
+                "output_summary": em.get("output_summary", ""),
+                "failed": False,
+                "error": "",
+                "feeds": [],
+                "receives_from": [],
+            }
+
         for mid in meta["models"]:
             mdef = MODELS_REGISTRY[mid]
             scoped_pillars = [p for p in mdef["pillars"] if p in tool_pillars] or tool_pillars
@@ -873,10 +953,16 @@ def build_decision_flow(
             "tools": me["tools"],
             "inputs": "Not available" if me["failed"] else me["inputs"],
             "assumptions": me["assumptions"],
+            "output": me.get("output_summary", ""),
             "note": "Retrieved stored results" if me["is_precomputed"] and not me["failed"] else ("Execution failed" if me["failed"] else ""),
         })
 
     seq_text = _build_model_sequence(model_execs)
+    if not seq_text:
+        for ro in raw_outputs:
+            if isinstance(ro, dict) and ro.get("chain_sequence"):
+                seq_text = "; ".join(str(s) for s in ro["chain_sequence"][:4])
+                break
     scenarios = _extract_scenarios(raw_outputs)
     step5_recs = _extract_step5_recommendations(raw_outputs, answer, failed_tools, succeeded_tools)
 

@@ -32,3 +32,9 @@ def load_agents_registry(config_path: Path | None = None) -> dict[str, Any]:
     path = config_path or (CONFIG_DIR / "agents_registry.yaml")
     with open(path, "r", encoding="utf-8") as f:
         return yaml.safe_load(f)
+
+
+def load_financial_defaults(config_path: Path | None = None) -> dict[str, Any]:
+    path = config_path or (CONFIG_DIR / "financial_defaults.yaml")
+    with open(path, "r", encoding="utf-8") as f:
+        return yaml.safe_load(f)
