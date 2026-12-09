@@ -1336,6 +1336,7 @@ class LLMOrchestrator:
             calculations=res.get("calculations") or [],
             source_refs=res.get("source_refs") or [],
             mode=res.get("mode", ""),
+            answer=res.get("answer", ""),
         )
         return res
 
@@ -2428,6 +2429,7 @@ class LLMOrchestrator:
                     calculations=calcs,
                     source_refs=all_refs,
                     mode=f"openai:{model_name}",
+                    answer=answer_text,
                 ),
                 "source_refs": all_refs,
                 "calculations": calcs,

@@ -32,6 +32,8 @@ const sendBtn = document.getElementById("send-btn");
 const llmModeToggle = document.getElementById("llm-mode-toggle");
 const aiModeLabel = document.getElementById("ai-mode-label");
 window.__MSG_CALCS = {};
+window.__MSG_DERIVATIONS = {};
+window.__CURRENT_DERIVED_ID = null;
 window.__LAST_CALC_NAV = null;
 
 function escapeHtml(str) {
@@ -168,114 +170,189 @@ function renderMarkdownHtml(rawText, msgId, sourceRefs = []) {
   return container.innerHTML;
 }
 
-const FIXED_PILLARS = [
-  "Business Development",
-  "Revenue Augmentation",
-  "Cost Optimization",
-  "Financial Modelling and Planning",
-  "Operational Efficiency",
-  "Performance Monitoring"
-];
-
-function renderFlowCards(flow) {
-  if (!flow) return "";
-  const allPillars = Array.isArray(flow.all_pillars) && flow.all_pillars.length ? flow.all_pillars : FIXED_PILLARS;
-  const activeSet = new Set(flow.pillars || []);
+function renderDerivedContent(data) {
+  const flow = (data && data.decision_flow) || {};
+  const st = flow.steps || {};
+  const basis = flow.basis_of_selection || {};
   const makeChips = (arr, cls = "flow-chip") => (arr || []).map(x => `<span class="${cls}">${escapeHtml(x)}</span>`).join("");
 
-  // Compact 6-pillar row
-  const pillarRowHtml = `
-    <div class="derived-pillars-row" aria-label="Business pillars">
-      ${allPillars.map(p => {
-        const active = activeSet.has(p);
-        return `<span class="pillar-pill ${active ? "is-active" : "is-inactive"}">${escapeHtml(p)}</span>`;
-      }).join("")}
+  const s1 = st.step1_receive || {};
+  const s2 = st.step2_check || {};
+  const s3 = st.step3_identify || {};
+  const s4 = st.step4_analyse || {};
+  const s5 = Array.isArray(st.step5_recommend) ? st.step5_recommend : [];
+  const s6 = st.step6_review || {};
+
+  const s1Datasets = (s1.datasets && s1.datasets.length)
+    ? `<div class="vstep-chips">${makeChips(s1.datasets, "flow-chip chip-dataset")}</div>`
+    : `<span>Not available</span>`;
+
+  const s3PillarsHtml = (s3.pillars && s3.pillars.length)
+    ? `<ol class="vstep-ol">${s3.pillars.map(p => `<li><strong>${escapeHtml(p)}</strong></li>`).join("")}</ol>`
+    : `<div class="vstep-text">Not available</div>`;
+
+  const s3ModelsHtml = (s3.models && s3.models.length)
+    ? `<ol class="vstep-ol">${s3.models.map(m => `<li><strong>${escapeHtml(m.name)}</strong> (${escapeHtml(m.type)})</li>`).join("")}</ol>`
+    : `<div class="vstep-text">Not available</div>`;
+
+  const s4ModelsHtml = (s4.models && s4.models.length)
+    ? `<ol class="vstep-ol">${s4.models.map(m => `
+        <li>
+          <strong>${escapeHtml(m.name)}</strong>
+          <div class="vstep-sublist">
+            ${(m.tools && m.tools.length) ? `<div><span class="sub-k">Tools:</span> ${makeChips(m.tools, "flow-chip chip-tool")}</div>` : ""}
+            <div><span class="sub-k">Inputs:</span> ${escapeHtml(m.inputs || "Not available")}</div>
+            <div><span class="sub-k">Key assumptions:</span> ${escapeHtml(m.assumptions || "Not available")}</div>
+            ${m.note ? `<div><span class="sub-k">Note:</span> ${escapeHtml(m.note)}</div>` : ""}
+          </div>
+        </li>
+      `).join("")}</ol>`
+    : `<div class="vstep-text">Not available</div>`;
+
+  const s4SeqHtml = s4.sequence ? `<div class="vstep-subline"><span class="sub-k">Model sequence:</span> ${escapeHtml(s4.sequence)}</div>` : "";
+  const s4ScenHtml = (s4.scenarios && s4.scenarios.length)
+    ? `<div class="vstep-subline"><span class="sub-k">Scenarios compared:</span> ${escapeHtml(s4.scenarios.join(", "))}</div>`
+    : "";
+
+  const s5Html = s5.length
+    ? `<ol class="vstep-ol">${s5.map(r => `<li>${escapeHtml(r)}</li>`).join("")}</ol>`
+    : `<div class="vstep-text">Not available</div>`;
+
+  const s6AssumpHtml = (s6.assumptions && s6.assumptions.length && s6.assumptions[0] !== "Not available")
+    ? `<ol class="vstep-ol">${s6.assumptions.map(a => `<li>${escapeHtml(a)}</li>`).join("")}</ol>`
+    : `<span>Not available</span>`;
+
+  const steps = [
+    {
+      title: "1. Receive Information",
+      body: `
+        <div class="vstep-sub">
+          <div><span class="sub-k">Request:</span> ${escapeHtml(s1.request || "Not available")}</div>
+          <div><span class="sub-k">Parameters:</span> ${escapeHtml(s1.parameters || "Not available")}</div>
+          <div><span class="sub-k">Datasets:</span> ${s1Datasets}</div>
+        </div>
+      `
+    },
+    {
+      title: "2. Check the Data",
+      body: `
+        <div class="vstep-sub">
+          <div><span class="sub-k">Availability:</span> ${escapeHtml(s2.availability || "Not available")}</div>
+          <div><span class="sub-k">Flagged values:</span> ${escapeHtml(s2.flagged || "No data check recorded")}</div>
+        </div>
+      `
+    },
+    {
+      title: "3. Identify the Decision and Models",
+      body: `
+        <div class="vstep-sub">
+          <div class="sub-k">Business Pillars</div>
+          ${s3PillarsHtml}
+          <div class="sub-k" style="margin-top:6px;">Models Selected</div>
+          ${s3ModelsHtml}
+        </div>
+      `
+    },
+    {
+      title: "4. Analyse Options",
+      body: `
+        <div class="vstep-sub">
+          ${s4ModelsHtml}
+          ${s4SeqHtml}
+          ${s4ScenHtml}
+        </div>
+      `
+    },
+    {
+      title: "5. Generate Recommendations",
+      body: `<div class="vstep-sub">${s5Html}</div>`
+    },
+    {
+      title: "6. Review and Update",
+      body: `
+        <div class="vstep-sub">
+          <div class="vstep-text">${escapeHtml(s6.fixed_note || "Results and assumptions are for review by authorised APIIC officials. Final decisions rest with them.")}</div>
+          <div style="margin-top:5px;"><span class="sub-k">Assumptions to validate:</span> ${s6AssumpHtml}</div>
+        </div>
+      `
+    }
+  ];
+
+  const flowHtml = `
+    <div class="vflow-vertical">
+      ${steps.map((stItem, idx) => `
+        <div class="vstep-card">
+          <div class="vstep-heading"><strong>${escapeHtml(stItem.title)}</strong></div>
+          ${stItem.body}
+        </div>
+        ${idx < steps.length - 1 ? '<div class="vstep-arrow" aria-hidden="true">&#8595;</div>' : ""}
+      `).join("")}
     </div>
   `;
 
-  const statusHtml = flow.status_note
-    ? `<div class="derived-status-note">${escapeHtml(flow.status_note)}</div>`
-    : "";
+  const renderBasisItems = (arr) => (arr || []).map(item => {
+    if (typeof item === "string") return `<li>${escapeHtml(item)}</li>`;
+    return `<li><strong>${escapeHtml(item.name)}</strong>: ${escapeHtml(item.reason)}</li>`;
+  }).join("");
 
-  // A. Flow strip: Question -> Pillar(s) -> Model(s) -> Tool(s) -> Dataset(s) -> Answer
-  const strip = flow.flow_strip || {};
-  const stripSteps = [
-    { label: "Question", items: strip.question ? [strip.question] : [] },
-    { label: "Pillar(s)", items: strip.pillars || [] },
-    { label: "Model(s)", items: strip.models || [] },
-    { label: "Tool(s)", items: strip.tools || [] },
-    { label: "Dataset(s)", items: strip.datasets || [] },
-    { label: "Answer", items: strip.answer_summary ? [strip.answer_summary] : [] }
-  ].filter(s => s.items.length > 0);
+  const basisPillarsHtml = renderBasisItems(basis.pillars);
+  const basisModelsHtml = renderBasisItems(basis.models);
 
-  const flowStripHtml = stripSteps.length ? `
-    <div class="derived-section">
-      <div class="derived-section-title">A. Execution Flow</div>
-      <div class="flow-strip">
-        ${stripSteps.map((step, idx) => `
-          <div class="flow-node">
-            <div class="flow-node-label">${escapeHtml(step.label)}</div>
-            <div class="flow-node-items">${makeChips(step.items)}</div>
-          </div>
-          ${idx < stripSteps.length - 1 ? '<div class="flow-arrow" aria-hidden="true">&#8594;</div>' : ""}
-        `).join("")}
-      </div>
+  const basisHtml = (basisPillarsHtml || basisModelsHtml) ? `
+    <div class="rationale-box">
+      <div class="rationale-title"><strong>Basis of Selection</strong></div>
+      ${basisPillarsHtml ? `<div class="rationale-group"><div class="rationale-sub">Business Pillars Applied</div><ol class="vstep-ol">${basisPillarsHtml}</ol></div>` : ""}
+      ${basisModelsHtml ? `<div class="rationale-group"><div class="rationale-sub">Models Applied</div><ol class="vstep-ol">${basisModelsHtml}</ol></div>` : ""}
     </div>
   ` : "";
 
-  // B. Numbered Pillar cards + C. Nested Model cards
-  const pillarCards = Array.isArray(flow.pillar_cards) ? flow.pillar_cards : [];
-  const pillarsHtml = pillarCards.length ? `
-    <div class="derived-section">
-      <div class="derived-section-title">B. Business Pillars &amp; C. Models Applied</div>
-      <div class="pillar-cards-list">
-        ${pillarCards.map(p => {
-          const modelsHtml = (p.models || []).map(m => `
-            <div class="model-card ${m.failed ? "is-failed" : ""}">
-              <div class="model-card-header">
-                <span class="model-name">${escapeHtml(m.name)}</span>
-                <span class="model-type-badge">${escapeHtml(m.type)}</span>
-                ${m.failed ? '<span class="model-failed-badge">Failed</span>' : ""}
-              </div>
-              <div class="model-meta-grid">
-                <div class="model-meta-row"><span class="meta-k">Why chosen:</span> <span class="meta-v">${escapeHtml(m.why)}</span></div>
-                <div class="model-meta-row"><span class="meta-k">Inputs:</span> <span class="meta-v">${escapeHtml(m.inputs)}</span></div>
-                <div class="model-meta-row"><span class="meta-k">Method:</span> <span class="meta-v">${escapeHtml(m.method)}</span></div>
-                <div class="model-meta-row"><span class="meta-k">Output:</span> <span class="meta-v">${escapeHtml(m.output)}</span></div>
-                <div class="model-meta-row"><span class="meta-k">Key assumptions:</span> <span class="meta-v">${escapeHtml(m.assumptions || "Not available.")}</span></div>
-                ${m.sequence ? `<div class="model-meta-row"><span class="meta-k">Sequence:</span> <span class="meta-v">${escapeHtml(m.sequence)}</span></div>` : ""}
-              </div>
-              <div class="model-tags-row">
-                <span class="meta-k">Tools:</span> ${makeChips(m.tools, "flow-chip chip-tool")}
-                <span class="meta-k">Datasets:</span> ${makeChips(m.datasets, "flow-chip chip-dataset")}
-              </div>
-            </div>
-          `).join("");
+  const toolsJson = escapeHtml(JSON.stringify((data && data.tool_calls) || [], null, 2));
+  const traceHtml = `
+    <details class="trace-details">
+      <summary class="trace-summary">Technical trace</summary>
+      <pre class="trace-box">${toolsJson}</pre>
+    </details>
+  `;
 
-          const linkedHtml = (p.linked_models && p.linked_models.length)
-            ? `<div class="linked-models-row"><span class="meta-k">Also linked to:</span> ${makeChips(p.linked_models)}</div>`
-            : "";
+  return flowHtml + basisHtml + traceHtml;
+}
 
-          return `
-            <div class="pillar-card">
-              <div class="pillar-card-head">
-                <span class="pillar-num">${escapeHtml(String(p.number))}</span>
-                <span class="pillar-title">${escapeHtml(p.name)}</span>
-              </div>
-              <div class="pillar-explain">
-                <div><span class="meta-k">Why chosen:</span> ${escapeHtml(p.why)}</div>
-                <div><span class="meta-k">How applied:</span> ${escapeHtml(p.how)}</div>
-              </div>
-              ${modelsHtml ? `<div class="nested-models-list">${modelsHtml}</div>` : ""}
-              ${linkedHtml}
-            </div>
-          `;
-        }).join("")}
-      </div>
-    </div>
-  ` : "";
+function openDerivedDrawer() {
+  closeSourceDrawer();
+  const drawer = document.getElementById("derived-drawer");
+  const reopenBtn = document.getElementById("derived-reopen-btn");
+  if (drawer) {
+    drawer.classList.add("open");
+    drawer.setAttribute("aria-hidden", "false");
+  }
+  if (reopenBtn) reopenBtn.setAttribute("hidden", "");
+}
 
-  return pillarRowHtml + statusHtml + flowStripHtml + pillarsHtml;
+function closeDerivedDrawer() {
+  const drawer = document.getElementById("derived-drawer");
+  const reopenBtn = document.getElementById("derived-reopen-btn");
+  if (drawer) {
+    drawer.classList.remove("open");
+    drawer.setAttribute("aria-hidden", "true");
+  }
+  if (reopenBtn && window.__CURRENT_DERIVED_ID) {
+    reopenBtn.removeAttribute("hidden");
+  }
+}
+
+function showDerivedForMessage(msgId) {
+  const data = window.__MSG_DERIVATIONS[msgId];
+  const bodyEl = document.getElementById("derived-drawer-body");
+  if (!data || !bodyEl) return;
+  window.__CURRENT_DERIVED_ID = msgId;
+  bodyEl.innerHTML = renderDerivedContent(data);
+  bodyEl.scrollTop = 0;
+
+  if (window.innerWidth > 900) {
+    openDerivedDrawer();
+  } else {
+    closeDerivedDrawer();
+  }
 }
 
 function renderEmptyPrompts() {
@@ -304,6 +381,10 @@ function startNewChat() {
   chatInput.style.height = "auto";
   updateSendState();
   closeSourceDrawer();
+  window.__CURRENT_DERIVED_ID = null;
+  closeDerivedDrawer();
+  const reopenBtn = document.getElementById("derived-reopen-btn");
+  if (reopenBtn) reopenBtn.setAttribute("hidden", "");
   renderEmptyPrompts();
   chatInput.focus();
 }
@@ -362,8 +443,8 @@ function appendBotMessage(data) {
   const msgId = "msg-" + Date.now() + "-" + Math.floor(Math.random() * 1000);
   const calcs = data.calculations || [];
   window.__MSG_CALCS[msgId] = calcs;
+  window.__MSG_DERIVATIONS[msgId] = data;
 
-  const flowHtml = renderFlowCards(data.decision_flow);
   let bodyHtml = renderMarkdownHtml(data.answer || data.error || "No response.", msgId, data.source_refs || []);
   const refs = Array.isArray(data.source_refs) ? data.source_refs : [];
   if (refs.length && !bodyHtml.includes("data-source-url")) {
@@ -374,11 +455,9 @@ function appendBotMessage(data) {
     bodyHtml += `<div class="response-section response-section-sources"><h2>Sources</h2><p>${chips}</p></div>`;
   }
   const noticeHtml = data.llm_notice ? `<div class="llm-notice">${escapeHtml(data.llm_notice)}</div>` : "";
-  const toolsJson = escapeHtml(JSON.stringify(data.tool_calls || [], null, 2));
-  const derivedId = "derived-" + msgId;
 
-  const calcBtnHtml = calcs.length
-    ? `<button class="btn-disclosure" type="button" onclick="openCalcDrawer('${msgId}', '${escapeHtml(calcs[0].calc_id)}')">Calculation &amp; Steps (${calcs.length})</button>`
+  const calcBarHtml = calcs.length
+    ? `<div class="disclosure-bar"><div class="disclosure-actions"><button class="btn-disclosure" type="button" onclick="openCalcDrawer('${msgId}', '${escapeHtml(calcs[0].calc_id)}')">Calculation &amp; Steps (${calcs.length})</button></div></div>`
     : "";
 
   row.innerHTML = `
@@ -386,25 +465,12 @@ function appendBotMessage(data) {
     <div class="bubble-bot">
       ${noticeHtml}
       <div class="markdown-body">${bodyHtml}</div>
-      <div class="disclosure-bar">
-        <div class="disclosure-actions">
-          ${calcBtnHtml}
-          <button class="btn-disclosure" type="button" aria-expanded="false" onclick="toggleDerivedPanel(this, '${derivedId}')">
-            How this was derived (${(data.tool_calls || []).length})
-          </button>
-        </div>
-      </div>
-      <div class="derived-panel" id="${derivedId}" hidden>
-        ${flowHtml}
-        <details class="trace-details">
-          <summary class="trace-summary">Technical trace</summary>
-          <pre class="trace-box">${toolsJson}</pre>
-        </details>
-      </div>
+      ${calcBarHtml}
     </div>
   `;
   chatHistory.appendChild(row);
   scrollToBottom();
+  showDerivedForMessage(msgId);
 }
 
 async function openSourceDrawer(url, fromCalc = false) {
@@ -416,6 +482,7 @@ async function openSourceDrawer(url, fromCalc = false) {
 
   if (!fromCalc) window.__LAST_CALC_NAV = null;
 
+  closeDerivedDrawer();
   drawer.classList.add("open");
   drawer.setAttribute("aria-hidden", "false");
   eyebrowEl.textContent = "VERIFIED CSV & DOCUMENT SOURCE";
@@ -509,6 +576,7 @@ function openCalcDrawer(msgId, calcId) {
     }
   }
 
+  closeDerivedDrawer();
   drawer.classList.add("open");
   drawer.setAttribute("aria-hidden", "false");
   eyebrowEl.textContent = "CALCULATION & DEDUCTION STEPS";

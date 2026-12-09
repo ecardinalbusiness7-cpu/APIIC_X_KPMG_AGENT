@@ -60,6 +60,31 @@
     </section>
   </div>
 
+  <button type="button" id="derived-reopen-btn" class="derived-reopen-btn" onclick="openDerivedDrawer()" hidden aria-label="Open How this was derived panel">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+    <span>How this was derived</span>
+  </button>
+
+  <aside id="derived-drawer" class="derived-drawer" aria-hidden="true" aria-label="How this was derived">
+    <div class="derived-drawer-header">
+      <div>
+        <div class="derived-drawer-eyebrow">DECISION TRACE</div>
+        <h2 class="derived-drawer-title">How this was derived</h2>
+      </div>
+      <button type="button" class="source-drawer-close" onclick="closeDerivedDrawer()" aria-label="Close derivation panel">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div id="derived-drawer-body" class="derived-drawer-body">
+      <p class="drawer-empty">Ask a question to see how the answer was derived.</p>
+    </div>
+  </aside>
+
   <aside id="source-drawer" class="source-drawer" aria-hidden="true" aria-label="Source and Calculation Inspector">
     <div class="source-drawer-header">
       <div>

@@ -1,7 +1,7 @@
-"""Single authoritative taxonomy and dynamic derivation builder for APIIC AquaPlan.
+"""Single authoritative taxonomy and dynamic 6-step derivation builder for APIIC AquaPlan.
 
 Defines the fixed 6 Business Pillars, 7 Model Types, all named Models, and all 33 Tools
-in one place, and builds per-request derivation explanations grounded in actual tool execution.
+in one place, and builds the 6-step workflow and Basis of Selection from actual run data.
 """
 
 from __future__ import annotations
@@ -29,11 +29,11 @@ MODEL_TYPES: tuple[str, ...] = (
 )
 
 
-def cap_words(text: str, max_words: int = 25) -> str:
-    """Ensure formal, concise text within max_words."""
+def cap_words(text: str, max_words: int = 20) -> str:
+    """Ensure formal, single-line text within max_words."""
     cleaned = " ".join(str(text or "").split()).strip()
     if not cleaned:
-        return "Not available."
+        return "Not available"
     words = cleaned.split(" ")
     if len(words) <= max_words:
         return cleaned
@@ -43,183 +43,219 @@ def cap_words(text: str, max_words: int = 25) -> str:
     return trimmed
 
 
-# Single registry of all named models mapped to the fixed 7 Model Types and 6 Business Pillars
 MODELS_REGISTRY: dict[str, dict[str, Any]] = {
     "M1_DEMAND_FORECAST": {
-        "name": "Demand Forecasting Model (M1)",
+        "name": "Demand Forecasting Model",
+        "short_name": "Demand Forecasting",
         "type": "Forecasting",
         "pillars": ["Business Development", "Financial Modelling and Planning"],
         "execution_mode": "computed",
         "feeds": ["M2_SOURCE_AVAILABILITY", "M5_INFRA_CAPEX", "M6_OPERATING_COST"],
         "receives_from": [],
-        "default_method": "Projects estate water demand (MLD) across horizon years and growth scenarios.",
+        "why_chosen": "needed to establish baseline water demand",
+        "what_it_did": "projected industrial park demand in million litres daily",
     },
     "M2_SOURCE_AVAILABILITY": {
-        "name": "Source Availability Model (M2)",
+        "name": "Source Availability Model",
+        "short_name": "Source Availability",
         "type": "Optimization",
         "pillars": ["Operational Efficiency", "Financial Modelling and Planning"],
         "execution_mode": "computed",
         "feeds": ["M3_GIS_DISTANCE", "M8_SOURCE_PRIORITIZATION"],
         "receives_from": ["M1_DEMAND_FORECAST"],
-        "default_method": "Evaluates available reservoir, canal, and STP yields against estate demand.",
+        "why_chosen": "needed to match demand against usable supplies",
+        "what_it_did": "checked spare reservoir, canal, and treatment plant yields",
     },
     "M3_GIS_DISTANCE": {
-        "name": "GIS & Distance Model (M3)",
+        "name": "GIS & Distance Model",
+        "short_name": "GIS & Distance",
         "type": "GIS-based",
         "pillars": ["Cost Optimization", "Operational Efficiency"],
         "execution_mode": "computed",
         "feeds": ["M4_ELEVATION_ENERGY", "M5_INFRA_CAPEX"],
         "receives_from": ["M2_SOURCE_AVAILABILITY"],
-        "default_method": "Computes source-to-estate pipeline distances and routing corridors.",
+        "why_chosen": "needed to measure pipeline conveyance lengths",
+        "what_it_did": "computed source-to-park distances across supply corridors",
     },
     "M4_ELEVATION_ENERGY": {
-        "name": "Elevation & Energy Model (M4)",
+        "name": "Elevation & Energy Model",
+        "short_name": "Elevation & Energy",
         "type": "Optimization",
         "pillars": ["Cost Optimization", "Operational Efficiency"],
         "execution_mode": "computed",
         "feeds": ["M6_OPERATING_COST"],
         "receives_from": ["M3_GIS_DISTANCE"],
-        "default_method": "Calculates pumping head and terrain energy factors along supply routes.",
+        "why_chosen": "needed to account for pumping lift requirements",
+        "what_it_did": "applied terrain elevation factors to energy estimates",
     },
     "M5_INFRA_CAPEX": {
-        "name": "Infrastructure Investment Model (M5)",
+        "name": "Infrastructure Investment Model",
+        "short_name": "Infrastructure Investment",
         "type": "Financial",
         "pillars": ["Financial Modelling and Planning", "Cost Optimization"],
         "execution_mode": "computed",
         "feeds": ["M7_REVENUE_RECOVERY", "M8_SOURCE_PRIORITIZATION"],
         "receives_from": ["M1_DEMAND_FORECAST", "M3_GIS_DISTANCE"],
-        "default_method": "Estimates pipeline, treatment, and intake capital expenditure (CAPEX).",
+        "why_chosen": "needed to size upfront capital expenditure",
+        "what_it_did": "estimated pipeline and treatment plant build costs",
     },
     "M6_OPERATING_COST": {
-        "name": "Operating Cost Model (M6)",
+        "name": "Operating Cost Model",
+        "short_name": "Operating Cost",
         "type": "Financial",
         "pillars": ["Cost Optimization", "Financial Modelling and Planning"],
         "execution_mode": "computed",
         "feeds": ["M7_REVENUE_RECOVERY", "M8_SOURCE_PRIORITIZATION"],
         "receives_from": ["M1_DEMAND_FORECAST", "M4_ELEVATION_ENERGY"],
-        "default_method": "Computes annual pumping, treatment, and conveyance OPEX.",
+        "why_chosen": "needed to quantify recurring annual running costs",
+        "what_it_did": "calculated yearly pumping and treatment expenses",
     },
     "M7_REVENUE_RECOVERY": {
-        "name": "Revenue & Cost Recovery Model (M7)",
+        "name": "Revenue & Cost Recovery Model",
+        "short_name": "Revenue & Cost Recovery",
         "type": "Financial",
         "pillars": ["Revenue Augmentation", "Financial Modelling and Planning"],
         "execution_mode": "computed",
         "feeds": ["M8_SOURCE_PRIORITIZATION"],
         "receives_from": ["M5_INFRA_CAPEX", "M6_OPERATING_COST"],
-        "default_method": "Calculates tariff revenue, cost-recovery ratio, and simple payback period.",
+        "why_chosen": "needed to test tariff income against costs",
+        "what_it_did": "computed annual revenue, cost recovery, and payback",
     },
     "M8_SOURCE_PRIORITIZATION": {
-        "name": "Source Prioritisation & Scenario Model (M8)",
+        "name": "Source Prioritisation & Scenario Model",
+        "short_name": "Source Prioritisation",
         "type": "Optimization",
         "pillars": ["Financial Modelling and Planning", "Cost Optimization", "Revenue Augmentation"],
         "execution_mode": "computed",
         "feeds": [],
         "receives_from": ["M2_SOURCE_AVAILABILITY", "M5_INFRA_CAPEX", "M6_OPERATING_COST", "M7_REVENUE_RECOVERY"],
-        "default_method": "Ranks supply and reuse scenarios by net revenue, CAPEX, and reliability.",
+        "why_chosen": "needed to rank competing supply strategies",
+        "what_it_did": "ordered scenarios by net revenue and viability",
     },
     "M_WHATIF_OVERRIDE": {
         "name": "Scenario Sensitivity & What-If Model",
+        "short_name": "Scenario Sensitivity",
         "type": "Financial",
         "pillars": ["Financial Modelling and Planning", "Revenue Augmentation"],
         "execution_mode": "computed",
         "feeds": ["M8_SOURCE_PRIORITIZATION"],
         "receives_from": ["M7_REVENUE_RECOVERY"],
-        "default_method": "Applies tariff, demand, or collection overrides and recalculates scenario rankings.",
+        "why_chosen": "needed to test tariff or demand adjustments",
+        "what_it_did": "recalculated financial impact under updated assumptions",
     },
     "M_DATA_VALIDATION": {
         "name": "Data Completeness & Range Rules",
+        "short_name": "Data Validation",
         "type": "Rules-based",
         "pillars": ["Operational Efficiency", "Performance Monitoring"],
         "execution_mode": "computed",
         "feeds": [],
         "receives_from": [],
-        "default_method": "Checks GPS coordinates, missing capacities, and tariff bounds across datasets.",
+        "why_chosen": "needed to verify input integrity before planning",
+        "what_it_did": "checked coordinates, capacities, and tariff bounds",
     },
     "M_INVESTOR_SUITABILITY": {
         "name": "Land & Water Suitability Rules",
+        "short_name": "Site Suitability",
         "type": "Rules-based",
         "pillars": ["Business Development", "Operational Efficiency"],
         "execution_mode": "computed",
         "feeds": ["M_INCREMENTAL_CAPEX"],
         "receives_from": [],
-        "default_method": "Filters industrial estates meeting required acreage and live water availability.",
+        "why_chosen": "needed to screen districts for investor requirements",
+        "what_it_did": "filtered sites meeting land and water thresholds",
     },
     "M_INCREMENTAL_CAPEX": {
         "name": "Incremental Investor CAPEX Model",
+        "short_name": "Incremental CAPEX",
         "type": "Financial",
         "pillars": ["Business Development", "Financial Modelling and Planning"],
         "execution_mode": "computed",
         "feeds": [],
         "receives_from": ["M_INVESTOR_SUITABILITY"],
-        "default_method": "Estimates incremental water infrastructure CAPEX for matched investor requests.",
+        "why_chosen": "needed to price extra supply for new investors",
+        "what_it_did": "estimated added infrastructure investment per matched site",
     },
     "M_REVENUE_ARREARS": {
         "name": "Billing Recovery & Asset Utilisation Model",
+        "short_name": "Billing Recovery",
         "type": "Predictive",
         "pillars": ["Revenue Augmentation", "Performance Monitoring"],
         "execution_mode": "computed",
         "feeds": [],
         "receives_from": [],
-        "default_method": "Identifies collection gaps, unpaid water bills, and underused capacity.",
+        "why_chosen": "needed to locate uncollected dues and idle capacity",
+        "what_it_did": "quantified arrears and recoverable asset revenue",
     },
     "M_PROJECT_MONITORING": {
         "name": "Schedule & CAPEX Overrun Risk Model",
+        "short_name": "Project Monitoring",
         "type": "Predictive",
         "pillars": ["Performance Monitoring", "Cost Optimization"],
         "execution_mode": "computed",
         "feeds": [],
         "receives_from": [],
-        "default_method": "Flags delayed water projects and capital cost overrun variances.",
+        "why_chosen": "needed to spot works behind schedule or budget",
+        "what_it_did": "flagged delayed projects and capital cost overruns",
     },
     "M_DATASET_AGGREGATION": {
         "name": "Dynamic Dataset Aggregation & Ranking",
+        "short_name": "Metric Aggregation",
         "type": "Optimization",
         "pillars": ["Performance Monitoring", "Financial Modelling and Planning", "Cost Optimization"],
         "execution_mode": "computed",
         "feeds": [],
         "receives_from": [],
-        "default_method": "Filters, groups, and ranks records across active operational datasets.",
+        "why_chosen": "needed to summarise records by district or category",
+        "what_it_did": "grouped and ranked operational metrics across entries",
     },
     "M_ESTATE_360_JOIN": {
-        "name": "360-Degree Cross-Dataset Estate Join",
+        "name": "Cross-Dataset District Profile Model",
+        "short_name": "District Profile",
         "type": "GIS-based",
         "pillars": ["Business Development", "Operational Efficiency", "Revenue Augmentation", "Performance Monitoring"],
         "execution_mode": "computed",
         "feeds": [],
         "receives_from": [],
-        "default_method": "Joins demand, routes, water quality, land, billing, and progress per estate.",
+        "why_chosen": "needed to unify all records for one district",
+        "what_it_did": "combined demand, route, land, and billing profiles",
     },
     "M_RECONCILIATION": {
         "name": "Cross-Source Reconciliation Rules",
+        "short_name": "Source Reconciliation",
         "type": "Rules-based",
         "pillars": ["Performance Monitoring", "Operational Efficiency"],
         "execution_mode": "computed",
         "feeds": [],
         "receives_from": [],
-        "default_method": "Compares strategy deck baselines against operational dataset figures.",
+        "why_chosen": "needed to align strategy figures with operational records",
+        "what_it_did": "compared reported totals against baseline tables",
     },
     "M_PRECOMPUTED_RETRIEVAL": {
         "name": "Stored Benchmark & Policy Lookup",
+        "short_name": "Benchmark Lookup",
         "type": "Rules-based",
         "pillars": ["Financial Modelling and Planning", "Operational Efficiency"],
         "execution_mode": "precomputed",
         "feeds": [],
         "receives_from": [],
-        "default_method": "Retrieved precomputed results from stored benchmark and policy tables.",
+        "why_chosen": "needed to fetch verified policy and cost benchmarks",
+        "what_it_did": "retrieved stored results without running new projections",
     },
     "M_LANGUAGE_SEARCH": {
         "name": "Knowledge & Document Search Model",
+        "short_name": "Knowledge Search",
         "type": "AI and Language",
         "pillars": ["Business Development", "Operational Efficiency", "Financial Modelling and Planning"],
         "execution_mode": "precomputed",
         "feeds": [],
         "receives_from": [],
-        "default_method": "Retrieved precomputed results via keyword matching across verified knowledge tables.",
+        "why_chosen": "needed to locate relevant verified policy answers",
+        "what_it_did": "retrieved stored results from curated reference briefs",
     },
 }
 
 
-# Single mapping of all 33 tools to Pillars, Models, Datasets, and execution mode
 TOOL_REGISTRY: dict[str, dict[str, Any]] = {
     "get_district_water_summary": {
         "pillars": ["Financial Modelling and Planning", "Cost Optimization", "Operational Efficiency"],
@@ -431,14 +467,7 @@ TOOL_REGISTRY: dict[str, dict[str, Any]] = {
 }
 
 
-def _short_question_topic(question: str) -> str:
-    q = " ".join(str(question or "").split()).strip()
-    if not q:
-        return "the user request"
-    words = q.split(" ")
-    if len(words) > 9:
-        return " ".join(words[:9]) + "..."
-    return q
+STEP6_FIXED_TEXT = "Results and assumptions are for review by authorised APIIC officials. Final decisions rest with them."
 
 
 def _is_tool_failed(tc: dict[str, Any], raw_out: Any) -> tuple[bool, str]:
@@ -452,93 +481,23 @@ def _is_tool_failed(tc: dict[str, Any], raw_out: Any) -> tuple[bool, str]:
     return False, ""
 
 
-def _summarize_args(args: dict[str, Any]) -> str:
-    if not args:
-        return "Default parameters"
-    parts = []
-    for k, v in args.items():
-        if v in (None, "", [], {}):
-            continue
-        if isinstance(v, list):
-            parts.append(f"{k}={len(v)} items")
-        else:
-            parts.append(f"{k}={v}")
-    return ", ".join(parts[:4]) if parts else "Default parameters"
+def _format_parameters(tool_calls: list[dict[str, Any]]) -> str:
+    params: list[str] = []
+    for tc in tool_calls:
+        args = tc.get("args") or {}
+        for k, v in args.items():
+            if v in (None, "", [], {}):
+                continue
+            label = k.replace("_", " ")
+            if isinstance(v, list):
+                params.append(f"{label}: {len(v)} selected")
+            else:
+                params.append(f"{label}: {v}")
+    return ", ".join(params[:6]) if params else "Not available"
 
 
-def _summarize_output(tc: dict[str, Any], raw_out: Any, is_precomputed: bool) -> str:
-    summary = tc.get("output_summary")
-    if isinstance(raw_out, dict):
-        if "totals" in raw_out and isinstance(raw_out["totals"], dict):
-            t = raw_out["totals"]
-            bits = []
-            if "total_demand_MLD" in t:
-                bits.append(f"demand {t['total_demand_MLD']} MLD")
-            if "total_capex_Cr" in t:
-                bits.append(f"CAPEX ₹{t['total_capex_Cr']} Cr")
-            if "total_opex_Cr_yr" in t:
-                bits.append(f"OPEX ₹{t['total_opex_Cr_yr']} Cr/yr")
-            if "overall_cost_recovery_ratio" in t:
-                bits.append(f"recovery {t['overall_cost_recovery_ratio']}x")
-            if bits:
-                return ", ".join(bits)
-        if "after_totals" in raw_out and isinstance(raw_out["after_totals"], dict):
-            at = raw_out["after_totals"]
-            return f"Updated recovery {at.get('overall_cost_recovery_ratio', 'N/A')}x, net ₹{at.get('net_revenue_Cr_yr', 'N/A')} Cr/yr"
-        if "payback_years" in raw_out:
-            return f"Payback {raw_out.get('payback_years')} yrs, net ₹{raw_out.get('annual_net_Cr_yr')} Cr/yr"
-        if "adjusted_opex_cr_yr" in raw_out:
-            return f"Adjusted OPEX ₹{raw_out['adjusted_opex_cr_yr']} Cr/yr"
-        if "total_issues" in raw_out:
-            return f"Flagged {raw_out['total_issues']} validation issues"
-        if "recommended_estates" in raw_out:
-            return f"Matched {len(raw_out['recommended_estates'])} estates"
-        if "districts_with_deficit_count" in raw_out:
-            return f"{raw_out['districts_with_deficit_count']} deficit districts"
-        if "count" in raw_out:
-            return f"{raw_out['count']} records returned"
-        if "matches" in raw_out and isinstance(raw_out["matches"], list):
-            return f"{len(raw_out['matches'])} matching records"
-    if isinstance(summary, dict):
-        items = [f"{k}={v}" for k, v in list(summary.items())[:3]]
-        return ", ".join(items)
-    if summary not in (None, ""):
-        return f"Result: {summary}"
-    return "Retrieved stored records" if is_precomputed else "Completed model run"
-
-
-def _extract_assumptions(raw_out: Any, args: dict[str, Any], calculations: list[dict[str, Any]]) -> str:
-    bits = []
-    if isinstance(raw_out, dict):
-        a = raw_out.get("assumptions")
-        if isinstance(a, dict) and a:
-            for k in ("fresh_tariff_Rs_per_kL", "reuse_tariff_Rs_per_kL", "collection_efficiency", "discount_rate"):
-                if k in a:
-                    bits.append(f"{k.replace('_', ' ')}: {a[k]}")
-            if not bits:
-                for k, v in list(a.items())[:3]:
-                    bits.append(f"{k}: {v}")
-        if not bits and "assumptions" in raw_out and isinstance(raw_out["assumptions"], list) and raw_out["assumptions"]:
-            bits.append(str(raw_out["assumptions"][0]))
-    if not bits and calculations:
-        for c in calculations:
-            for inp in c.get("inputs", []):
-                if str(inp.get("type", "")).lower() == "assumption":
-                    bits.append(f"{inp.get('name')}: {inp.get('value')}")
-            if bits:
-                break
-    if not bits and isinstance(args, dict):
-        for k in ("year", "scenario", "reuse_tariff", "tariff_rs_per_kl"):
-            if k in args and args[k] not in (None, ""):
-                bits.append(f"{k}: {args[k]}")
-    if not bits:
-        return "Not available."
-    return cap_words("; ".join(bits[:3]), 25)
-
-
-def _extract_datasets_for_tool(tool_name: str, args: dict[str, Any], raw_out: Any, refs: list[dict[str, Any]]) -> list[str]:
+def _extract_datasets_for_tool(tool_name: str, args: dict[str, Any], raw_out: Any) -> list[str]:
     base = list(TOOL_REGISTRY.get(tool_name, {}).get("datasets", []))
-    # If specific dataset was queried in analyze_dataset_metrics or source_refs exist, prefer concrete filenames
     concrete = []
     if isinstance(args, dict) and args.get("dataset"):
         concrete.append(str(args["dataset"]))
@@ -547,9 +506,205 @@ def _extract_datasets_for_tool(tool_name: str, args: dict[str, Any], raw_out: An
             ds = r.get("dataset")
             if ds and ds not in concrete:
                 concrete.append(ds)
-    if concrete:
-        return concrete[:6]
-    return base[:6]
+    return (concrete or base)[:6]
+
+
+def _extract_assumptions_list(raw_outputs: list[Any], calculations: list[dict[str, Any]]) -> list[str]:
+    items: list[str] = []
+    for raw_out in raw_outputs:
+        if isinstance(raw_out, dict):
+            a = raw_out.get("assumptions")
+            if isinstance(a, dict):
+                for k, v in list(a.items())[:4]:
+                    items.append(f"{k.replace('_', ' ').title()}: {v}")
+            elif isinstance(a, list):
+                for x in a[:4]:
+                    items.append(str(x))
+    if not items and calculations:
+        for c in calculations:
+            for inp in c.get("inputs", []):
+                if str(inp.get("type", "")).lower() == "assumption":
+                    items.append(f"{inp.get('name')}: {inp.get('value')}")
+            if items:
+                break
+    # Deduplicate while preserving order
+    seen: set[str] = set()
+    unique: list[str] = []
+    for it in items:
+        if it not in seen:
+            seen.add(it)
+            unique.append(cap_words(it, 20))
+    return unique[:4] if unique else ["Not available"]
+
+
+def _extract_step2_check(raw_outputs: list[Any], failed_tools: list[str], tool_calls: list[dict[str, Any]]) -> dict[str, str]:
+    if not tool_calls:
+        return {"availability": "Not available", "flagged": "No data check recorded"}
+    if failed_tools and len(failed_tools) == len(tool_calls):
+        return {"availability": "Required data unavailable due to tool failure.", "flagged": "Execution error flagged."}
+    for raw_out in raw_outputs:
+        if isinstance(raw_out, dict) and isinstance(raw_out.get("data_quality_report"), dict):
+            dq = raw_out["data_quality_report"]
+            total = dq.get("total_issues", 0)
+            if total == 0:
+                return {
+                    "availability": "Required estate, demand, source, route, and tariff data available.",
+                    "flagged": "No missing or inconsistent values flagged.",
+                }
+            return {
+                "availability": "Required planning datasets loaded with validation checks.",
+                "flagged": f"Flagged {total} data issue(s) for review.",
+            }
+        if isinstance(raw_out, dict) and "total_issues" in raw_out:
+            total = raw_out.get("total_issues", 0)
+            return {
+                "availability": "Required validation datasets available.",
+                "flagged": f"Flagged {total} missing or inconsistent value(s).",
+            }
+    return {
+        "availability": "Required records available for this request.",
+        "flagged": "No data check recorded",
+    }
+
+
+def _extract_scenarios(raw_outputs: list[Any]) -> list[str]:
+    scenarios: list[str] = []
+    for raw_out in raw_outputs:
+        if not isinstance(raw_out, dict):
+            continue
+        sr = raw_out.get("scenario_ranking")
+        if isinstance(sr, dict) and isinstance(sr.get("ranked_scenarios"), list):
+            for s in sr["ranked_scenarios"][:3]:
+                name = s.get("scenario") or s.get("name")
+                if name and name not in scenarios:
+                    scenarios.append(str(name))
+        if isinstance(raw_out.get("scenarios"), list):
+            for s in raw_out["scenarios"][:3]:
+                name = s.get("scenario") or s.get("name") or s.get("scenario_name")
+                if name and name not in scenarios:
+                    scenarios.append(str(name))
+    return scenarios
+
+
+def _clean_plain_line(text: str) -> str:
+    s = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", str(text or ""))
+    s = s.replace("**", "").replace("*", "").replace("`", "")
+    s = re.sub(r"\s+", " ", s).strip()
+    return s
+
+
+def _extract_step5_recommendations(
+    raw_outputs: list[Any],
+    answer: str,
+    failed_tools: list[str],
+    succeeded_tools: list[str],
+) -> list[str]:
+    if failed_tools and not succeeded_tools:
+        return ["Execution failed; no recommendation could be generated."]
+
+    recs: list[str] = []
+    for raw_out in raw_outputs:
+        if not isinstance(raw_out, dict):
+            continue
+        # Pipeline / What-if
+        sr = raw_out.get("scenario_ranking")
+        if isinstance(sr, dict) and isinstance(sr.get("ranked_scenarios"), list) and sr["ranked_scenarios"]:
+            ranked = sr["ranked_scenarios"]
+            top = ranked[0]
+            t = raw_out.get("totals") or raw_out.get("after_totals") or {}
+            recs.append(cap_words(
+                f"Prioritise {top.get('scenario', 'top scenario')} based on ₹{t.get('total_capex_Cr', 'Not available')} Cr capital and {t.get('overall_cost_recovery_ratio', 'Not available')}x recovery.",
+                20,
+            ))
+            if len(ranked) > 1:
+                alt = ranked[1]
+                recs.append(cap_words(
+                    f"Alternative {alt.get('scenario', 'option')} compared with ₹{alt.get('net_revenue_Cr_yr', 'Not available')} Cr/yr net revenue.",
+                    20,
+                ))
+            return recs
+        if "after_totals" in raw_out and isinstance(raw_out["after_totals"], dict):
+            at = raw_out["after_totals"]
+            recs.append(cap_words(
+                f"Adjusted tariff yields {at.get('overall_cost_recovery_ratio', 'Not available')}x cost recovery and ₹{at.get('net_revenue_Cr_yr', 'Not available')} Cr/yr net revenue.",
+                20,
+            ))
+            bt = raw_out.get("before_totals") or {}
+            if bt:
+                recs.append(cap_words(
+                    f"Baseline comparison showed {bt.get('overall_cost_recovery_ratio', 'Not available')}x recovery before tariff adjustment.",
+                    20,
+                ))
+            return recs
+        if "payback_years" in raw_out:
+            recs.append(cap_words(
+                f"Project achieves {raw_out.get('payback_years')} year payback with ₹{raw_out.get('annual_net_Cr_yr')} Cr/yr net cashflow.",
+                20,
+            ))
+            return recs
+        if "recommended_estates" in raw_out:
+            ests = raw_out.get("recommended_estates") or []
+            recs.append(cap_words(
+                f"Shortlist {', '.join(str(e) for e in ests[:3]) or 'matching districts'} meeting land and live water criteria.",
+                20,
+            ))
+            return recs
+        if "districts_with_deficit_count" in raw_out:
+            recs.append(cap_words(
+                f"Address water deficits across {raw_out['districts_with_deficit_count']} priority districts with targeted supply additions.",
+                20,
+            ))
+            return recs
+
+    # Fallback: extract first substantive line from Situation or Recommendations in answer
+    if answer:
+        for section_hdr in ("## Recommendations", "## Situation"):
+            if section_hdr in answer:
+                part = answer.split(section_hdr, 1)[1].split("## ", 1)[0]
+                for ln in part.splitlines():
+                    cleaned = _clean_plain_line(ln.lstrip("-•*0123456789. "))
+                    if len(cleaned) > 15 and not cleaned.lower().startswith(("action |", "---", "|")):
+                        recs.append(cap_words(cleaned, 20))
+                        break
+            if recs:
+                break
+
+    if not recs:
+        recs.append("Recommendation derived from verified records for this request.")
+    return recs
+
+
+def _pillar_specific_reason(pillar: str, params_str: str, step5_recs: list[str]) -> str:
+    has_tariff = "tariff" in params_str.lower()
+    reasons = {
+        "Business Development": "assesses industrial land capacity and investor readiness across districts.",
+        "Revenue Augmentation": (
+            "evaluates tariff changes, collection efficiency, and cost recovery."
+            if has_tariff
+            else "measures water revenue potential and recoverable billing arrears."
+        ),
+        "Cost Optimization": "compares capital and operating costs across supply and routing options.",
+        "Financial Modelling and Planning": "projects capital investment, recurring expenses, and funding viability.",
+        "Operational Efficiency": "verifies live water availability, route feasibility, and delivery reliability.",
+        "Performance Monitoring": "tracks project schedules, data completeness, and operational variances.",
+    }
+    return cap_words(reasons.get(pillar, "supports evaluation of this planning request."), 20)
+
+
+def _build_model_sequence(model_execs: dict[str, dict[str, Any]]) -> str:
+    if len(model_execs) < 2:
+        return ""
+    ordered: list[str] = []
+    for mid, me in model_execs.items():
+        if any(f in model_execs for f in me["feeds"]) or any(u in model_execs for u in me["receives_from"]):
+            sname = MODELS_REGISTRY[mid]["short_name"]
+            if sname not in ordered:
+                ordered.append(sname)
+    if len(ordered) < 2:
+        return ""
+    if len(ordered) == 2:
+        return cap_words(f"{ordered[0]} feeds {ordered[1]}.", 20)
+    return cap_words(f"{ordered[0]} feeds {ordered[1]} through {ordered[-1]}.", 20)
 
 
 def build_decision_flow(
@@ -559,14 +714,14 @@ def build_decision_flow(
     calculations: list[dict[str, Any]] | None = None,
     source_refs: list[dict[str, Any]] | None = None,
     mode: str = "",
+    answer: str = "",
 ) -> dict[str, Any]:
-    """Build dynamic, per-request derivation structure using the fixed taxonomy."""
+    """Build the 6-step workflow and Basis of Selection from actual run data."""
     tool_calls = tool_calls or []
     raw_outputs = raw_outputs or []
     calculations = calculations or []
-    source_refs = source_refs or []
+    full_question = " ".join(str(question or "").split()).strip() or "Not available"
 
-    # 1. Scope guard or no-tool cases
     if mode == "scope_guard":
         return {
             "all_pillars": list(BUSINESS_PILLARS),
@@ -575,16 +730,18 @@ def build_decision_flow(
             "datasets": [],
             "tools": [],
             "status": "scope_guard",
-            "status_note": cap_words("Out-of-scope query; no business pillars, models, or datasets were applied."),
-            "flow_strip": {
-                "question": _short_question_topic(question),
-                "pillars": [],
-                "models": [],
-                "tools": [],
-                "datasets": [],
-                "answer_summary": "Out-of-scope response",
+            "steps": {
+                "step1_receive": {"request": full_question, "parameters": "Not available", "datasets": []},
+                "step2_check": {"availability": "Not available", "flagged": "No data check recorded"},
+                "step3_identify": {"pillars": [], "models": []},
+                "step4_analyse": {"models": [], "sequence": "", "scenarios": []},
+                "step5_recommend": ["Request is outside APIIC water and infrastructure scope."],
+                "step6_review": {"fixed_note": STEP6_FIXED_TEXT, "assumptions": ["Not available"]},
             },
-            "pillar_cards": [],
+            "basis_of_selection": {
+                "pillars": ["No business pillar applies to this out-of-scope request."],
+                "models": ["No analytical model ran for this request."],
+            },
         }
 
     if not tool_calls:
@@ -595,24 +752,27 @@ def build_decision_flow(
             "datasets": [],
             "tools": [],
             "status": "no_tools",
-            "status_note": cap_words("No tools were executed; no analytical pillars, models, or datasets apply."),
-            "flow_strip": {
-                "question": _short_question_topic(question),
-                "pillars": [],
-                "models": [],
-                "tools": [],
-                "datasets": [],
-                "answer_summary": "Direct response without tool execution",
+            "steps": {
+                "step1_receive": {"request": full_question, "parameters": "Not available", "datasets": []},
+                "step2_check": {"availability": "Not available", "flagged": "No data check recorded"},
+                "step3_identify": {"pillars": [], "models": []},
+                "step4_analyse": {"models": [], "sequence": "", "scenarios": []},
+                "step5_recommend": _extract_step5_recommendations(raw_outputs, answer, [], []),
+                "step6_review": {"fixed_note": STEP6_FIXED_TEXT, "assumptions": ["Not available"]},
             },
-            "pillar_cards": [],
+            "basis_of_selection": {
+                "pillars": ["No business pillar applies because no tools ran."],
+                "models": ["No analytical model ran for this response."],
+            },
         }
 
-    # 2. Inspect actual tool calls and raw outputs
     used_tools: list[str] = []
     used_datasets: list[str] = []
     model_execs: dict[str, dict[str, Any]] = {}
     failed_tools: list[str] = []
     succeeded_tools: list[str] = []
+    assumptions_list = _extract_assumptions_list(raw_outputs, calculations)
+    assump_summary = "; ".join(assumptions_list[:2]) if assumptions_list != ["Not available"] else "Not available"
 
     for idx, tc in enumerate(tool_calls):
         tname = tc.get("tool", "")
@@ -632,57 +792,47 @@ def build_decision_flow(
         if not meta:
             continue
 
-        ds_list = _extract_datasets_for_tool(tname, args, raw_out, source_refs)
+        ds_list = _extract_datasets_for_tool(tname, args, raw_out)
         for ds in ds_list:
             if ds not in used_datasets:
                 used_datasets.append(ds)
 
-        assump_str = _extract_assumptions(raw_out, args, calculations)
-        args_str = _summarize_args(args)
         is_precomp_tool = meta["execution_mode"] == "precomputed"
-        out_str = f"Failed: {err_msg}" if failed else _summarize_output(tc, raw_out, is_precomp_tool)
-
         tool_pillars = [p for p in meta.get("pillars", []) if p in BUSINESS_PILLARS]
+        arg_summary = ", ".join(f"{k.replace('_', ' ')}: {v}" for k, v in args.items() if v not in (None, "", [], {})) or "Default scope"
+
         for mid in meta["models"]:
             mdef = MODELS_REGISTRY[mid]
-            scoped_pillars = [p for p in mdef["pillars"] if p in tool_pillars] if tool_pillars else [p for p in mdef["pillars"] if p in BUSINESS_PILLARS]
-            if not scoped_pillars:
-                scoped_pillars = tool_pillars or [p for p in mdef["pillars"] if p in BUSINESS_PILLARS]
+            scoped_pillars = [p for p in mdef["pillars"] if p in tool_pillars] or tool_pillars
             if mid not in model_execs:
                 model_execs[mid] = {
                     "id": mid,
                     "name": mdef["name"],
                     "type": mdef["type"],
+                    "why_chosen": mdef["why_chosen"],
+                    "what_it_did": mdef["what_it_did"],
+                    "is_precomputed": mdef["execution_mode"] == "precomputed" or is_precomp_tool,
                     "pillars": scoped_pillars,
                     "tools": [],
-                    "datasets": [],
-                    "inputs": args_str,
-                    "method": "Retrieved precomputed results from stored tables." if mdef["execution_mode"] == "precomputed" or is_precomp_tool else mdef["default_method"],
-                    "output": out_str,
-                    "assumptions": assump_str if not failed else "Not available.",
+                    "inputs": arg_summary,
+                    "assumptions": assump_summary if not failed else "Not available",
                     "failed": failed,
+                    "error": err_msg,
                     "feeds": mdef["feeds"],
                     "receives_from": mdef["receives_from"],
                 }
             entry = model_execs[mid]
             if tname not in entry["tools"]:
                 entry["tools"].append(tname)
-            for ds in ds_list:
-                if ds not in entry["datasets"]:
-                    entry["datasets"].append(ds)
             if not failed and entry["failed"]:
                 entry["failed"] = False
-                entry["output"] = out_str
-                entry["assumptions"] = assump_str
+                entry["assumptions"] = assump_summary
 
-    # Handle case where all called tools failed or were unknown
+    params_str = _format_parameters(tool_calls)
+    step2 = _extract_step2_check(raw_outputs, failed_tools, tool_calls)
+
     if not model_execs:
         status = "failed" if failed_tools else "no_tools"
-        note = (
-            f"Executed tool(s) ({', '.join(failed_tools)}) failed; no valid model outputs were produced."
-            if failed_tools
-            else "Called tool(s) did not map to an analytical pillar or model."
-        )
         return {
             "all_pillars": list(BUSINESS_PILLARS),
             "pillars": [],
@@ -690,19 +840,20 @@ def build_decision_flow(
             "datasets": used_datasets,
             "tools": used_tools,
             "status": status,
-            "status_note": cap_words(note),
-            "flow_strip": {
-                "question": _short_question_topic(question),
-                "pillars": [],
-                "models": [],
-                "tools": used_tools,
-                "datasets": used_datasets,
-                "answer_summary": "Tool execution failed" if failed_tools else "No model applied",
+            "steps": {
+                "step1_receive": {"request": full_question, "parameters": params_str, "datasets": used_datasets},
+                "step2_check": step2,
+                "step3_identify": {"pillars": [], "models": []},
+                "step4_analyse": {"models": [], "sequence": "", "scenarios": []},
+                "step5_recommend": ["Tool execution failed; no valid recommendation produced."],
+                "step6_review": {"fixed_note": STEP6_FIXED_TEXT, "assumptions": ["Not available"]},
             },
-            "pillar_cards": [],
+            "basis_of_selection": {
+                "pillars": ["No business pillar applies because tool execution failed."],
+                "models": ["No model completed successfully for this request."],
+            },
         }
 
-    # 3. Determine active pillars strictly from executed tools/models in canonical order
     active_pillar_set: set[str] = set()
     for tname in used_tools:
         for p in TOOL_REGISTRY.get(tname, {}).get("pillars", []):
@@ -714,111 +865,72 @@ def build_decision_flow(
                 active_pillar_set.add(p)
     active_pillars = [p for p in BUSINESS_PILLARS if p in active_pillar_set]
 
-    # 4. Build Model cards with sequence links among actually executed models
-    executed_mids = list(model_execs.keys())
-    model_cards_by_id: dict[str, dict[str, Any]] = {}
-    q_topic = _short_question_topic(question)
-
-    for mid, me in model_execs.items():
-        upstream_used = [MODELS_REGISTRY[u]["name"] for u in me["receives_from"] if u in model_execs]
-        downstream_used = [MODELS_REGISTRY[d]["name"] for d in me["feeds"] if d in model_execs]
-        seq_parts = []
-        if upstream_used:
-            seq_parts.append("From " + ", ".join(upstream_used[:2]))
-        if downstream_used:
-            seq_parts.append("Feeds " + ", ".join(downstream_used[:2]))
-        sequence_text = " -> ".join(seq_parts) if seq_parts else ""
-
-        why_text = (
-            f"Failed during execution for {q_topic}."
-            if me["failed"]
-            else f"Selected via {', '.join(me['tools'])} to address {q_topic}."
-        )
-        model_cards_by_id[mid] = {
-            "id": mid,
+    step3_models = [{"name": me["name"], "type": me["type"]} for me in model_execs.values()]
+    step4_models = []
+    for me in model_execs.values():
+        step4_models.append({
             "name": me["name"],
-            "type": me["type"],
-            "pillars": me["pillars"],
-            "why": cap_words(why_text),
-            "inputs": cap_words("Not available." if me["failed"] else me["inputs"]),
-            "method": cap_words("Tool failed before completing calculation." if me["failed"] else me["method"]),
-            "output": cap_words(me["output"]),
             "tools": me["tools"],
-            "datasets": me["datasets"] or ["Not available"],
-            "assumptions": cap_words(me["assumptions"]),
-            "sequence": cap_words(sequence_text) if sequence_text else "",
-            "failed": me["failed"],
-        }
-
-    # 5. Assign each model card to its primary active pillar (avoiding duplicate full cards)
-    assigned_models: dict[str, list[dict[str, Any]]] = {p: [] for p in active_pillars}
-    linked_models: dict[str, list[str]] = {p: [] for p in active_pillars}
-    for mid in executed_mids:
-        mc = model_cards_by_id[mid]
-        matching_pillars = [p for p in active_pillars if p in mc["pillars"]]
-        if not matching_pillars:
-            matching_pillars = [active_pillars[0]]
-        primary = matching_pillars[0]
-        assigned_models[primary].append(mc)
-        for sec in matching_pillars[1:]:
-            linked_models[sec].append(mc["name"])
-
-    # 6. Build numbered Pillar cards with dynamic Why & How (<= 25 words each)
-    pillar_cards = []
-    for idx, pname in enumerate(active_pillars, start=1):
-        p_models = assigned_models[pname]
-        p_model_names = [m["name"] for m in p_models] + linked_models[pname]
-        p_tools = []
-        for tname in used_tools:
-            if pname in TOOL_REGISTRY.get(tname, {}).get("pillars", []) and tname not in p_tools:
-                p_tools.append(tname)
-        p_outputs = [m["output"] for m in p_models if not m["failed"] and m["output"] != "Not available."]
-
-        why_p = f"Required to evaluate {pname.lower()} for {q_topic}."
-        if failed_tools and not succeeded_tools:
-            how_p = f"Invoked {', '.join(p_tools or used_tools)}, which failed before producing outputs."
-        elif p_outputs:
-            how_p = f"Applied {', '.join(p_model_names[:2])} to produce {p_outputs[0].rstrip('.')}."
-        else:
-            how_p = f"Applied {', '.join(p_model_names[:2] or p_tools)} using {', '.join(used_datasets[:2] or ['verified records'])}."
-
-        pillar_cards.append({
-            "number": idx,
-            "name": pname,
-            "why": cap_words(why_p),
-            "how": cap_words(how_p),
-            "models": p_models,
-            "linked_models": linked_models[pname],
+            "inputs": "Not available" if me["failed"] else me["inputs"],
+            "assumptions": me["assumptions"],
+            "note": "Retrieved stored results" if me["is_precomputed"] and not me["failed"] else ("Execution failed" if me["failed"] else ""),
         })
 
-    if failed_tools and not succeeded_tools:
-        status = "failed"
-        status_note = cap_words(f"Tool execution failed ({', '.join(failed_tools)}); no valid outputs produced.")
-    elif failed_tools and succeeded_tools:
-        status = "partial_failure"
-        status_note = cap_words(f"Partial failure: {', '.join(failed_tools)} failed while other tools succeeded.")
-    else:
-        status = "ok"
-        status_note = ""
+    seq_text = _build_model_sequence(model_execs)
+    scenarios = _extract_scenarios(raw_outputs)
+    step5_recs = _extract_step5_recommendations(raw_outputs, answer, failed_tools, succeeded_tools)
 
-    model_names_ordered = [model_cards_by_id[m]["name"] for m in executed_mids]
-    first_valid_out = next((model_cards_by_id[m]["output"] for m in executed_mids if not model_cards_by_id[m]["failed"]), "Brief generated")
+    basis_pillars = [
+        {"name": p, "reason": _pillar_specific_reason(p, params_str, step5_recs)}
+        for p in active_pillars
+    ]
+
+    basis_models: list[dict[str, str]] = []
+    for me in model_execs.values():
+        if me["failed"]:
+            reason = cap_words(f"{me['why_chosen']}; execution failed before completion.", 16)
+        elif me["is_precomputed"]:
+            reason = cap_words(f"{me['why_chosen']}; retrieved stored results.", 16)
+        else:
+            reason = cap_words(f"{me['why_chosen']}; {me['what_it_did']}.", 16)
+        basis_models.append({"name": me["name"], "reason": reason})
+
+    if seq_text:
+        basis_models.append({"name": "Model Sequence", "reason": seq_text})
+
+    status = "failed" if (failed_tools and not succeeded_tools) else ("partial_failure" if failed_tools else "ok")
 
     return {
         "all_pillars": list(BUSINESS_PILLARS),
         "pillars": active_pillars,
-        "models": model_names_ordered,
+        "models": [me["name"] for me in model_execs.values()],
         "datasets": used_datasets,
         "tools": used_tools,
         "status": status,
-        "status_note": status_note,
-        "flow_strip": {
-            "question": _short_question_topic(question),
-            "pillars": active_pillars,
-            "models": model_names_ordered,
-            "tools": used_tools,
-            "datasets": used_datasets,
-            "answer_summary": cap_words(first_valid_out, 12),
+        "steps": {
+            "step1_receive": {
+                "request": full_question,
+                "parameters": params_str,
+                "datasets": used_datasets,
+            },
+            "step2_check": step2,
+            "step3_identify": {
+                "pillars": active_pillars,
+                "models": step3_models,
+            },
+            "step4_analyse": {
+                "models": step4_models,
+                "sequence": seq_text,
+                "scenarios": scenarios,
+            },
+            "step5_recommend": step5_recs,
+            "step6_review": {
+                "fixed_note": STEP6_FIXED_TEXT,
+                "assumptions": assumptions_list,
+            },
         },
-        "pillar_cards": pillar_cards,
+        "basis_of_selection": {
+            "pillars": basis_pillars,
+            "models": basis_models,
+        },
     }
